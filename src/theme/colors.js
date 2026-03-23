@@ -81,7 +81,7 @@ const lightTheme = {
   selectedDayText: "#ffffff",
 };
 
-// export const colors = goldTheme;
+export const colors = goldTheme;
 // export const colors = purpleTheme;
 // export const colors = emeraldTheme;
-export const colors = lightTheme;
+// export const colors = lightTheme;
