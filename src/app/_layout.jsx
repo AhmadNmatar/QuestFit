@@ -13,7 +13,28 @@ function RootLayout() {
   }
   */
   return (
-    <Tabs>
+    <Tabs 
+      screenOptions={{
+        tabBarStyle: {
+          backgroundColor: "#384436",
+        },
+        tabBarLabelStyle: {
+          fontFamily: "WinkyRough-Regular",
+          fontSize: 16,
+          fontWeight: "400",
+        },
+        headerStyle: {
+          backgroundColor: "#e6e7a9",
+        },
+        headerTitleStyle: {
+          fontFamily: "WinkyRough-Regular",
+          fontSize: 30,
+          fontWeight: "400",
+        },
+        tabBarActiveTintColor: "white",
+        tabBarInactiveTintColor: "#cec7a2",
+      }}
+    >
       <Tabs.Screen
         name="index"
         options={{
