@@ -1,0 +1,26 @@
+import React from 'react';
+import { observer } from 'mobx-react-lite';
+import { View, Text, StyleSheet, ScrollView } from 'react-native';
+import fitnessModel from '../fitnessModel';
+import DailyQuestView from '../views/dailyQuestView';
+import CharacterView from '../views/characterView';
+
+const HomePresenter = observer(() => {
+  return (
+    <ScrollView style={styles.container}>
+      <Text style={styles.title}>Quest Fit</Text>
+      <CharacterView character={fitnessModel.character} />
+      <DailyQuestView
+        quests={fitnessModel.quests}
+        onToggle={(id) => fitnessModel.toggleQuest(id)}
+      />
+    </ScrollView>
+  );
+});
+
+const styles = StyleSheet.create({
+  container: { flex: 1, backgroundColor: '#1a1a2e', padding: 20 },
+  title: { fontSize: 32, fontWeight: 'bold', color: '#e0c97f', textAlign: 'center', marginTop: 50, marginBottom: 20 },
+});
+
+export default HomePresenter;
