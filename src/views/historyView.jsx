@@ -2,17 +2,20 @@ import React from "react";
 import { ScrollView, StyleSheet } from "react-native";
 import { HistoryCalendarView } from "/src/views/historyCalendarView";
 import { HistoryDetailsView } from "/src/views/historyDetailsView";
+import { colors } from "/src/theme/colors";
+import { spacing } from "/src/theme/metrics";
 
 export function HistoryView(props) {
   return (
-    <ScrollView contentContainerStyle={styles.page}>
-      {/* Calendar section */}
+    <ScrollView
+      style={styles.screen}
+      contentContainerStyle={styles.page}
+    >
       <HistoryCalendarView
         markedDates={props.markedDates}
         dayPressACB={props.dayPressACB}
       />
 
-      {/* Details/list section for the selected date or all dates */}
       <HistoryDetailsView
         selectedDate={props.selectedDate}
         entries={props.entries}
@@ -23,8 +26,13 @@ export function HistoryView(props) {
 }
 
 const styles = StyleSheet.create({
+  screen: {
+    backgroundColor: colors.background,
+  },
   page: {
-    padding: 12,
-    gap: 12,
+    padding: spacing.md,
+    gap: spacing.md,
+    backgroundColor: colors.background,
+    minHeight: "100%",
   },
 });

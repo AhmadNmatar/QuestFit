@@ -1,6 +1,28 @@
 import React from "react";
-import { View, StyleSheet } from "react-native";
+import { View, StyleSheet, Text } from "react-native";
 import { Calendar } from "react-native-calendars";
+import { colors } from "/src/theme/colors";
+import { spacing, fontSize, fontWeight } from "/src/theme/metrics";
+import { cardStyle } from "/src/theme/components";
+
+const calendarTheme = {
+  calendarBackground: colors.card,
+  backgroundColor: colors.card,
+
+  monthTextColor: colors.accent,
+  textMonthFontWeight: fontWeight.bold,
+  textMonthFontSize: fontSize.xl,
+
+  dayTextColor: colors.textPrimary,
+  textDisabledColor: colors.textDisabled,
+
+  todayTextColor: colors.accent,
+  selectedDayBackgroundColor: colors.selectedDay,
+  selectedDayTextColor: colors.selectedDayText,
+
+  arrowColor: colors.accent,
+  textSectionTitleColor: colors.textSecondary,
+};
 
 export function HistoryCalendarView(props) {
   // Adapts the calendar library's day object to the presenter callback
@@ -10,9 +32,12 @@ export function HistoryCalendarView(props) {
 
   return (
     <View style={styles.card}>
+      <Text style={styles.heading}>📅 Quest Calendar</Text>
+
       <Calendar
         markedDates={props.markedDates}
         onDayPress={calendarDayPressACB}
+        theme={calendarTheme}
       />
     </View>
   );
@@ -20,10 +45,12 @@ export function HistoryCalendarView(props) {
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: "white",
-    borderRadius: 12,
-    padding: 12,
-    borderWidth: 1,
-    borderColor: "#ddd",
+    ...cardStyle,
+  },
+  heading: {
+    color: colors.accent,
+    fontSize: fontSize.lg,
+    fontWeight: fontWeight.bold,
+    marginBottom: spacing.sm,
   },
 });

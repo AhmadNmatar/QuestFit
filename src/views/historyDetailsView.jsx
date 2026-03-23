@@ -1,79 +1,88 @@
 import React from "react";
 import { View, Text, Pressable, StyleSheet } from "react-native";
+import { MaterialIcons, FontAwesome5 } from "@expo/vector-icons";
+import { colors } from "/src/theme/colors";
+import { spacing, fontSize, fontWeight } from "/src/theme/metrics";
+import { cardStyle, innerCardStyle, buttonStyle } from "/src/theme/components";
 
 export function HistoryDetailsView(props) {
+  // Maps one history entry into one card in the details section
   function historyEntryMapCB(entry) {
     const statusColor = getStatusColorCB(entry.status);
     const statusIcon = getStatusIconCB(entry.status);
 
     return (
       <View key={entry.id} style={styles.entryCard}>
-        <Text style={styles.entryTitle}>
-          {statusIcon} {entry.title}
-        </Text>
+        <View style={styles.row}>
+          <FontAwesome5 name="scroll" size={16} color={colors.accent} />
+          <Text style={styles.entryTitle}>{entry.title}</Text>
+        </View>
 
         <Text style={styles.dateText}>{entry.date}</Text>
 
-        <Text style={[styles.statusText, { color: statusColor }]}>
-          Status: {entry.status}
-        </Text>
+        <View style={styles.row}>
+          <MaterialIcons name={statusIcon} size={16} color={statusColor} />
+          <Text style={[styles.statusText, { color: statusColor }]}>
+            {entry.status.toUpperCase()}
+          </Text>
+        </View>
 
         {entry.rewardText ? (
-          <Text style={styles.rewardText}>
-            🎁 {entry.rewardText}
-          </Text>
+          <View style={styles.row}>
+            <FontAwesome5 name="coins" size={14} color={colors.accent} />
+            <Text style={styles.rewardText}>{entry.rewardText}</Text>
+          </View>
         ) : null}
       </View>
     );
   }
 
+  // Returns color based on quest status
   function getStatusColorCB(status) {
-    if (status === "completed") return "#16a34a";
-    if (status === "failed") return "#dc2626";
-    return "#f59e0b";
+    if (status === "completed") return colors.success;
+    if (status === "failed") return colors.error;
+    return colors.warning;
   }
 
+  // Returns icon name based on quest status
   function getStatusIconCB(status) {
-    if (status === "completed") return "✅";
-    if (status === "failed") return "❌";
-    return "⚠️";
+    if (status === "completed") return "check-circle";
+    if (status === "failed") return "cancel";
+    return "warning";
   }
 
+  // Checks whether there are entries to display
   function hasEntriesCB() {
     return props.entries && props.entries.length > 0;
   }
 
+  // Builds the heading text depending on whether a date is selected
   function getHeadingTextCB() {
     if (!props.selectedDate) {
-      return "📜 All quest history";
+      return "📜 All Quests";
     }
-    return "📜 Quest history for " + props.selectedDate;
+
+    return "📜 Quests for " + props.selectedDate;
   }
 
   return (
     <View style={styles.card}>
-      {/* All quests button FIRST */}
       <Pressable
         role="button"
         onPress={props.showAllQuestsACB}
         style={styles.button}
       >
-        <Text style={styles.buttonText}>All Quests</Text>
+        <Text style={styles.buttonText}>Show All Quests</Text>
       </Pressable>
 
-      {/* Heading AFTER button */}
-      <Text style={styles.heading}>
-        {getHeadingTextCB()}
-      </Text>
+      <Text style={styles.heading}>{getHeadingTextCB()}</Text>
 
       {hasEntriesCB() ? (
         <View>
           {props.entries.map(historyEntryMapCB)}
         </View>
       ) : (
-        <Text style={styles.emptyText}>
-          No quests logged.
-        </Text>
+        <Text style={styles.emptyText}>No quests completed.</Text>
       )}
     </View>
   );
@@ -81,56 +90,64 @@ export function HistoryDetailsView(props) {
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: "white",
-    borderRadius: 12,
-    padding: 14,
-    borderWidth: 1,
-    borderColor: "#ddd",
+    ...cardStyle,
   },
+
   heading: {
-    fontSize: 18,
-    fontWeight: "700",
-    marginBottom: 12,
+    fontSize: fontSize.xxl,
+    fontWeight: fontWeight.bold,
+    color: colors.accent,
+    marginBottom: spacing.lg,
   },
+
   button: {
-    borderWidth: 1,
-    borderColor: "#ccc",
-    borderRadius: 8,
-    paddingVertical: 10,
-    alignItems: "center",
-    marginBottom: 10,
+    ...buttonStyle,
+    marginBottom: spacing.md,
   },
+
   buttonText: {
-    fontWeight: "600",
+    color: colors.accent,
+    fontWeight: fontWeight.medium,
   },
+
   emptyText: {
-    fontSize: 15,
-    opacity: 0.7,
+    color: colors.textSecondary,
+    fontSize: fontSize.md,
   },
+
   entryCard: {
-    borderWidth: 1,
-    borderColor: "#e4e4e4",
-    borderRadius: 10,
-    padding: 12,
-    marginBottom: 12,
-    backgroundColor: "#fafafa",
+    ...innerCardStyle,
+    marginBottom: spacing.md,
   },
+
   entryTitle: {
-    fontSize: 16,
-    fontWeight: "600",
-    marginBottom: 6,
+    color: colors.textPrimary,
+    fontSize: fontSize.lg,
+    fontWeight: fontWeight.medium,
+    marginLeft: spacing.sm,
   },
+
   dateText: {
-    fontSize: 13,
-    opacity: 0.7,
-    marginBottom: 4,
+    color: colors.textSecondary,
+    fontSize: fontSize.sm,
+    marginVertical: spacing.xs,
   },
+
   statusText: {
-    fontSize: 14,
-    marginBottom: 4,
+    marginLeft: spacing.sm,
+    fontSize: fontSize.sm,
+    fontWeight: fontWeight.medium,
   },
+
   rewardText: {
-    fontSize: 14,
-    marginTop: 4,
+    color: colors.accent,
+    marginLeft: spacing.sm,
+    fontSize: fontSize.sm,
+  },
+
+  row: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginTop: spacing.sm,
   },
 });
