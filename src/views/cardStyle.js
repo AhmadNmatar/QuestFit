@@ -25,7 +25,7 @@ export function getCardStyle() {
     return {
         ...style,
         borderWidth: 1,
-        borderColor: "#999",
+        borderColor: "#0f103f",
         boxShadow: "0px 4px 6px rgba(0,0,0,0.2)",
     };
 }

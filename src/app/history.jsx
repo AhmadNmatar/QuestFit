@@ -1,4 +1,6 @@
-import { Text } from "react-native"
-  
+import { HistoryPresenter } from "/src/reactjs/historyPresenter";
+
 // TODO pass reactive model down to presenters
-export default function HistoryPage() { return <Text>Hello React Native!</Text> }
+export default function HistoryPage() {
+  return <HistoryPresenter />;
+}
