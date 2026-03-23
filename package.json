@@ -4,9 +4,6 @@
   "scripts": {
     "dev": "expo start",
     "dev_clear": "expo start --clear"
-  "scripts": {
-    "dev": "expo start",
-    "dev_clear": "expo start --clear"
   },
   "dependencies": {
     "@expo/vector-icons": "^15.1.1",
