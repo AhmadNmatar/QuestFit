@@ -1,5 +1,5 @@
 import { observer } from "mobx-react-lite"
-import { DailyQuestView } from "../views/dailyQuestView";
+import DailyQuestView from "../views/dailyQuestView";
 import { SearchFormView } from "src/views/searchFormView";
 import { SearchResultsView } from "src/views/searchResultsView";
 import { SuspenseView } from "src/views/suspenseView";
@@ -15,8 +15,8 @@ function (props) {
     return (
         <>
             <DailyQuestView 
-                routine={ props.model.routine }
-                setChecked={ setCheckedACB }
+                quests={ props.model.routine }
+                onToggle={ setCheckedACB }
             />
             <SearchFormView 
                 changeText={ changeTextACB }

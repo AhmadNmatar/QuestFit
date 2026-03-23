@@ -1,14 +1,11 @@
-export const model= {
-    steps: 1000,
-    weight: 80,
-    height: 180,
-    routine: ["exercise1","exercise2","exercise3"],
-}
-
 import { makeAutoObservable } from 'mobx';
 
 class FitnessModel {
-  quests = [
+  steps = 1000;
+  weight = 80;
+  height = 180;
+
+  routine = [
     { id: 1, label: 'Walk 5000 steps', done: false },
     { id: 2, label: '3 sets of push-ups', done: false },
     { id: 3, label: '3 sets of squats', done: false },
@@ -27,7 +24,7 @@ class FitnessModel {
   }
 
   toggleQuest(id) {
-    const quest = this.quests.find(q => q.id === id);
+    const quest = this.routine.find(q => q.id === id);
     if (quest) {
       quest.done = !quest.done;
       if (quest.done) this.character.xp += 25;
@@ -36,4 +33,5 @@ class FitnessModel {
 }
 
 const fitnessModel = new FitnessModel();
+export const model = fitnessModel;
 export default fitnessModel;

@@ -11,7 +11,7 @@ const HomePresenter = observer(() => {
       <Text style={styles.title}>Quest Fit</Text>
       <CharacterView character={fitnessModel.character} />
       <DailyQuestView
-        quests={fitnessModel.quests}
+        quests={fitnessModel.routine}
         onToggle={(id) => fitnessModel.toggleQuest(id)}
       />
     </ScrollView>
