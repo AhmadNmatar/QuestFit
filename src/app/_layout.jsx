@@ -1,12 +1,24 @@
 import { Stack, Tabs } from "expo-router"
 import { Text } from "react-native"
 import { observer } from "mobx-react-lite"
+import { useFonts } from "expo-font"
+import { font } from "src/theme/metrics.js"
 import { SuspenseView } from "/src/views/suspenseView.jsx"
 
 const dummyPromise = new Promise(() => {});
 
 export default observer(
 function RootLayout() {
+
+  const [fontsLoaded] = useFonts({
+    Jacquard: require("src/assets/fonts/Jacquard24-Regular.ttf"),
+  });
+
+  if (!fontsLoaded) {
+    return null;
+  }
+
+
   /*
   if(!reactiveModel.ready) {
     return <SuspenseView promise={dummyPromise} />;
@@ -19,7 +31,7 @@ function RootLayout() {
           backgroundColor: "#384436",
         },
         tabBarLabelStyle: {
-          fontFamily: "WinkyRough-Regular",
+          fontFamily: font.family,
           fontSize: 16,
           fontWeight: "400",
         },
@@ -27,7 +39,7 @@ function RootLayout() {
           backgroundColor: "#e6e7a9",
         },
         headerTitleStyle: {
-          fontFamily: "WinkyRough-Regular",
+          fontFamily: font.family,
           fontSize: 30,
           fontWeight: "400",
         },

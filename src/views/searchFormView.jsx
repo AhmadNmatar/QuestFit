@@ -1,4 +1,5 @@
 import { View, TextInput, StyleSheet } from "react-native"
+import { font } from "src/theme/metrics.js"
 import { getCardStyle } from "./cardStyle";
 
 export function SearchFormView(props) {
@@ -31,6 +32,6 @@ const styles = StyleSheet.create({
     margin: 12,
     borderWidth: 1,
     padding: 10,
-    fontFamily: "WinkyRough-Regular",
+    fontFamily: font.family,
   },
 })

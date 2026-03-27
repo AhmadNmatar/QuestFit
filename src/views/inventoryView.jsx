@@ -6,6 +6,7 @@ import {
   Text,
   View,
 } from 'react-native';
+import { font } from "src/theme/metrics.js"
 
 
 export function InventoryView(props) {
@@ -181,6 +182,7 @@ const styles = StyleSheet.create({
         color: 'white',
         fontSize: 36,
         fontWeight: '700',
+        fontFamily: font.family,
     },
     listContainer: {
         flex:1,

@@ -2,7 +2,7 @@ import React from "react";
 import { View, Text, Pressable, StyleSheet } from "react-native";
 import { MaterialIcons, FontAwesome5 } from "@expo/vector-icons";
 import { colors } from "/src/theme/colors";
-import { spacing, fontSize, fontWeight } from "/src/theme/metrics";
+import { spacing, fontSize, fontWeight, font } from "/src/theme/metrics";
 import { cardStyle, innerCardStyle, buttonStyle } from "/src/theme/components";
 
 export function HistoryDetailsView(props) {
@@ -96,6 +96,7 @@ const styles = StyleSheet.create({
   heading: {
     fontSize: fontSize.xxl,
     fontWeight: fontWeight.bold,
+    fontFamily: font.family,
     color: colors.accent,
     marginBottom: spacing.lg,
   },

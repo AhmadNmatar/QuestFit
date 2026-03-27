@@ -2,7 +2,7 @@ import React from "react";
 import { View, StyleSheet, Text } from "react-native";
 import { Calendar } from "react-native-calendars";
 import { colors } from "/src/theme/colors";
-import { spacing, fontSize, fontWeight } from "/src/theme/metrics";
+import { spacing, fontSize, fontWeight, font } from "/src/theme/metrics";
 import { cardStyle } from "/src/theme/components";
 
 const calendarTheme = {
@@ -49,6 +49,7 @@ const styles = StyleSheet.create({
   },
   heading: {
     color: colors.accent,
+    fontFamily: font.family,
     fontSize: fontSize.lg,
     fontWeight: fontWeight.bold,
     marginBottom: spacing.sm,

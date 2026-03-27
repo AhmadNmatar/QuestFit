@@ -1,4 +1,5 @@
 import { View, FlatList, StyleSheet, Text, Pressable } from "react-native"
+import { font } from "src/theme/metrics.js"
 import { getCardStyle } from "./cardStyle"
 
 export function SearchResultsView(props) {
@@ -54,11 +55,11 @@ const styles = StyleSheet.create({
         backgroundColor: "#4b6b3f",
     },
     title: {
-        fontFamily: "WinkyRough-Regular",
+        fontFamily: font.family,
         fontSize: 20,
     },
     text: {
-        fontFamily: "WinkyRough-Regular",
+        fontFamily: font.family,
     },
     button: {
         padding: 10,

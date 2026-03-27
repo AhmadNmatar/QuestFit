@@ -13,6 +13,10 @@ export const radius = {
   xl: 18,
 };
 
+export const font = {
+  family: "Jacquard"
+}
+
 export const fontSize = {
   sm: 12,
   md: 14,
