@@ -1,10 +1,36 @@
-# Project Repo 
+# Quest Fit
 
-This repo is for you project, you and you project collegues should have access to it. If not write to the Head TA 
+Quest Fit is a React Native + MobX app where players complete daily fitness quests and gain/lose fantasy rewards.
 
-## Necessary files
-Depending on the course you are taking you can find Minimal Project Setup here: [React](https://canvas.kth.se/courses/59201/pages/minimal-react-web-project-setup?module_item_id=1360840), [Vue](https://canvas.kth.se/courses/59201/pages/minimal-vue-project-setup?module_item_id=1360842) and for [native](https://canvas.kth.se/courses/59201/pages/minimal-react-native-project-setup?module_item_id=1360841)
+## Health integrations implemented
 
-After the setup works, you can delete or edit this README.md file to explain what your project does and how to use it. 
+- iOS: `react-native-health` (Apple HealthKit)
+- Android: `react-native-google-fit` (Google Fit)
+- Fallback: manual activity values in the model when native data is unavailable
 
-Good luck with the Project!
+## What was added
+
+- Native health source adapter in `src/healthSource.js`
+- Daily activity sync and fallback state in `src/fitnessModel.js`
+- Quest screen sync on mount in `src/reactjs/questPresenter.jsx`
+- Native permissions in `app.json`
+
+## Run/setup notes
+
+Because this uses native modules, you must run with a native dev build (not Expo Go).
+
+1. Install dependencies:
+
+	`npm install`
+
+2. Generate native projects:
+
+	`npx expo prebuild`
+
+3. Run on device/emulator:
+
+	`npx expo run:ios`
+
+	`npx expo run:android`
+
+On iOS, you also need HealthKit capability enabled in Xcode for the generated iOS project.

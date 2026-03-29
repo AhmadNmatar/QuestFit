@@ -1,5 +1,6 @@
 import { makeAutoObservable } from "mobx";
 import { items } from "/src/data/items";
+import { getDailyActivityFromHealthProviders } from "./healthSource";
 
 class QuestFitModel {
   // -------------------------
@@ -54,8 +55,50 @@ class QuestFitModel {
   // -------------------------
   selectedHistoryDate = null;
 
+  healthData = {
+    steps: 0,
+    distanceKm: 0,
+    source: "manual",
+    available: false,
+    syncing: false,
+    lastSynced: null,
+    error: null,
+  };
+
+  manualActivity = {
+    steps: 0,
+    distanceKm: 0,
+  };
+
+  activityGoal = {
+    steps: 5000,
+    distanceKm: 0,
+  };
+
   constructor() {
     makeAutoObservable(this);
+  }
+
+  get dailyActivityCB() {
+    if (this.healthData.available) {
+      return {
+        steps: this.healthData.steps,
+        distanceKm: this.healthData.distanceKm,
+        source: this.healthData.source,
+        available: true,
+      };
+    }
+
+    return {
+      steps: this.manualActivity.steps,
+      distanceKm: this.manualActivity.distanceKm,
+      source: "manual",
+      available: false,
+    };
+  }
+
+  get todayStepCountCB() {
+    return this.dailyActivityCB.steps;
   }
 
   // -------------------------
@@ -88,6 +131,48 @@ class QuestFitModel {
           rewardText: "Lost progress",
         });
       }
+    }
+  }
+
+  setManualActivityCB({ steps, distanceKm }) {
+    this.manualActivity = {
+      steps: Math.max(0, Number(steps) || 0),
+      distanceKm: Math.max(0, Number(distanceKm) || 0),
+    };
+
+    this.autoCompleteStepQuestCB();
+  }
+
+  async syncDailyActivityFromDeviceACB() {
+    this.healthData.syncing = true;
+    this.healthData.error = null;
+
+    const result = await getDailyActivityFromHealthProviders();
+
+    this.healthData = {
+      steps: Math.max(0, Number(result.steps) || 0),
+      distanceKm: Math.max(0, Number(result.distanceKm) || 0),
+      source: result.source || "manual",
+      available: Boolean(result.available),
+      syncing: false,
+      lastSynced: result.lastSynced || new Date().toISOString(),
+      error: result.error || null,
+    };
+
+    this.autoCompleteStepQuestCB();
+  }
+
+  autoCompleteStepQuestCB() {
+    const stepQuest = this.dailyQuests.find(function findStepQuestCB(quest) {
+      return quest.id === 1;
+    });
+
+    if (!stepQuest) {
+      return;
+    }
+
+    if (!stepQuest.isChecked && this.todayStepCountCB >= this.activityGoal.steps) {
+      this.toggleQuest(stepQuest.id);
     }
   }
 

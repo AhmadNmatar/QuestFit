@@ -1,11 +1,55 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, TextInput } from 'react-native';
 import { font } from "src/theme/metrics.js";
 
-export default function DailyQuestView({ quests, onToggle }) {
+export default function DailyQuestView({
+  quests,
+  onToggle,
+  activity,
+  healthData,
+  activityGoal,
+  onRefreshActivity,
+  onManualStepsChange,
+  onManualDistanceChange,
+}) {
+  const hasProviderData = Boolean(activity?.available);
+
   return (
     <View style={styles.card}>
       <Text style={styles.heading}>Daily Quest</Text>
+      <View style={styles.activityRow}>
+        <Text style={styles.activityText}>
+          Steps: {Math.floor(activity?.steps || 0)} / {activityGoal?.steps || 5000}
+        </Text>
+        <TouchableOpacity style={styles.syncButton} onPress={onRefreshActivity}>
+          <Text style={styles.syncButtonText}>{healthData?.syncing ? "Syncing..." : "Sync"}</Text>
+        </TouchableOpacity>
+      </View>
+      <Text style={styles.activityText}>
+        Distance: {(Number(activity?.distanceKm || 0)).toFixed(2)} km
+      </Text>
+      <Text style={styles.sourceText}>Source: {activity?.source || "manual"}</Text>
+
+      {!hasProviderData && (
+        <View style={styles.manualSection}>
+          <Text style={styles.manualTitle}>Manual tracking (fallback)</Text>
+          <TextInput
+            style={styles.input}
+            placeholder="Steps"
+            placeholderTextColor="#8f98a3"
+            keyboardType="numeric"
+            onChangeText={onManualStepsChange}
+          />
+          <TextInput
+            style={styles.input}
+            placeholder="Distance (km)"
+            placeholderTextColor="#8f98a3"
+            keyboardType="decimal-pad"
+            onChangeText={onManualDistanceChange}
+          />
+        </View>
+      )}
+
       {quests.map(function questMapCB(quest) {
         return (
           <TouchableOpacity
@@ -39,6 +83,47 @@ const styles = StyleSheet.create({
     fontFamily: font.family,
     color: '#e0c97f',
     marginBottom: 12,
+  },
+  activityRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 6,
+  },
+  activityText: {
+    color: '#d9d9d9',
+    marginBottom: 4,
+  },
+  sourceText: {
+    color: '#b5b5b5',
+    marginBottom: 10,
+    fontSize: 12,
+  },
+  syncButton: {
+    backgroundColor: '#e0c97f',
+    borderRadius: 8,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+  },
+  syncButtonText: {
+    color: '#16213e',
+    fontWeight: 'bold',
+  },
+  manualSection: {
+    marginBottom: 10,
+  },
+  manualTitle: {
+    color: '#e0c97f',
+    marginBottom: 6,
+  },
+  input: {
+    borderWidth: 1,
+    borderColor: '#e0c97f',
+    borderRadius: 8,
+    color: '#f0f0f0',
+    paddingHorizontal: 10,
+    paddingVertical: 7,
+    marginBottom: 8,
   },
   questRow: {
     flexDirection: 'row',

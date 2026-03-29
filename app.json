@@ -9,13 +9,21 @@
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.anonymous.project"
+      "bundleIdentifier": "com.anonymous.project",
+      "infoPlist": {
+        "NSHealthShareUsageDescription": "Quest Fit reads your activity data to track daily quests.",
+        "NSHealthUpdateUsageDescription": "Quest Fit may write workout progress for your quests.",
+        "NSMotionUsageDescription": "Quest Fit uses motion data to count steps for daily quests."
+      }
     },
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "permissions": [
+        "android.permission.ACTIVITY_RECOGNITION"
+      ]
     },
     "web": {
       "bundler": "metro",
