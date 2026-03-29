@@ -15,7 +15,7 @@ function (props) {
     return (
         <>
             <DailyQuestView 
-                quests={ props.model.routine }
+                quests={ props.model.dailyQuests }
                 onToggle={ setCheckedACB }
             />
             <SearchFormView 
