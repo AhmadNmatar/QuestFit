@@ -1,0 +1,20 @@
+
+npm install @react-native-firebase/app @react-native-firebase/auth
+
+npm install @react-native-google-signin/google-signin
+
+#npm install firebase 
+
+# For deploy app we need to install firebase CLI
+
+    npm install -g firebase-tools
+
+
+to deploy the app run this commnad in terminat
+
+# first log in to firebase:
+   $ firebase login
+
+# initiate the project:
+   $ firebase init
+

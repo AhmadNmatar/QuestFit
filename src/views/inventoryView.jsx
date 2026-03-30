@@ -11,106 +11,11 @@ import { font } from "src/theme/metrics.js"
 
 export function InventoryView(props) {
 
-    const mockItems = [
-    {
-        id: '1',
-        name: 'Runner Boots',
-        icon: '🥾',
-        type: 'Boots',
-        rarity: 'Rare',
-        description: 'Lightweight boots that improve step quest rewards.',
-    },
-    {
-        id: '2',
-        name: 'Iron Sword',
-        icon: '⚔️',
-        type: 'Weapon',
-        rarity: 'Common',
-        description: 'A basic sword earned from strength quests.',
-    },
-    {
-        id: '3',
-        name: 'Chestplate',
-        icon: '🛡️',
-        type: 'Armor',
-        rarity: 'Epic',
-        description: 'Heavy armor gained by completing defense challenges.',
-    },
-    {
-        id: '4',
-        name: 'Storm Ring',
-        icon: '💍',
-        type: 'Artifact',
-        rarity: 'Legendary',
-        description: 'A magical ring rewarded from weather-based quests.',
-    },
-      {
-    id: '5',
-    name: "Ranger's Bow",
-    icon: '🏹',
-    type: 'Weapon',
-    rarity: 'Rare',
-    description: 'A precise bow awarded for completing long-distance running quests.',
-  },
-  {
-    id: '6',
-    name: 'Energy Potion',
-    icon: '🧪',
-    type: 'Consumable',
-    rarity: 'Common',
-    description: 'Restores energy and allows skipping one failed quest penalty.',
-  },
-  {
-    id: '7',
-    name: 'Golden Medal',
-    icon: '🏅',
-    type: 'Achievement',
-    rarity: 'Epic',
-    description: 'Earned after maintaining a long workout streak.',
-  },
-  {
-    id: '8',
-    name: "Hero's Cup",
-    icon: '🏆',
-    type: 'Achievement',
-    rarity: 'Legendary',
-    description: 'Awarded for completing the hardest quests consistently.',
-  },
-        {
-    id: '9',
-    name: "Ranger's Bow",
-    icon: '🏹',
-    type: 'Weapon',
-    rarity: 'Rare',
-    description: 'A precise bow awarded for completing long-distance running quests.',
-  },
-  {
-    id: '10',
-    name: 'Energy Potion',
-    icon: '🧪',
-    type: 'Consumable',
-    rarity: 'Common',
-    description: 'Restores energy and allows skipping one failed quest penalty.',
-  },
-  {
-    id: '11',
-    name: 'Golden Medal',
-    icon: '🏅',
-    type: 'Achievement',
-    rarity: 'Epic',
-    description: 'Earned after maintaining a long workout streak.',
-  },
-  {
-    id: '12',
-    name: "Hero's Cup",
-    icon: '🏆',
-    type: 'Achievement',
-    rarity: 'Legendary',
-    description: 'Awarded for completing the hardest quests consistently.',
-  },
-    ];
-
     const [selectedItem, setSelectedItem] = useState(null);
+
+    function onItemPress(item){
+        props.onSelect(item);
+    }
 
     function renderItemsCB(item){
         const isSelected = selectedItem?.id === item.id;
@@ -119,7 +24,7 @@ export function InventoryView(props) {
               <Pressable
                 key={item.id}
                 style={[styles.itemCard, isSelected && styles.selectedCard]}
-                onPress={() => setSelectedItem(item)}
+                onPress={()=> onItemPress(item)}
               >
                 <Text style={styles.itemIcon}>{item.icon}</Text>
                 <Text style={styles.itemName} numberOfLines={1}>
@@ -128,43 +33,23 @@ export function InventoryView(props) {
                 <Text style={styles.itemType}>{item.type}</Text>
               </Pressable>
             );
-          }
+    }
     
     return(
+        <ScrollView contentContainerStyle={styles.listContainer}>
         <View style={styles.container}>
         <View style={styles.header}>
             <Text style={styles.title}>Collected Items</Text>
         </View>
+        <ScrollView>
         <View style={styles.listWrapper}>
-        <ScrollView contentContainerStyle={styles.listContainer}>
             <View style={styles.items}>
-            {mockItems.map(renderItemsCB) /** props.rewords.map(renderItemsCB) */}
+            {props.rewords.map(renderItemsCB)}
             </View>
+        </View>
         </ScrollView>
-        </View >
-        <View style={styles.header}>
-            <Text style={styles.title}>Details</Text>
         </View>
-        <View style={styles.detailsBox}>
-                {selectedItem ? (
-                <>
-                    <View style={styles.detailsTop}>
-                    <Text style={styles.detailsIcon}>{selectedItem.icon}</Text>
-                    <View style={styles.detailsTextWrap}>
-                        <Text style={styles.detailsName}>{selectedItem.name}</Text>
-                        <Text style={styles.detailsRarity}>{selectedItem.rarity}</Text>
-                    </View>
-                    </View>
-
-                    <Text style={styles.detailsDescription}>
-                    {selectedItem.description}
-                    </Text>
-                </>
-                ) : (
-                <Text style={styles.emptyText}>Select an item to see its details</Text>
-                )}
-            </View>
-        </View>
+        </ScrollView>
     )
 }
 
@@ -187,9 +72,10 @@ const styles = StyleSheet.create({
     listContainer: {
         flex:1,
         paddingBottom: 8,
+        backgroundColor: '#08152E',
     },
     listWrapper: {
-        height: 400, 
+        height: '100%', 
     },
     items: {
         flexDirection: 'row',
@@ -264,3 +150,25 @@ const styles = StyleSheet.create({
         fontSize: 12,
     },
     })
+
+    /**
+     *         <View style={styles.detailsBox}>
+                {selectedItem ? (
+                <>
+                    <View style={styles.detailsTop}>
+                    <Text style={styles.detailsIcon}>{selectedItem.icon}</Text>
+                    <View style={styles.detailsTextWrap}>
+                        <Text style={styles.detailsName}>{selectedItem.name}</Text>
+                        <Text style={styles.detailsRarity}>{selectedItem.rarity}</Text>
+                    </View>
+                    </View>
+
+                    <Text style={styles.detailsDescription}>
+                    {selectedItem.description}
+                    </Text>
+                </>
+                ) : (
+                <Text style={styles.emptyText}>Select an item to see its details</Text>
+                )}
+            </View>
+     */
