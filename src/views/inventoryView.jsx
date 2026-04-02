@@ -67,7 +67,7 @@ const styles = StyleSheet.create({
         color: 'white',
         fontSize: 36,
         fontWeight: '700',
-        fontFamily: font.family,
+        fontFamily: font.title,
     },
     listContainer: {
         flex:1,
@@ -103,11 +103,13 @@ const styles = StyleSheet.create({
         color: '#FFFFFF',
         fontSize: 13,
         fontWeight: '600',
+        fontFamily: font.text,
     },
     itemType: {
         color: '#94A3B8',
         fontSize: 11,
         marginTop: 4,
+        fontFamily: font.text,
     },
     detailsBox: {
         marginTop: 10,

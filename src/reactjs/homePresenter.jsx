@@ -1,7 +1,7 @@
 import React from 'react';
 import { observer } from 'mobx-react-lite';
 import { View, Text, StyleSheet, ScrollView } from 'react-native';
-import { font } from  "src/theme/metrics.js"
+import { font } from  "src/theme/metrics"
 import fitnessModel from '../fitnessModel';
 import DailyQuestView from '../views/dailyQuestView';
 import CharacterView from '../views/characterView';
@@ -21,7 +21,7 @@ const HomePresenter = observer(() => {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#1a1a2e', padding: 20 },
-  title: { fontSize: 32, fontWeight: 'bold', fontFamily: font.family, color: '#e0c97f', textAlign: 'center', marginTop: 50, marginBottom: 20 },
+  title: { fontSize: 32, fontWeight: 'bold', fontFamily: font.title, color: '#e0c97f', textAlign: 'center', marginTop: 50, marginBottom: 20 },
 });
 
 export default HomePresenter;

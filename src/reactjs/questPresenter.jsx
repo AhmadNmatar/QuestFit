@@ -1,9 +1,12 @@
 import { observer } from "mobx-react-lite"
 import { useEffect } from "react";
+import { ScrollView, StyleSheet } from "react-native"
 import DailyQuestView from "../views/dailyQuestView";
 import { SearchFormView } from "src/views/searchFormView";
 import { SearchResultsView } from "src/views/searchResultsView";
 import { SuspenseView } from "src/views/suspenseView";
+import { colors } from "src/theme/colors"
+import { spacing } from "/src/theme/metrics";
 
 export const Quest = observer(
 function (props) {
@@ -18,7 +21,7 @@ function (props) {
     }
 
     return (
-        <>
+        <ScrollView style={ styles.screen } contentContainerStyle={ styles.page }>
             <DailyQuestView 
                 quests={ props.model.dailyQuests }
                 onToggle={ setCheckedACB }
@@ -34,7 +37,7 @@ function (props) {
                 search={ searchACB }
             />
             {renderExercises()}
-        </>
+        </ScrollView>
     );
 
     function renderExercises() {
@@ -88,4 +91,16 @@ function (props) {
     function searchACB() {
         console.log("search")
     }
+});
+
+const styles = StyleSheet.create({
+  screen: {
+    backgroundColor: colors.background,
+  },
+  page: {
+    padding: spacing.md,
+    gap: spacing.md,
+    backgroundColor: colors.background,
+    minHeight: "100%",
+  },
 });

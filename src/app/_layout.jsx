@@ -2,8 +2,9 @@ import { Stack, Tabs } from "expo-router"
 import { Text } from "react-native"
 import { observer } from "mobx-react-lite"
 import { useFonts } from "expo-font"
-import { font } from "src/theme/metrics.js"
-import { SuspenseView } from "/src/views/suspenseView.jsx"
+import { font } from "src/theme/metrics"
+import { colors } from "src/theme/colors"
+import { SuspenseView } from "/src/views/suspenseView"
 
 const dummyPromise = new Promise(() => {});
 
@@ -12,6 +13,7 @@ function RootLayout() {
 
   const [fontsLoaded] = useFonts({
     Jacquard: require("src/assets/fonts/Jacquard24-Regular.ttf"),
+    WinkyRough: require("src/assets/fonts/WinkyRough-Regular.ttf"),
   });
 
   if (!fontsLoaded) {
@@ -28,23 +30,24 @@ function RootLayout() {
     <Tabs 
       screenOptions={{
         tabBarStyle: {
-          backgroundColor: "#384436",
+          backgroundColor: colors.cardInner,
         },
         tabBarLabelStyle: {
-          fontFamily: font.family,
+          fontFamily: font.text,
           fontSize: 16,
           fontWeight: "400",
         },
         headerStyle: {
-          backgroundColor: "#e6e7a9",
+          backgroundColor: colors.card,
         },
         headerTitleStyle: {
-          fontFamily: font.family,
+          fontFamily: font.title,
           fontSize: 30,
           fontWeight: "400",
+          color: colors.accent,
         },
-        tabBarActiveTintColor: "white",
-        tabBarInactiveTintColor: "#cec7a2",
+        tabBarActiveTintColor: colors.textSecondary,
+        tabBarInactiveTintColor: colors.textDisabled,
       }}
     >
       <Tabs.Screen

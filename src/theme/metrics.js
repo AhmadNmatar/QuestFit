@@ -14,7 +14,8 @@ export const radius = {
 };
 
 export const font = {
-  family: "Jacquard"
+  title: "Jacquard",
+  text: "WinkyRough"
 }
 
 export const fontSize = {

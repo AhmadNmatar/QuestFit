@@ -1,5 +1,7 @@
 import { View, FlatList, StyleSheet, Text, Pressable } from "react-native"
-import { font } from "src/theme/metrics.js"
+import { font } from "src/theme/metrics"
+import { colors } from "src/theme/colors"
+import { buttonStyle } from "src/theme/components"
 import { getCardStyle } from "./cardStyle"
 
 export function SearchResultsView(props) {
@@ -42,7 +44,7 @@ const styles = StyleSheet.create({
         ...getCardStyle(),
         padding: 8,
         margin: 10,
-        backgroundColor: "#336945",
+        backgroundColor: colors.card,
     },
     box: {
         ...getCardStyle(),
@@ -52,20 +54,23 @@ const styles = StyleSheet.create({
         alignItems: "center",
         padding: 10,
         margin: 10,
-        backgroundColor: "#4b6b3f",
+        borderColor: colors.accent,
+        backgroundColor: colors.cardInner,
     },
     title: {
-        fontFamily: font.family,
+        color: colors.textPrimary,
+        fontFamily: font.text,
         fontSize: 20,
     },
     text: {
-        fontFamily: font.family,
+        color: colors.textSecondary,
+        fontFamily: font.text,
     },
     button: {
+        ...buttonStyle,
         padding: 10,
         borderRadius: 8,
         alignItems: "center",
         justifyContent: "right",
-        backgroundColor: "#5e6e5f",
     },
 })
