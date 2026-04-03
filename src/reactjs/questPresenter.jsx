@@ -15,7 +15,7 @@ function (props) {
     }, [props.model]);
 
     const ps = {
-        data: ["dummy data 1", "dummy data 2", "dummy data 3"],
+        data: props.model.searchResults,
         promise: "empty",
         error: null,
     }
@@ -33,6 +33,7 @@ function (props) {
                 onManualDistanceChange={ setManualDistanceACB }
             />
             <SearchFormView 
+                text={props.model.query}
                 changeText={ changeTextACB }
                 search={ searchACB }
             />
@@ -85,10 +86,12 @@ function (props) {
     }
 
     function changeTextACB(element) {
-        console.log("changed text to ", element)
+        props.model.setSearchQuery(element)
+        console.log("change text to ", element)
     }
 
     function searchACB() {
+        props.model.searchExercises(props.model.query)
         console.log("search")
     }
 });

@@ -18,7 +18,8 @@ export function SearchFormView(props) {
     );
 
     function changeTextACB(elem) {
-        props.changeText(elem)
+        if(elem) props.changeText(elem)
+        else props.changeText("")
     }
 
     function searchACB() {

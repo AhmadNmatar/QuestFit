@@ -1,17 +1,22 @@
 import { makeAutoObservable } from "mobx";
 import { items } from "/src/data/items";
 import { getDailyActivityFromHealthProviders } from "./healthSource";
+import { exercisesConst } from "src/exercisesConst"
 
 class QuestFitModel {
   // -------------------------
   // Daily quests (core requirement)
   // -------------------------
   dailyQuests = [
-    { id: 1, task: "Walk 5000 steps", isChecked: false },
-    { id: 2, task: "3 sets of push-ups", isChecked: false },
-    { id: 3, task: "3 sets of squats", isChecked: false },
-    { id: 4, task: "10 min stretching", isChecked: false },
+    { task_id: 1, exercise_id: 0, task: "Walk 5000 steps", isChecked: false },
+    { task_id: 2, exercise_id: 1, task: "3 sets of push-ups", isChecked: false },
+    { task_id: 3, exercise_id: 9, task: "3 sets of squats", isChecked: false },
+    { task_id: 4, exercise_id: -1, task: "10 min stretching", isChecked: false },
   ];
+
+  query = ""
+
+  searchResults = []
 
   // -------------------------
   // History (used by your History tab)
@@ -174,6 +179,37 @@ class QuestFitModel {
     if (!stepQuest.isChecked && this.todayStepCountCB >= this.activityGoal.steps) {
       this.toggleQuest(stepQuest.id);
     }
+  }
+
+  setSearchQuery(query) {
+    if(query) this.query = query
+    else {
+      this.query = ""
+      console.log("query undefined")
+    }
+
+    console.log("query made ", this.query)
+  }
+
+  // searches after exercises by title and uses soft search
+  searchExercises(query) {
+    if (!query || query.trim() === "") return [];
+
+    const lower = query.toLowerCase();
+
+    const exercises = exercisesConst.filter(searchExerciseCB).slice(0, 10);
+
+    this.searchResults = exercises
+    console.log(exercises, " ", this.searchResults)
+
+    function searchExerciseCB(element) {
+      return element.title.toLowerCase().includes(lower);
+    }
+  }
+
+  //
+  addExercises(exercise) {
+
   }
 
   // -------------------------

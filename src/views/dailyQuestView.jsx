@@ -53,7 +53,7 @@ export default function DailyQuestView({
       {quests.map(function questMapCB(quest) {
         return (
           <TouchableOpacity
-            key={quest.id}
+            key={quest.task_id}
             style={styles.questRow}
             onPress={function toggleQuestACB() {
               onToggle(quest.id);
