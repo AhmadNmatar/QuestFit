@@ -10,3 +10,7 @@ export const WEATHERSTACK_URL = "http://api.weatherstack.com/current?access_key=
 export const WEATHERSTACK_KEY = "0ebc4793691e5c94d1047068d3ac0dd6"
 
 // Last API will need to talk about
+
+export const EXERCISES_URL = "https://api.api-ninjas.com/v1/exercises?name="
+
+export const EXERCISES_KEY = "bKhUgPmmIICLMe5f7bhDb4cyhVYqT6yW6TBgeOPk"

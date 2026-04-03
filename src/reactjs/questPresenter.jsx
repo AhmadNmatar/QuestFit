@@ -14,11 +14,7 @@ function (props) {
         props.model.syncDailyActivityFromDeviceACB();
     }, [props.model]);
 
-    const ps = {
-        data: props.model.searchResults,
-        promise: "empty",
-        error: null,
-    }
+    const ps = props.model.searchResultsPromiseState
 
     return (
         <ScrollView style={ styles.screen } contentContainerStyle={ styles.page }>
@@ -42,6 +38,7 @@ function (props) {
     );
 
     function renderExercises() {
+        console.log(ps)
         if(!ps || ps.error || !ps.data) {
             return (
                 <SuspenseView 

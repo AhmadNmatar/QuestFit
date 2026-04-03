@@ -2,21 +2,23 @@ import { makeAutoObservable } from "mobx";
 import { items } from "/src/data/items";
 import { getDailyActivityFromHealthProviders } from "./healthSource";
 import { exercisesConst } from "src/exercisesConst"
+import { getExercises } from "./exerciseSource";
+import { resolvePromise } from "./resolvePromise"
 
 class QuestFitModel {
   // -------------------------
   // Daily quests (core requirement)
   // -------------------------
   dailyQuests = [
-    { task_id: 1, exercise_id: 0, task: "Walk 5000 steps", isChecked: false },
-    { task_id: 2, exercise_id: 1, task: "3 sets of push-ups", isChecked: false },
-    { task_id: 3, exercise_id: 9, task: "3 sets of squats", isChecked: false },
-    { task_id: 4, exercise_id: -1, task: "10 min stretching", isChecked: false },
+    { id: 1, task: "Walk 5000 steps", isChecked: false },
+    { id: 2, task: "3 sets of push-ups", isChecked: false },
+    { id: 3, task: "3 sets of squats", isChecked: false },
+    { id: 4, task: "10 min stretching", isChecked: false },
   ];
 
   query = ""
 
-  searchResults = []
+  searchResultsPromiseState = {}
 
   // -------------------------
   // History (used by your History tab)
@@ -182,29 +184,13 @@ class QuestFitModel {
   }
 
   setSearchQuery(query) {
-    if(query) this.query = query
-    else {
-      this.query = ""
-      console.log("query undefined")
-    }
-
-    console.log("query made ", this.query)
+    this.query = query
   }
 
   // searches after exercises by title and uses soft search
   searchExercises(query) {
-    if (!query || query.trim() === "") return [];
-
-    const lower = query.toLowerCase();
-
-    const exercises = exercisesConst.filter(searchExerciseCB).slice(0, 10);
-
-    this.searchResults = exercises
-    console.log(exercises, " ", this.searchResults)
-
-    function searchExerciseCB(element) {
-      return element.title.toLowerCase().includes(lower);
-    }
+    const prms = getExercises(query)
+    resolvePromise(prms, this.searchResultsPromiseState)
   }
 
   //

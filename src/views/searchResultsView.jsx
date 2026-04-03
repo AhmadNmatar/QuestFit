@@ -18,8 +18,7 @@ export function SearchResultsView(props) {
     );
 
     function renderExercisesACB(element) {
-        console.log(element)
-        const exercise = element.item.title
+        const exercise = element.item.name
         return (            
             <View style={ styles.box }>
                 <Text style={ styles.text }>{ exercise }</Text>
@@ -35,7 +34,7 @@ export function SearchResultsView(props) {
     }
 
     function resultsKeyExtractorACB(item) {
-        return item.toString();
+        return item.name;
     }
 }
 
