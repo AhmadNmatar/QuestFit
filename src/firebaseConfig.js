@@ -1,9 +1,29 @@
-// We will add database here
+import { Platform } from 'react-native';
+import { initializeApp, getApps, getApp } from 'firebase/app';
+import { getFirestore } from 'firebase/firestore';
+import {
+  getAuth,
+  initializeAuth,
+  getReactNativePersistence,
+} from 'firebase/auth';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
 export const firebaseConfig = {
-  apiKey: "AIzaSyAoRfRjcKzD3EP0Vx_Cy8wH9ttb9qzaqGQ",
-  authDomain: "quest-fit-9570c.firebaseapp.com",
-  projectId: "quest-fit-9570c",
-  storageBucket: "quest-fit-9570c.firebasestorage.app",
-  messagingSenderId: "20929696734",
-  appId: "1:20929696734:web:3d9d585ad849f79cd2834f"
+  apiKey: "AIzaSyAqO8NOZ3I1k4hJjYOiehlQ0vcawIvMc1M",
+  authDomain: "questfit-13fcb.firebaseapp.com",
+  projectId: "questfit-13fcb",
+  storageBucket: "questfit-13fcb.firebasestorage.app",
+  messagingSenderId: "600156736484",
+  appId: "1:600156736484:web:bb725f59359a12bfd155f1"
 };
+
+const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+
+export const auth =
+  Platform.OS === 'web'
+    ? getAuth(app)
+    : initializeAuth(app, {
+        persistence: getReactNativePersistence(AsyncStorage),
+      });
+
+export const db = getFirestore(app);

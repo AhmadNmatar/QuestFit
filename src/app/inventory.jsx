@@ -1,9 +1,11 @@
 import { Text } from "react-native"
 import { InventoryPresenter } from "../reactjs/inventoryPresenter"
-  
-// TODO pass reactive model down to presenters
+import {reactiveModel } from "../mobxReactiveModel"
+
+
+
 export default function InventoryPage() { 
     
-    return <InventoryPresenter/>
+    return <InventoryPresenter model={reactiveModel}/>
 
 }

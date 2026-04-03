@@ -6,12 +6,20 @@ class QuestFitModel {
   // -------------------------
   // Daily quests (core requirement)
   // -------------------------
+  user = {};
+  
   dailyQuests = [
     { id: 1, task: "Walk 5000 steps", isChecked: false },
     { id: 2, task: "3 sets of push-ups", isChecked: false },
     { id: 3, task: "3 sets of squats", isChecked: false },
     { id: 4, task: "10 min stretching", isChecked: false },
   ];
+
+  //-----------------------
+  
+  setCurrnetUser(user){
+    this.user = user;
+  }
 
   // -------------------------
   // History (used by your History tab)

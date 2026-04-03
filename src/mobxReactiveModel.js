@@ -1,11 +1,20 @@
-import "/src/teacherFetch.js";
-import { observable, configure, reaction } from "mobx";
+import { observable, configure, autorun, reaction } from "mobx";
 import { model } from "/src/fitnessModel.js";
 import { connectToPersistence } from "./firestoreModel";
+import { auth } from "./firebaseConfig.js";
 
 configure({ enforceActions: "never" });
 
 export const reactiveModel = observable(model);
+
+// Auth state listener
+autorun(() => {
+  const unsubscribe = auth.onAuthStateChanged((user) => {
+    reactiveModel.user = user;
+  });
+  console.log(unsubscribe);
+  return unsubscribe;
+});
 
 // -------------------------
 // History date reaction

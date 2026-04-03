@@ -1,9 +1,11 @@
 import { Stack, Tabs } from "expo-router"
-import { Text } from "react-native"
+import { Text, View } from "react-native"
 import { observer } from "mobx-react-lite"
 import { useFonts } from "expo-font"
 import { font } from "src/theme/metrics.js"
 import { SuspenseView } from "/src/views/suspenseView.jsx"
+import { SignInUpView } from "../views/signInUpView.jsx"
+import { reactiveModel } from "../mobxReactiveModel.js"
 
 const dummyPromise = new Promise(() => {});
 
@@ -17,7 +19,10 @@ function RootLayout() {
   if (!fontsLoaded) {
     return null;
   }
-
+  // lock the app if user not inlogged
+  if (!reactiveModel.user) {
+    return <SignInUpView setCurrentUser={() => {}} />;
+  }
 
   /*
   if(!reactiveModel.ready) {
@@ -72,6 +77,13 @@ function RootLayout() {
         name="inventory"
         options={{
           title: "Inventory",
+          tabBarIcon: function renderTabBarIconACB() {return <Text></Text>},
+        }}
+      />
+      <Tabs.Screen
+        name="profile"
+        options={{
+          title: "Profile",
           tabBarIcon: function renderTabBarIconACB() {return <Text></Text>},
         }}
       />
