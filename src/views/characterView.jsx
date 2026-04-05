@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import { font } from  "src/theme/metrics.js"
+import { font } from "src/theme/metrics";
 
 export default function CharacterView({ character }) {
   const xpPercent = (character.xp / character.xpToNext) * 100;
@@ -19,9 +19,9 @@ export default function CharacterView({ character }) {
 
 const styles = StyleSheet.create({
   card: { backgroundColor: '#16213e', borderRadius: 12, padding: 16, marginBottom: 20, alignItems: 'center' },
-  name: { fontSize: 24, fontWeight: 'bold', fontFamily: font.family, color: '#fff' },
-  level: { fontSize: 16, color: '#e0c97f', marginBottom: 10 },
+  name: { fontSize: 24, fontWeight: 'bold', fontFamily: font.text, color: '#fff' },
+  level: { fontSize: 16, fontFamily: font.text, color: '#e0c97f', marginBottom: 10 },
   xpBarBg: { width: '100%', height: 10, backgroundColor: '#333', borderRadius: 5, overflow: 'hidden' },
   xpBarFill: { height: '100%', backgroundColor: '#e0c97f', borderRadius: 5 },
-  xpText: { color: '#aaa', marginTop: 6, fontSize: 13 },
+  xpText: { fontFamily: font.text, color: '#aaa', marginTop: 6, fontSize: 13 },
 });

@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, TextInput } from 'react-native';
-import { font } from "src/theme/metrics.js";
+import { font } from "src/theme/metrics";
 
 export default function DailyQuestView({
   quests,
@@ -80,7 +80,7 @@ const styles = StyleSheet.create({
   heading: {
     fontSize: 20,
     fontWeight: 'bold',
-    fontFamily: font.family,
+    fontFamily: font.text,
     color: '#e0c97f',
     marginBottom: 12,
   },
@@ -91,10 +91,12 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   activityText: {
+    fontFamily: font.text,
     color: '#d9d9d9',
     marginBottom: 4,
   },
   sourceText: {
+    fontFamily: font.text,
     color: '#b5b5b5',
     marginBottom: 10,
     fontSize: 12,
@@ -106,6 +108,7 @@ const styles = StyleSheet.create({
     paddingVertical: 5,
   },
   syncButtonText: {
+    fontFamily: font.text,
     color: '#16213e',
     fontWeight: 'bold',
   },
@@ -113,6 +116,7 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   manualTitle: {
+    fontFamily: font.text,
     color: '#e0c97f',
     marginBottom: 6,
   },
@@ -120,6 +124,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#e0c97f',
     borderRadius: 8,
+    fontFamily: font.text,
     color: '#f0f0f0',
     paddingHorizontal: 10,
     paddingVertical: 7,
@@ -143,10 +148,12 @@ const styles = StyleSheet.create({
   },
   questText: {
     fontSize: 16,
+    fontFamily: font.text,
     color: '#ccc',
   },
   doneText: {
     textDecorationLine: 'line-through',
+    fontFamily: font.text,
     color: '#666',
   },
 });

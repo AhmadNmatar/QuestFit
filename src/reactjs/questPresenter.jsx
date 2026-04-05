@@ -1,9 +1,12 @@
 import { observer } from "mobx-react-lite"
 import { useEffect } from "react";
+import { ScrollView, StyleSheet } from "react-native"
 import DailyQuestView from "../views/dailyQuestView";
 import { SearchFormView } from "src/views/searchFormView";
 import { SearchResultsView } from "src/views/searchResultsView";
 import { SuspenseView } from "src/views/suspenseView";
+import { colors } from "src/theme/colors"
+import { spacing } from "/src/theme/metrics";
 
 export const Quest = observer(
 function (props) {
@@ -11,14 +14,10 @@ function (props) {
         props.model.syncDailyActivityFromDeviceACB();
     }, [props.model]);
 
-    const ps = {
-        data: ["dummy data 1", "dummy data 2", "dummy data 3"],
-        promise: "empty",
-        error: null,
-    }
+    const ps = props.model.searchResultsPromiseState
 
     return (
-        <>
+        <ScrollView style={ styles.screen } contentContainerStyle={ styles.page }>
             <DailyQuestView 
                 quests={ props.model.dailyQuests }
                 onToggle={ setCheckedACB }
@@ -30,14 +29,16 @@ function (props) {
                 onManualDistanceChange={ setManualDistanceACB }
             />
             <SearchFormView 
+                text={props.model.query}
                 changeText={ changeTextACB }
                 search={ searchACB }
             />
             {renderExercises()}
-        </>
+        </ScrollView>
     );
 
     function renderExercises() {
+        console.log(ps)
         if(!ps || ps.error || !ps.data) {
             return (
                 <SuspenseView 
@@ -82,10 +83,24 @@ function (props) {
     }
 
     function changeTextACB(element) {
-        console.log("changed text to ", element)
+        props.model.setSearchQuery(element)
+        console.log("change text to ", element)
     }
 
     function searchACB() {
+        props.model.searchExercises(props.model.query)
         console.log("search")
     }
+});
+
+const styles = StyleSheet.create({
+  screen: {
+    backgroundColor: colors.background,
+  },
+  page: {
+    padding: spacing.md,
+    gap: spacing.md,
+    backgroundColor: colors.background,
+    minHeight: "100%",
+  },
 });

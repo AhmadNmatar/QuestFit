@@ -1,6 +1,9 @@
 import { makeAutoObservable } from "mobx";
 import { items } from "/src/data/items";
 import { getDailyActivityFromHealthProviders } from "./healthSource";
+import { exercisesConst } from "src/exercisesConst"
+import { getExercises } from "./exerciseSource";
+import { resolvePromise } from "./resolvePromise"
 
 class QuestFitModel {
   // -------------------------
@@ -20,6 +23,10 @@ class QuestFitModel {
   setCurrnetUser(user){
     this.user = user;
   }
+
+  query = ""
+
+  searchResultsPromiseState = {}
 
   // -------------------------
   // History (used by your History tab)
@@ -182,6 +189,21 @@ class QuestFitModel {
     if (!stepQuest.isChecked && this.todayStepCountCB >= this.activityGoal.steps) {
       this.toggleQuest(stepQuest.id);
     }
+  }
+
+  setSearchQuery(query) {
+    this.query = query
+  }
+
+  // searches after exercises by title and uses soft search
+  searchExercises(query) {
+    const prms = getExercises(query)
+    resolvePromise(prms, this.searchResultsPromiseState)
+  }
+
+  //
+  addExercises(exercise) {
+
   }
 
   // -------------------------

@@ -22,6 +22,10 @@ const calendarTheme = {
 
   arrowColor: colors.accent,
   textSectionTitleColor: colors.textSecondary,
+
+  textDayFontFamily: font.text,
+  textMonthFontFamily: font.text,
+  textDayHeaderFontFamily: font.text,
 };
 
 export function HistoryCalendarView(props) {
@@ -49,7 +53,7 @@ const styles = StyleSheet.create({
   },
   heading: {
     color: colors.accent,
-    fontFamily: font.family,
+    fontFamily: font.text,
     fontSize: fontSize.lg,
     fontWeight: fontWeight.bold,
     marginBottom: spacing.sm,

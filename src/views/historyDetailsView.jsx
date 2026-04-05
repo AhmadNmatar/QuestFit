@@ -96,7 +96,7 @@ const styles = StyleSheet.create({
   heading: {
     fontSize: fontSize.xxl,
     fontWeight: fontWeight.bold,
-    fontFamily: font.family,
+    fontFamily: font.text,
     color: colors.accent,
     marginBottom: spacing.lg,
   },
@@ -109,11 +109,13 @@ const styles = StyleSheet.create({
   buttonText: {
     color: colors.accent,
     fontWeight: fontWeight.medium,
+    fontFamily: font.text,
   },
 
   emptyText: {
     color: colors.textSecondary,
     fontSize: fontSize.md,
+    fontFamily: font.text,
   },
 
   entryCard: {
@@ -125,12 +127,14 @@ const styles = StyleSheet.create({
     color: colors.textPrimary,
     fontSize: fontSize.lg,
     fontWeight: fontWeight.medium,
+    fontFamily: font.text,
     marginLeft: spacing.sm,
   },
 
   dateText: {
     color: colors.textSecondary,
     fontSize: fontSize.sm,
+    fontFamily: font.text,
     marginVertical: spacing.xs,
   },
 
@@ -138,12 +142,14 @@ const styles = StyleSheet.create({
     marginLeft: spacing.sm,
     fontSize: fontSize.sm,
     fontWeight: fontWeight.medium,
+    fontFamily: font.text,
   },
 
   rewardText: {
     color: colors.accent,
     marginLeft: spacing.sm,
     fontSize: fontSize.sm,
+    fontFamily: font.text,
   },
 
   row: {

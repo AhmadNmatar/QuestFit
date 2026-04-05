@@ -6,6 +6,8 @@ import {
   View,
 } from 'react-native';
 
+import { font } from "src/theme/metrics"
+
 export function InventroyDetailsView(props){
 
     return (
@@ -107,16 +109,19 @@ const styles = StyleSheet.create({
         color: '#FFFFFF',
         fontSize: 15,
         fontWeight: '700',
+        fontFamily: font.text,
     },
     detailsRarity: {
         color: '#60A5FA',
         fontSize: 12,
         marginTop: 2,
+        fontFamily: font.text,
     },
     detailsDescription: {
         color: '#CBD5E1',
         fontSize: 12,
         lineHeight: 18,
+        fontFamily: font.text,
     },
     emptyText: {
         color: '#94A3B8',
