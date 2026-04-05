@@ -1,8 +1,7 @@
 // Persistence code here
 
-import {db, auth} from "/src/firebaseConfig.js"
+import {db} from "/src/firebaseConfig.js"
 import {doc, setDoc, getDoc, onSnapshot} from "firebase/firestore";
-import { reactiveModel } from "./mobxReactiveModel.js";
 
 
 

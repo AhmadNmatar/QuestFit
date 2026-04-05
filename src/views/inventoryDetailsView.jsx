@@ -36,56 +36,7 @@ const styles = StyleSheet.create({
         backgroundColor: '#08152E',
         padding: 12,
     },
-    header: {
-        marginBottom: 10,
-        marginTop: 10
-    },
-    title: {
-        color: 'white',
-        fontSize: 36,
-        fontWeight: '700',
-    },
-    listContainer: {
-        flex:1,
-        paddingBottom: 8,
-    },
-    listWrapper: {
-        height: '40%', 
-    },
-    items: {
-        flexDirection: 'row',
-        flexWrap: 'wrap',
-        justifyContent: 'space-between',
-    },
-    itemCard: {
-        width: '48%',
-        backgroundColor: '#102349',
-        borderRadius: 12,
-        padding: 12,
-        marginBottom: 10,
-        borderWidth: 1,
-        borderColor: '#1E3A6D',
-    },
-    selectedCard: {
-        borderColor: '#60A5FA',
-        backgroundColor: '#16305E',
-    },
-    itemIcon: {
-        fontSize: 22,
-        marginBottom: 8,
-    },
-    itemName: {
-        color: '#FFFFFF',
-        fontSize: 13,
-        fontWeight: '600',
-    },
-    itemType: {
-        color: '#94A3B8',
-        fontSize: 11,
-        marginTop: 4,
-    },
     detailsBox: {
-        marginTop: 10,
         backgroundColor: '#102349',
         borderRadius: 14,
         padding: 14,
@@ -122,9 +73,5 @@ const styles = StyleSheet.create({
         fontSize: 12,
         lineHeight: 18,
         fontFamily: font.text,
-    },
-    emptyText: {
-        color: '#94A3B8',
-        fontSize: 12,
     },
     })

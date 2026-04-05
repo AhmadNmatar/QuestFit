@@ -1,8 +1,6 @@
 
 
-import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, Alert } from 'react-native';
-
 export function ProfileView(props) {
 
     const handleLogoutPress = () => {
@@ -31,12 +29,12 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
         padding: 20,
-        backgroundColor: '#e6e7a9',
+        backgroundColor: '#08152E',
     },
     welcome: {
         fontSize: 24,
         fontWeight: 'bold',
-        color: '#384436',
+        color: 'white',
         marginBottom: 40,
     },
     logoutButton: {

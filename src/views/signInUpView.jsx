@@ -9,7 +9,7 @@ export function SignInUpView(props) {
   const [password, setPassword] = useState('');
   const [isSignUp, setIsSignUp] = useState(false);
   const [loading, setLoading] = useState(false);
-  const user = null;
+  const [error, setError] = useState(false)
 
 const handleAuth = async () => {
     if (!email || !password) {
@@ -34,6 +34,7 @@ const handleAuth = async () => {
       router.replace('/');
     } catch (error) {
       Alert.alert('Auth Error', error.message);
+      setError(true)
     } finally {
       setLoading(false);
     }
@@ -42,6 +43,7 @@ const handleAuth = async () => {
 
   return (
     <View style={styles.container}>
+       {error ? <Text style={styles.errorText}>Incorrect email or password, try again!</Text> : <></>}
       <Text style={styles.title}>QuestFit</Text>
       <Text style={styles.subtitle}>{isSignUp ? 'Sign Up' : 'Sign In'}</Text>
       
@@ -84,18 +86,18 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     padding: 20,
-    backgroundColor: '#e6e7a9',
+    backgroundColor: '#08152E',
   },
   title: {
     fontSize: 32,
     fontWeight: 'bold',
-    color: '#384436',
+    color: 'white',
     marginBottom: 10,
     fontFamily: 'WinkyRough-Regular',
   },
   subtitle: {
     fontSize: 20,
-    color: '#384436',
+    color: 'white',
     marginBottom: 30,
   },
   input: {
@@ -123,9 +125,14 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   toggleText: {
-    color: '#384436',
+    color: 'white',
     fontSize: 16,
     textDecorationLine: 'underline',
   },
+  errorText:{
+    color : 'red',
+    fontSize: 14,
+    marginBottom: 10,
+  }
 });
 

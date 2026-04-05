@@ -59,35 +59,35 @@ function RootLayout() {
         name="index"
         options={{
           title: "Home",
-          tabBarIcon: function renderTabBarIconACB() {return <Text></Text>},
+          tabBarIcon: function renderTabBarIconACB(focused) {return <Text style={{ color: focused ? 'white' : '#cec7a2' }}>🏠</Text>},
         }}
       />
       <Tabs.Screen
         name="quest"
         options={{
           title: "Quest",
-          tabBarIcon: function renderTabBarIconACB() {return <Text></Text>},
+          tabBarIcon: function renderTabBarIconACB(focused) {return <Text style={{ color: focused ? 'white' : '#cec7a2' }}>⚔️</Text>},
         }}
       />
       <Tabs.Screen
         name="history"
         options={{
           title: "History",
-          tabBarIcon: function renderTabBarIconACB() {return <Text></Text>},
+          tabBarIcon: function renderTabBarIconACB(focused) {return<Text style={{ color: focused ? 'white' : '#cec7a2' }}>📅</Text>},
         }}
       />
       <Tabs.Screen
         name="inventory"
         options={{
           title: "Inventory",
-          tabBarIcon: function renderTabBarIconACB() {return <Text></Text>},
+          tabBarIcon: function renderTabBarIconACB(focused) {return <Text style={{ color: focused ? 'white' : '#cec7a2' }}>🎒</Text>},
         }}
       />
       <Tabs.Screen
         name="profile"
         options={{
           title: "Profile",
-          tabBarIcon: function renderTabBarIconACB() {return <Text></Text>},
+          tabBarIcon: function renderTabBarIconACB(focused) {return <Text style={{ color: focused ? 'white' : '#cec7a2' }}>⚙︎</Text>},
         }}
       />
     </Tabs>
