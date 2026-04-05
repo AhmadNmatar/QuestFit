@@ -3,7 +3,8 @@ import {InventoryView} from "../views/inventoryView";
 import React, { useState } from 'react';
 
 
-export function InventoryPresenter(props){
+const InventoryPresenter = observer(
+  function(props){
 
         const mockItems = [
         {
@@ -86,22 +87,6 @@ export function InventoryPresenter(props){
         rarity: 'Common',
         description: 'Restores energy and allows skipping one failed quest penalty.',
       },
-      {
-        id: '11',
-        name: 'Golden Medal',
-        icon: '🏅',
-        type: 'Achievement',
-        rarity: 'Epic',
-        description: 'Earned after maintaining a long workout streak.',
-      },
-      {
-        id: '12',
-        name: "Hero's Cup",
-        icon: '🏆',
-        type: 'Achievement',
-        rarity: 'Legendary',
-        description: 'Awarded for completing the hardest quests consistently.',
-      },
         ];
         const [selectedItem, setSelectedItem] = useState(null);
 
@@ -116,4 +101,6 @@ export function InventoryPresenter(props){
         {selectedItem ? <InventroyDetailsView currentItem={selectedItem}/> : null}
     </>
     )
-}
+  }
+)
+export {InventoryPresenter};
