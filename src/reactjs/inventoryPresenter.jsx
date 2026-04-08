@@ -1,7 +1,7 @@
 import { InventroyDetailsView } from "../views/inventoryDetailsView";
 import {InventoryView} from "../views/inventoryView";
 import React, { useState } from 'react';
-
+import { observer } from 'mobx-react-lite';
 
 const InventoryPresenter = observer(
   function(props){
