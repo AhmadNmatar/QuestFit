@@ -87,7 +87,7 @@ function RootLayout() {
         name="profile"
         options={{
           title: "Profile",
-          tabBarIcon: function renderTabBarIconACB(focused) {return <Text style={{ color: focused ? 'white' : '#cec7a2' }}>⚙︎</Text>},
+          tabBarIcon: function renderTabBarIconACB(focused) {return <Text style={{ color: focused ? 'white' : '#cec7a2' }}>👤</Text>},
         }}
       />
     </Tabs>
