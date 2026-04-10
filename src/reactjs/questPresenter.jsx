@@ -62,7 +62,6 @@ function (props) {
     );
 
     function renderExercises() {
-        console.log(ps)
         if(!ps || ps.error || !ps.data) {
             return (
                 <SuspenseView 
@@ -95,7 +94,7 @@ function (props) {
     }
 
     function addExerciseACB(element) {
-        console.log("add exercise ", element)
+        props.model.addExercises(element.item);
     }
 
     function setCheckedACB(element) {

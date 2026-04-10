@@ -31,11 +31,13 @@ class QuestFitModel {
 
   user = {};
   
+  // Will in future make first a list called routine that can be called from firebase
+  // and then changed into dailyQuest after checking weather and date to keep track of which routine should be shown
   dailyQuests = [
-    { id: 1, task: "Walk 5000 steps", isChecked: false },
-    { id: 2, task: "3 sets of push-ups", isChecked: false },
-    { id: 3, task: "3 sets of squats", isChecked: false },
-    { id: 4, task: "10 min stretching", isChecked: false },
+    { id: "Walk", task: "Walk 5000 steps", isChecked: false },
+    { id: "Pushups", task: "3 sets of push-ups", isChecked: false },
+    { id: "Squats", task: "3 sets of squats", isChecked: false },
+    { id: "Stretching", task: "10 min stretching", isChecked: false },
   ];
 
   setCurrnetUser(user){
@@ -255,7 +257,12 @@ class QuestFitModel {
   }
 
   addExercises(exercise) {
-
+    let item = {
+      id : exercise.name,
+      task : `3 sets of ${exercise.name}`,
+      isChecked : false,
+    }
+    this.dailyQuests = [...this.dailyQuests, item];
   }
 
   addHistoryEntry(entry) {
