@@ -30,7 +30,6 @@ So far, we have built the main structure of the app and connected the most impor
 
 ### Main Files
 
-- `README.md`: short project description and project overview
 - `package.json`: project dependencies and scripts
 - `app.json`: Expo app configuration
 - `babel.config.js`: Babel configuration
