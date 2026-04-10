@@ -1,7 +1,5 @@
-// Persistence code here
-
 import {db} from "/src/firebaseConfig.js"
-import {doc, setDoc, getDoc, onSnapshot} from "firebase/firestore";
+import {doc, setDoc, getDoc} from "firebase/firestore";
 
 
 
@@ -88,22 +86,3 @@ export function connectToPersistence(model, reaction) {
 
   loadUserDataACB();
 }
-/**
- *    function setupListener() {
-        const uid = getDocumentId();
-        if (unsubscribeDoc) unsubscribeDoc();
-        if (uid === 'anonymous') return;
-
-        const document = doc(db, COLLECTION, uid);
-        unsubscribeDoc = onSnapshot(document, (snapshot) => {
-            if (snapshot.exists()) {
-                const data = snapshot.data();
-                model.currentDishId = data?.currentDish || null;
-                model.dishes = data?.favoritDishes || [];
-                model.numberOfGuests = data?.numOfGuestes || 2;
-            }
-            model.ready = true;
-        });
-    }
-
- */

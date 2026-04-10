@@ -3,7 +3,7 @@ import { View, Text, StyleSheet } from 'react-native';
 import { font } from "src/theme/metrics";
 
 export default function CharacterView({ character }) {
-  const xpPercent = (character.xp / character.xpToNext) * 100;
+  const xpPercent = Math.min(100, (character.xp / character.xpToNext) * 100);
 
   return (
     <View style={styles.card}>

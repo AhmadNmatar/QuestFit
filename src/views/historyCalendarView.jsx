@@ -29,7 +29,6 @@ const calendarTheme = {
 };
 
 export function HistoryCalendarView(props) {
-  // Adapts the calendar library's day object to the presenter callback
   function calendarDayPressACB(dayObj) {
     props.dayPressACB(dayObj.dateString);
   }

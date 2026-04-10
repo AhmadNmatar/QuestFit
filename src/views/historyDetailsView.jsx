@@ -6,7 +6,6 @@ import { spacing, fontSize, fontWeight, font } from "/src/theme/metrics";
 import { cardStyle, innerCardStyle, buttonStyle } from "/src/theme/components";
 
 export function HistoryDetailsView(props) {
-  // Maps one history entry into one card in the details section
   function historyEntryMapCB(entry) {
     const statusColor = getStatusColorCB(entry.status);
     const statusIcon = getStatusIconCB(entry.status);
@@ -37,26 +36,22 @@ export function HistoryDetailsView(props) {
     );
   }
 
-  // Returns color based on quest status
   function getStatusColorCB(status) {
     if (status === "completed") return colors.success;
     if (status === "failed") return colors.error;
     return colors.warning;
   }
 
-  // Returns icon name based on quest status
   function getStatusIconCB(status) {
     if (status === "completed") return "check-circle";
     if (status === "failed") return "cancel";
     return "warning";
   }
 
-  // Checks whether there are entries to display
   function hasEntriesCB() {
     return props.entries && props.entries.length > 0;
   }
 
-  // Builds the heading text depending on whether a date is selected
   function getHeadingTextCB() {
     if (!props.selectedDate) {
       return "📜 All Quests";

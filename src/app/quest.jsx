@@ -1,6 +1,6 @@
 import { Quest } from "../reactjs/questPresenter.jsx"
-import { model } from "../fitnessModel";
+import { reactiveModel } from "../mobxReactiveModel";
   
 export default function QuestPage() {
-    return <Quest model={ model } />;
+    return <Quest model={ reactiveModel } />;
 }
