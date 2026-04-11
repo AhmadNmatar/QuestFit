@@ -31,6 +31,7 @@ export function connectToPersistence(model, reaction) {
 
   async function writeACB() {
     const uid = getDocumentId();
+
     if (!model.ready || !uid) return;
 
     try {
@@ -48,7 +49,7 @@ export function connectToPersistence(model, reaction) {
         { merge: true }
       );
     } catch (err) {
-      console.error("Error writing data:", err);
+      console.error(err);
     }
   }
 
@@ -68,16 +69,17 @@ export function connectToPersistence(model, reaction) {
       if (snapshot.exists()) {
         const data = snapshot.data();
 
-        if (data.dailyQuests !== undefined) model.dailyQuests = data.dailyQuests;
-        if (data.history !== undefined) model.history = data.history;
-        if (data.inventory !== undefined) model.inventory = data.inventory;
-        if (data.character !== undefined) model.character = data.character;
-        if (data.activityGoal !== undefined) model.activityGoal = data.activityGoal;
-        if (data.manualActivity !== undefined) model.manualActivity = data.manualActivity;
+        model.dailyQuests = data?.dailyQuests ;
+        model.history = data?.history;
+        model.inventory = data?.inventory;
+        model.character = data?.character;
+        model.activityGoal = data?.activityGoal;
+        model.manualActivity = data?.manualActivity;
       }
     } catch (err) {
-      console.error("Error loading data:", err);
+      console.error('Error loading data:', err);
     } finally {
+
       model.ready = true;
     }
   }

@@ -6,6 +6,7 @@ import { auth } from "./firebaseConfig.js";
 configure({ enforceActions: "never" });
 
 export const reactiveModel = observable(model);
+
 //window.myModel= reactiveModel;
 autorun(() => {
   const unsubscribe = auth.onAuthStateChanged((user) => {
