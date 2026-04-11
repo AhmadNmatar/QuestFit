@@ -86,6 +86,7 @@ export function HistoryDetailsView(props) {
 const styles = StyleSheet.create({
   card: {
     ...cardStyle,
+    borderWidth: 0,
   },
 
   heading: {
@@ -97,14 +98,20 @@ const styles = StyleSheet.create({
   },
 
   button: {
-    ...buttonStyle,
-    marginBottom: spacing.md,
+    alignSelf: "flex-start",
+    borderWidth: 1,
+    borderColor: colors.accent,
+    borderRadius: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    marginBottom: 12,
+    backgroundColor: "transparent",   // 👈 important
   },
 
   buttonText: {
-    color: colors.accent,
-    fontWeight: fontWeight.medium,
     fontFamily: font.text,
+    color: colors.accent,             // gold text on dark background
+    fontWeight: "bold",
   },
 
   emptyText: {

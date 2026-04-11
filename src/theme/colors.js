@@ -81,7 +81,28 @@ const lightTheme = {
   selectedDayText: "#ffffff",
 };
 
-export const colors = goldTheme;
+const questTheme = {
+  background: "#0f172a",
+  card: "#16213e",
+  cardInner: "#1d2b4f",
+  border: "#e0c97f",
+
+  accent: "#e0c97f",
+
+  textPrimary: "#d9d9d9",
+  textSecondary: "#b5b5b5",
+  textDisabled: "#666666",
+
+  success: "#7ed957",
+  error: "#ff6b6b",
+  warning: "#e0c97f",
+
+  selectedDay: "#e0c97f",
+  selectedDayText: "#16213e",
+};
+
+export const colors = questTheme;
+// export const colors = goldTheme;
 // export const colors = purpleTheme;
 // export const colors = emeraldTheme;
 // export const colors = lightTheme;

@@ -49,6 +49,7 @@ export function HistoryCalendarView(props) {
 const styles = StyleSheet.create({
   card: {
     ...cardStyle,
+    borderWidth: 0,
   },
   heading: {
     color: colors.accent,
