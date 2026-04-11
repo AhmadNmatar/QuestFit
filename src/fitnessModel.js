@@ -29,6 +29,7 @@ class QuestFitModel {
     "Your progress echoes through the hall of champions.",
   ];
 
+  
   user = {};
   
   // Will in future make first a list called routine that can be called from firebase
@@ -100,6 +101,7 @@ class QuestFitModel {
 
   constructor() {
     makeAutoObservable(this);
+    this.searchResultsPromiseState = { promise: null, data: null, error: null };
   }
 
   get dailyActivityCB() {
