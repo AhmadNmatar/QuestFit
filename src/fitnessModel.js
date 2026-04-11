@@ -101,7 +101,7 @@ class QuestFitModel {
 
   constructor() {
     makeAutoObservable(this);
-    this.searchResultsPromiseState = { promise: null, data: null, error: null };
+    this.searchResultsPromiseState = {};
   }
 
   get dailyActivityCB() {

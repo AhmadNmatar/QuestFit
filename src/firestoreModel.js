@@ -69,12 +69,12 @@ export function connectToPersistence(model, reaction) {
       if (snapshot.exists()) {
         const data = snapshot.data();
 
-        model.dailyQuests = data?.dailyQuests ;
-        model.history = data?.history;
-        model.inventory = data?.inventory;
-        model.character = data?.character;
-        model.activityGoal = data?.activityGoal;
-        model.manualActivity = data?.manualActivity;
+        model.dailyQuests = data?.dailyQuests || model.dailyQuests || [];
+        model.history = data?.history || model.history || [];
+        model.inventory = data?.inventory || model.inventory || [];
+        model.character = { ...model.character, ...data?.character };
+        model.activityGoal = data?.activityGoal || model.activityGoal || { steps: 5000, distanceKm: 0 };
+        model.manualActivity = data?.manualActivity || model.manualActivity || { steps: 0, distanceKm: 0 };
       }
     } catch (err) {
       console.error('Error loading data:', err);
