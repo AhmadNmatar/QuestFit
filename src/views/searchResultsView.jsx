@@ -32,10 +32,10 @@ export function SearchResultsView(props) {
         function addExerciseACB() {
             (exerciseInRoutine)? console.log("already in routine") : props.addExercise(element)
         }
-
+        
         function inRoutineSearchCB(exercise) {
             return exercise.id === exerciseName;
-        }
+        }       
     }
 
     function resultsKeyExtractorACB(item) {

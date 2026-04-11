@@ -26,4 +26,4 @@ reaction(getSelectedHistoryDateACB, selectedHistoryDateSideEffectACB);
 
 connectToPersistence(reactiveModel, reaction);
 
-reactiveModel.searchExercises("")
+//reactiveModel.searchExercises("")

@@ -45,7 +45,7 @@ class QuestFitModel {
     this.user = user;
   }
 
-
+  searchResultsPromiseState = {}
 
   history = [
     {
