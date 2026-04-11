@@ -15,7 +15,7 @@ export const radius = {
 
 export const font = {
   title: "Jacquard",
-  text: "WinkyRough"
+  text: "WinkyRough",
 }
 
 export const fontSize = {

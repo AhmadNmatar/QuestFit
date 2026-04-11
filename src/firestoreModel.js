@@ -1,11 +1,9 @@
-// Persistence code here
-
 import {db} from "/src/firebaseConfig.js"
-import {doc, setDoc, getDoc, onSnapshot} from "firebase/firestore";
+import {doc, setDoc, getDoc} from "firebase/firestore";
 
 
 
-const COLLECTION = 'users';
+const COLLECTION = "users";
 
 export function connectToPersistence(model, reaction) {
   reaction(trackDataACB, writeACB);
@@ -24,7 +22,6 @@ export function connectToPersistence(model, reaction) {
       model.character,
       model.activityGoal,
       model.manualActivity,
-      model.ready,
     ];
   }
 
@@ -72,38 +69,22 @@ export function connectToPersistence(model, reaction) {
       if (snapshot.exists()) {
         const data = snapshot.data();
 
-        model.dailyQuests = data?.dailyQuests || model.dailyQuests;
-        model.history = data?.history || model.history;
-        model.inventory = data?.inventory || model.inventory;
-        model.character = data?.character || model.character;
-        model.activityGoal = data?.activityGoal || model.activityGoal;
-        model.manualActivity = data?.manualActivity || model.manualActivity;
+        model.dailyQuests = data?.dailyQuests ;
+        model.history = data?.history;
+        model.inventory = data?.inventory;
+        model.character = data?.character;
+        model.activityGoal = data?.activityGoal;
+        model.manualActivity = data?.manualActivity;
       }
     } catch (err) {
-      console.error(err);
+      console.error('Error loading data:', err);
     } finally {
+
       model.ready = true;
     }
   }
 
   loadUserDataACB();
 }
-/**
- *    function setupListener() {
-        const uid = getDocumentId();
-        if (unsubscribeDoc) unsubscribeDoc();
-        if (uid === 'anonymous') return;
 
-        const document = doc(db, COLLECTION, uid);
-        unsubscribeDoc = onSnapshot(document, (snapshot) => {
-            if (snapshot.exists()) {
-                const data = snapshot.data();
-                model.currentDishId = data?.currentDish || null;
-                model.dishes = data?.favoritDishes || [];
-                model.numberOfGuests = data?.numOfGuestes || 2;
-            }
-            model.ready = true;
-        });
-    }
-
- */
+ 

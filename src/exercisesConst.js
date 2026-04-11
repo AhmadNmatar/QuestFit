@@ -123,11 +123,7 @@ export const exercisesConst = [
 
 // Function from the LAB project that is used to turn this exercise list into a read only list to prevent mutation
 function deepFreeze(object) {
-  // Retrieve the property names defined on object
   const propNames = Object.getOwnPropertyNames(object)
-
-  // Freeze properties before freezing self
-
   for (const name of propNames) {
     const value = object[name]
 

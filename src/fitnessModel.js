@@ -6,31 +6,47 @@ import { getExercises } from "./exerciseSource";
 import { resolvePromise } from "./resolvePromise"
 
 class QuestFitModel {
-  // -------------------------
-  // Daily quests (core requirement)
-  // -------------------------
-  user = {};
-  
-  dailyQuests = [
-    { id: 1, task: "Walk 5000 steps", isChecked: false },
-    { id: 2, task: "3 sets of push-ups", isChecked: false },
-    { id: 3, task: "3 sets of squats", isChecked: false },
-    { id: 4, task: "10 min stretching", isChecked: false },
+  completionMessages = [
+    "A fine triumph. The realm grows stronger with every quest you conquer.",
+    "Well fought, adventurer. Another challenge falls before you.",
+    "Your legend grows. Quest complete and glory earned.",
+    "A worthy feat. The guild would sing of this victory tonight.",
+    "Steel and spirit prevail. Another quest has been cleared.",
+    "The path ahead brightens. You have claimed another victory.",
+    "Another trial is behind you. Your journey gains momentum.",
+    "The quest board grows lighter. You have done well today.",
+    "Fortune favors your discipline. Another challenge is complete.",
+    "The kingdom salutes your effort. This quest is finished.",
+    "You move with purpose and leave no quest unfinished.",
+    "A strong showing. Your training is turning into legend.",
+    "The bards would call this a noble victory.",
+    "Your resolve holds firm. Another mission has been completed.",
+    "A glorious effort. The day yields another reward.",
+    "The guildmaster would be pleased. This task is done.",
+    "One more quest falls before your steady hand.",
+    "Courage and consistency win again. Well done.",
+    "Another step on the hero's road has been taken.",
+    "Your progress echoes through the hall of champions.",
   ];
 
-  //-----------------------
   
+  user = {};
+  
+  // Will in future make first a list called routine that can be called from firebase
+  // and then changed into dailyQuest after checking weather and date to keep track of which routine should be shown
+  dailyQuests = [
+    { id: "Walk", task: "Walk 5000 steps", isChecked: false },
+    { id: "Pushups", task: "3 sets of push-ups", isChecked: false },
+    { id: "Squats", task: "3 sets of squats", isChecked: false },
+    { id: "Stretching", task: "10 min stretching", isChecked: false },
+  ];
+
   setCurrnetUser(user){
     this.user = user;
   }
 
-  query = ""
 
-  searchResultsPromiseState = {}
 
-  // -------------------------
-  // History (used by your History tab)
-  // -------------------------
   history = [
     {
       id: "1",
@@ -48,14 +64,8 @@ class QuestFitModel {
     },
   ];
 
-  // -------------------------
-  // Inventory system
-  // -------------------------
   inventory = [];
 
-  // -------------------------
-  // Character / progression
-  // -------------------------
   character = {
     name: "Warrior",
     level: 1,
@@ -65,10 +75,9 @@ class QuestFitModel {
     height: 180,
   };
 
-  // -------------------------
-  // UI state (history filtering)
-  // -------------------------
   selectedHistoryDate = null;
+
+  completionToast = null;
 
   healthData = {
     steps: 0,
@@ -92,6 +101,7 @@ class QuestFitModel {
 
   constructor() {
     makeAutoObservable(this);
+    this.searchResultsPromiseState = { promise: null, data: null, error: null };
   }
 
   get dailyActivityCB() {
@@ -116,37 +126,14 @@ class QuestFitModel {
     return this.dailyActivityCB.steps;
   }
 
-  // -------------------------
-  // Quest logic
-  // -------------------------
-
   toggleQuest(questId) {
-    const quest = this.dailyQuests.find(q => q.id === questId);
+    const quest = this.getQuestByIdCB(questId);
 
-    if (quest) {
-      quest.isChecked = !quest.isChecked;
-
-      if (quest.isChecked) {
-        this.character.xp += 25;
-
-        // Add to history when completed
-        this.addHistoryEntry({
-          id: Date.now().toString(),
-          date: this.getTodayDateCB(),
-          title: quest.task,
-          status: "completed",
-          rewardText: "Gained 25 XP",
-        });
-      } else {
-        this.addHistoryEntry({
-          id: Date.now().toString(),
-          date: this.getTodayDateCB(),
-          title: quest.task,
-          status: "failed",
-          rewardText: "Lost progress",
-        });
-      }
+    if (!quest) {
+      return;
     }
+
+    this.setQuestCheckedCB(questId, !quest.isChecked);
   }
 
   setManualActivityCB({ steps, distanceKm }) {
@@ -186,29 +173,98 @@ class QuestFitModel {
       return;
     }
 
-    if (!stepQuest.isChecked && this.todayStepCountCB >= this.activityGoal.steps) {
-      this.toggleQuest(stepQuest.id);
+    const shouldBeChecked = this.todayStepCountCB >= this.activityGoal.steps;
+    this.setQuestCheckedCB(stepQuest.id, shouldBeChecked, false);
+  }
+
+  setQuestCheckedCB(questId, isChecked, shouldAddHistory = true) {
+    const quest = this.getQuestByIdCB(questId);
+
+    if (!quest || quest.isChecked === isChecked) {
+      return;
     }
+
+    this.dailyQuests = this.dailyQuests.map(function updateQuestCB(currentQuest) {
+      if (currentQuest.id !== questId) {
+        return currentQuest;
+      }
+
+      return {
+        ...currentQuest,
+        isChecked,
+      };
+    });
+
+    this.updateCharacterProgressCB();
+
+    if (shouldAddHistory) {
+      this.addHistoryEntry({
+        id: Date.now().toString(),
+        date: this.getTodayDateCB(),
+        title: quest.task,
+        status: isChecked ? "completed" : "failed",
+        rewardText: isChecked ? "Gained 25 XP" : "Lost progress",
+      });
+    }
+
+    if (isChecked) {
+      this.setCompletionToastCB(quest.task);
+    }
+  }
+
+  updateCharacterProgressCB() {
+    const completedQuestCount = this.dailyQuests.filter(function countCompletedCB(quest) {
+      return quest.isChecked;
+    }).length;
+
+    const xpPerQuest = 25;
+    const xpToNext = this.character.xpToNext || 100;
+    const totalXp = completedQuestCount * xpPerQuest;
+    const level = Math.floor(totalXp / xpToNext) + 1;
+    const xpIntoLevel = totalXp % xpToNext;
+
+    this.character = {
+      ...this.character,
+      xp: xpIntoLevel,
+      level,
+      totalXp,
+    };
+  }
+
+  setCompletionToastCB(taskName) {
+    const randomIndex = Math.floor(Math.random() * this.completionMessages.length);
+    const randomMessage = this.completionMessages[randomIndex];
+
+    this.completionToast = {
+      id: Date.now(),
+      title: "Quest Complete",
+      task: taskName,
+      message: randomMessage,
+    };
+  }
+
+  clearCompletionToastCB() {
+    this.completionToast = null;
   }
 
   setSearchQuery(query) {
     this.query = query
   }
 
-  // searches after exercises by title and uses soft search
   searchExercises(query) {
     const prms = getExercises(query)
     resolvePromise(prms, this.searchResultsPromiseState)
   }
 
-  //
+  // Need to complete
   addExercises(exercise) {
-
+    let item = {
+      id : exercise.name,
+      task : `3 sets of ${exercise.name}`,
+      isChecked : false,
+    }
+    this.dailyQuests = [...this.dailyQuests, item];
   }
-
-  // -------------------------
-  // History logic
-  // -------------------------
 
   addHistoryEntry(entry) {
     this.history = [...this.history, entry];
@@ -222,10 +278,6 @@ class QuestFitModel {
     this.selectedHistoryDate = null;
   }
 
-  // -------------------------
-  // Inventory logic
-  // -------------------------
-
   addInventoryItem(item) {
     this.inventory = [...this.inventory, item];
   }
@@ -236,12 +288,14 @@ class QuestFitModel {
     });
   }
 
-  // -------------------------
-  // Utility
-  // -------------------------
-
   getTodayDateCB() {
     return new Date().toISOString().split("T")[0];
+  }
+
+  getQuestByIdCB(questId) {
+    return this.dailyQuests.find(function findQuestByIdCB(quest) {
+      return quest.id === questId;
+    });
   }
 
   getItemByIdCB(itemId) {
@@ -251,7 +305,6 @@ class QuestFitModel {
   }
 }
 
-// Create ONE shared instance
 const model = new QuestFitModel();
 
 export { model };

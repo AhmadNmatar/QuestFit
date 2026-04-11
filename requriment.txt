@@ -4,6 +4,6 @@ npx expo install firebase
 npm install @react-native-firebase/app @react-native-firebase/auth
 npx expo install @react-native-async-storage/async-storage
 
-"@react-native-firebase/app"
+
 
 
