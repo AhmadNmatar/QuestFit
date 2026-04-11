@@ -18,18 +18,23 @@ export function SearchResultsView(props) {
     );
 
     function renderExercisesACB(element) {
-        const exercise = element.item.name
+        const exerciseName = element.item.name
+        const exerciseInRoutine = (props.routine.find(inRoutineSearchCB)? true : false);
         return (            
             <View style={ styles.box }>
-                <Text style={ styles.text }>{ exercise }</Text>
-                <Pressable role="button" style={ styles.button } onPress={ addExerciseACB }>
-                    <Text style={ styles.text }>Add</Text>
+                <Text style={ styles.text }>{ exerciseName }</Text>
+                <Pressable role="button" style={ styles.button } onPress={ addExerciseACB } disabled={exerciseInRoutine}>
+                    <Text style={ styles.text }>{exerciseInRoutine? "Added" : "Add"}</Text>
                 </Pressable>
             </View>
         );
 
         function addExerciseACB() {
-            props.addExercise(element)
+            (exerciseInRoutine)? console.log("already in routine") : props.addExercise(element)
+        }
+
+        function inRoutineSearchCB(exercise) {
+            return exercise.id === exerciseName;
         }
     }
 

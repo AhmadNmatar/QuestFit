@@ -74,6 +74,7 @@ function (props) {
         return (
             <SearchResultsView 
                 searchResults={ ps.data }
+                routine={ props.model.dailyQuests }
                 addExercise={ addExerciseACB }
             />
         );
