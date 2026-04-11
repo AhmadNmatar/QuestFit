@@ -1,7 +1,5 @@
-// Persistence code here
-
 import {db} from "/src/firebaseConfig.js"
-import {doc, setDoc, getDoc, onSnapshot} from "firebase/firestore";
+import {doc, setDoc, getDoc} from "firebase/firestore";
 
 
 

@@ -8,7 +8,6 @@ export default function DailyQuestView({
   activity,
   healthData,
   activityGoal,
-  onRefreshActivity,
   onManualStepsChange,
   onManualDistanceChange,
 }) {
@@ -21,9 +20,9 @@ export default function DailyQuestView({
         <Text style={styles.activityText}>
           Steps: {Math.floor(activity?.steps || 0)} / {activityGoal?.steps || 5000}
         </Text>
-        <TouchableOpacity style={styles.syncButton} onPress={onRefreshActivity}>
-          <Text style={styles.syncButtonText}>{healthData?.syncing ? "Syncing..." : "Sync"}</Text>
-        </TouchableOpacity>
+        <Text style={styles.syncStatusText}>
+          {healthData?.syncing ? "Syncing..." : "Auto sync"}
+        </Text>
       </View>
       <Text style={styles.activityText}>
         Distance: {(Number(activity?.distanceKm || 0)).toFixed(2)} km
@@ -59,7 +58,9 @@ export default function DailyQuestView({
               onToggle(quest.id);
             }}
           >
-            <View style={[styles.checkbox, quest.isChecked && styles.checked]} />
+            <View style={[styles.checkbox, quest.isChecked && styles.checked]}>
+              {quest.isChecked ? <View style={styles.checkmark} /> : null}
+            </View>
             <Text style={[styles.questText, quest.isChecked && styles.doneText]}>
               {quest.task}
             </Text>
@@ -101,15 +102,9 @@ const styles = StyleSheet.create({
     marginBottom: 10,
     fontSize: 12,
   },
-  syncButton: {
-    backgroundColor: '#e0c97f',
-    borderRadius: 8,
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-  },
-  syncButtonText: {
+  syncStatusText: {
     fontFamily: font.text,
-    color: '#16213e',
+    color: '#e0c97f',
     fontWeight: 'bold',
   },
   manualSection: {
@@ -145,6 +140,14 @@ const styles = StyleSheet.create({
   },
   checked: {
     backgroundColor: '#e0c97f',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  checkmark: {
+    width: 8,
+    height: 8,
+    borderRadius: 2,
+    backgroundColor: '#16213e',
   },
   questText: {
     fontSize: 16,

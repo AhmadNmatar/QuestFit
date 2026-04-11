@@ -1,7 +1,6 @@
 import { HistoryPresenter } from "/src/reactjs/historyPresenter";
-import { reactiveModel } from "../mobxReactiveModel";
+import { reactiveModel } from "/src/mobxReactiveModel";
 
-// TODO pass reactive model down to presenters
 export default function HistoryPage() {
   return <HistoryPresenter model={reactiveModel} />;
 }
