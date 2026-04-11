@@ -6,13 +6,12 @@ import { auth } from "./firebaseConfig.js";
 configure({ enforceActions: "never" });
 
 export const reactiveModel = observable(model);
-
+//window.myModel= reactiveModel;
 // Auth state listener
 autorun(() => {
   const unsubscribe = auth.onAuthStateChanged((user) => {
     reactiveModel.user = user;
   });
-  console.log(unsubscribe);
   return unsubscribe;
 });
 
@@ -36,3 +35,4 @@ reaction(getSelectedHistoryDateACB, selectedHistoryDateSideEffectACB);
 
 // pass the reactive model + the MobX watcher function
 connectToPersistence(reactiveModel, reaction);// We will make model reactive here after making model
+reactiveModel.searchExercises("")

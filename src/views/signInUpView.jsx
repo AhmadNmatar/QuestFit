@@ -9,13 +9,28 @@ export function SignInUpView(props) {
   const [password, setPassword] = useState('');
   const [isSignUp, setIsSignUp] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(false)
+  const [errorStatus, setErrorStatus] = useState(false);
+  const [error, setError] = useState(null);
+  const [passwordError, setPasswordError] = useState('');
+
+  const handlePasswordChange = (text) => {
+    setPassword(text);
+    if (text.length > 0 && text.length < 8) {
+      setPasswordError(`Password must be at least 8 characters (${text.length}/8)`);
+    } else {
+      setPasswordError('');
+    }
+  };
 
 const handleAuth = async () => {
     if (!email || !password) {
       Alert.alert('Error', 'Please fill email and password');
+      setErrorStatus(true);
+      setError('Please fill email and password')
       return;
     }
+
+
 
     setLoading(true);
 
@@ -30,20 +45,27 @@ const handleAuth = async () => {
 
       props.setCurrentUser(result.user);
       
-      console.log(result.user)
       router.replace('/');
     } catch (error) {
       Alert.alert('Auth Error', error.message);
-      setError(true)
+      setErrorStatus(true);
+      setError('invalid credintail, check email/password')
     } finally {
       setLoading(false);
+      setErrorStatus(false);
     }
   };
 
 
   return (
+    
+
     <View style={styles.container}>
-       {error ? <Text style={styles.errorText}>Incorrect email or password, try again!</Text> : <></>}
+      {
+        error ?       <View>
+        <Text style={styles.errorText}>{error}</Text>
+      </View> : null
+      }
       <Text style={styles.title}>QuestFit</Text>
       <Text style={styles.subtitle}>{isSignUp ? 'Sign Up' : 'Sign In'}</Text>
       
@@ -59,11 +81,16 @@ const handleAuth = async () => {
         style={styles.input}
         placeholder="Password"
         value={password}
-        onChangeText={setPassword}
+        onChangeText={handlePasswordChange}
         secureTextEntry
       />
+      {passwordError ? <Text style={styles.passwordErrorText}>{passwordError}</Text> : null}
       
-      <TouchableOpacity style={styles.button} onPress={handleAuth} disabled={loading}>
+      <TouchableOpacity 
+        style={[styles.button, (loading || password.length < 8 || !email) && styles.buttonDisabled]} 
+        onPress={handleAuth} 
+        disabled={loading || password.length < 8 || !email}
+      >
         {loading ? (
           <ActivityIndicator color="#fff" />
         ) : (
@@ -91,13 +118,13 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 32,
     fontWeight: 'bold',
-    color: 'white',
+    color: '#ffff',
     marginBottom: 10,
     fontFamily: 'WinkyRough-Regular',
   },
   subtitle: {
     fontSize: 20,
-    color: 'white',
+    color: '#ffff',
     marginBottom: 30,
   },
   input: {
@@ -119,20 +146,31 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: 20,
   },
+  buttonDisabled: {
+    backgroundColor: '#cccccc',
+    opacity: 0.6,
+  },
   buttonText: {
     color: '#fff',
     fontSize: 18,
     fontWeight: '600',
   },
   toggleText: {
-    color: 'white',
+    color: '#384436',
     fontSize: 16,
     textDecorationLine: 'underline',
   },
   errorText:{
-    color : 'red',
-    fontSize: 14,
+    color: 'red',
+    fontSize: 16,
+    textDecorationLine: 'underline',
+  },
+  passwordErrorText: {
+    color: '#ff6b6b',
+    fontSize: 12,
+    marginTop: -10,
     marginBottom: 10,
-  }
+    width: '80%',
+  },
 });
 

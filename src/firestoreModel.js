@@ -5,7 +5,7 @@ import {doc, setDoc, getDoc, onSnapshot} from "firebase/firestore";
 
 
 
-const COLLECTION = 'users';
+const COLLECTION = "users";
 
 export function connectToPersistence(model, reaction) {
   reaction(trackDataACB, writeACB);
@@ -24,7 +24,6 @@ export function connectToPersistence(model, reaction) {
       model.character,
       model.activityGoal,
       model.manualActivity,
-      model.ready,
     ];
   }
 
@@ -34,7 +33,6 @@ export function connectToPersistence(model, reaction) {
 
   async function writeACB() {
     const uid = getDocumentId();
-
     if (!model.ready || !uid) return;
 
     try {
@@ -52,7 +50,7 @@ export function connectToPersistence(model, reaction) {
         { merge: true }
       );
     } catch (err) {
-      console.error(err);
+      console.error("Error writing data:", err);
     }
   }
 
@@ -72,15 +70,15 @@ export function connectToPersistence(model, reaction) {
       if (snapshot.exists()) {
         const data = snapshot.data();
 
-        model.dailyQuests = data?.dailyQuests || model.dailyQuests;
-        model.history = data?.history || model.history;
-        model.inventory = data?.inventory || model.inventory;
-        model.character = data?.character || model.character;
-        model.activityGoal = data?.activityGoal || model.activityGoal;
-        model.manualActivity = data?.manualActivity || model.manualActivity;
+        if (data.dailyQuests !== undefined) model.dailyQuests = data.dailyQuests;
+        if (data.history !== undefined) model.history = data.history;
+        if (data.inventory !== undefined) model.inventory = data.inventory;
+        if (data.character !== undefined) model.character = data.character;
+        if (data.activityGoal !== undefined) model.activityGoal = data.activityGoal;
+        if (data.manualActivity !== undefined) model.manualActivity = data.manualActivity;
       }
     } catch (err) {
-      console.error(err);
+      console.error("Error loading data:", err);
     } finally {
       model.ready = true;
     }
@@ -88,22 +86,5 @@ export function connectToPersistence(model, reaction) {
 
   loadUserDataACB();
 }
-/**
- *    function setupListener() {
-        const uid = getDocumentId();
-        if (unsubscribeDoc) unsubscribeDoc();
-        if (uid === 'anonymous') return;
 
-        const document = doc(db, COLLECTION, uid);
-        unsubscribeDoc = onSnapshot(document, (snapshot) => {
-            if (snapshot.exists()) {
-                const data = snapshot.data();
-                model.currentDishId = data?.currentDish || null;
-                model.dishes = data?.favoritDishes || [];
-                model.numberOfGuests = data?.numOfGuestes || 2;
-            }
-            model.ready = true;
-        });
-    }
-
- */
+ 
