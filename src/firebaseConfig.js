@@ -9,12 +9,12 @@ import {
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export const firebaseConfig = {
-  apiKey: "AIzaSyAqO8NOZ3I1k4hJjYOiehlQ0vcawIvMc1M",
-  authDomain: "questfit-13fcb.firebaseapp.com",
-  projectId: "questfit-13fcb",
-  storageBucket: "questfit-13fcb.firebasestorage.app",
-  messagingSenderId: "600156736484",
-  appId: "1:600156736484:web:bb725f59359a12bfd155f1"
+  apiKey: process.env.EXPO_PUBLIC_API_KEY,
+  authDomain: process.env.EXPO_PUBLIC_AUTH_DOMAIN,
+  projectId: process.env.EXPO_PUBLIC_PROJECT_ID,
+  storageBucket: process.env.EXPO_PUBLIC_STORAGE_BUCKET,
+  messagingSenderId: process.env.EXPO_PUBLIC_MESSAGING_SENDER_ID,
+  appId: process.env.EXPO_PUBLIC_APP_ID
 };
 
 const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
