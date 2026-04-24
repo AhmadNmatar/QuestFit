@@ -3,9 +3,13 @@ import { View, Text, Pressable, StyleSheet } from "react-native";
 import { MaterialIcons, FontAwesome5 } from "@expo/vector-icons";
 import { colors } from "/src/theme/colors";
 import { spacing, fontSize, fontWeight, font } from "/src/theme/metrics";
-import { cardStyle, innerCardStyle, buttonStyle } from "/src/theme/components";
+import { useTheme } from "../theme/ThemeContext"
+import { getHistoryDetailsStyles } from '../theme/viewStyles';
 
 export function HistoryDetailsView(props) {
+  const { colors } = useTheme()
+  const styles = getHistoryDetailsStyles(colors)
+
   function historyEntryMapCB(entry) {
     const statusColor = getStatusColorCB(entry.status);
     const statusIcon = getStatusIconCB(entry.status);
@@ -82,81 +86,3 @@ export function HistoryDetailsView(props) {
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  card: {
-    ...cardStyle,
-    borderWidth: 0,
-  },
-
-  heading: {
-    fontSize: fontSize.xxl,
-    fontWeight: fontWeight.bold,
-    fontFamily: font.text,
-    color: colors.accent,
-    marginBottom: spacing.lg,
-  },
-
-  button: {
-    alignSelf: "flex-start",
-    borderWidth: 1,
-    borderColor: colors.accent,
-    borderRadius: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    marginBottom: 12,
-    backgroundColor: "transparent",   // 👈 important
-  },
-
-  buttonText: {
-    fontFamily: font.text,
-    color: colors.accent,             // gold text on dark background
-    fontWeight: "bold",
-  },
-
-  emptyText: {
-    color: colors.textSecondary,
-    fontSize: fontSize.md,
-    fontFamily: font.text,
-  },
-
-  entryCard: {
-    ...innerCardStyle,
-    marginBottom: spacing.md,
-  },
-
-  entryTitle: {
-    color: colors.textPrimary,
-    fontSize: fontSize.lg,
-    fontWeight: fontWeight.medium,
-    fontFamily: font.text,
-    marginLeft: spacing.sm,
-  },
-
-  dateText: {
-    color: colors.textSecondary,
-    fontSize: fontSize.sm,
-    fontFamily: font.text,
-    marginVertical: spacing.xs,
-  },
-
-  statusText: {
-    marginLeft: spacing.sm,
-    fontSize: fontSize.sm,
-    fontWeight: fontWeight.medium,
-    fontFamily: font.text,
-  },
-
-  rewardText: {
-    color: colors.accent,
-    marginLeft: spacing.sm,
-    fontSize: fontSize.sm,
-    fontFamily: font.text,
-  },
-
-  row: {
-    flexDirection: "row",
-    alignItems: "center",
-    marginTop: spacing.sm,
-  },
-});

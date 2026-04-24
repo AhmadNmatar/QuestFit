@@ -4,8 +4,13 @@ import { HistoryCalendarView } from "/src/views/historyCalendarView";
 import { HistoryDetailsView } from "/src/views/historyDetailsView";
 import { colors } from "/src/theme/colors";
 import { spacing } from "/src/theme/metrics";
+import { useTheme } from "../theme/ThemeContext"
+import { getHistoryStyles } from '../theme/viewStyles';
 
 export function HistoryView(props) {
+
+  const { colors } = useTheme()
+  const styles = getHistoryStyles(colors)  
   return (
     <ScrollView
       style={styles.screen}
@@ -24,15 +29,3 @@ export function HistoryView(props) {
     </ScrollView>
   );
 }
-
-const styles = StyleSheet.create({
-  screen: {
-    backgroundColor: colors.background,
-  },
-  page: {
-    padding: spacing.md,
-    gap: spacing.md,
-    backgroundColor: colors.background,
-    minHeight: "100%",
-  },
-});

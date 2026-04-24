@@ -1,9 +1,12 @@
-
-
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, Alert } from 'react-native';
+import { useTheme } from "../theme/ThemeContext"
+import { getProfileStyles } from '../theme/viewStyles';
 
 export function ProfileView(props) {
+
+    const { colors } = useTheme()           
+    const styles = getProfileStyles(colors)
 
     const handleLogoutPress = () => {
         Alert.alert(
@@ -24,30 +27,3 @@ export function ProfileView(props) {
         </View>
     );
 }
-
-const styles = StyleSheet.create({
-    container: {
-        flex: 1,
-        justifyContent: 'center',
-        alignItems: 'center',
-        padding: 20,
-        backgroundColor: '#08152E',
-    },
-    welcome: {
-        fontSize: 24,
-        fontWeight: 'bold',
-        color: '#ffffff',
-        marginBottom: 40,
-    },
-    logoutButton: {
-        backgroundColor: '#ff4444',
-        paddingHorizontal: 24,
-        paddingVertical: 12,
-        borderRadius: 8,
-    },
-    logoutText: {
-        color: 'white',
-        fontSize: 18,
-        fontWeight: '600',
-    },
-});

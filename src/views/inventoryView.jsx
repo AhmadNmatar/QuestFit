@@ -7,11 +7,16 @@ import {
   View,
 } from 'react-native';
 import { font } from "src/theme/metrics.js"
+import { useTheme } from "../theme/ThemeContext"
+import { getInventoryStyles } from '../theme/viewStyles';
 
 
 export function InventoryView(props) {
 
     const [selectedItem, setSelectedItem] = useState(null);
+
+    const { colors } = useTheme()       
+    const styles = getInventoryStyles(colors)
 
     function onItemPress(item){
         props.onSelect(item);
@@ -52,106 +57,6 @@ export function InventoryView(props) {
         </ScrollView>
     )
 }
-
-const styles = StyleSheet.create({
-        container: {
-        flex: 1,
-        backgroundColor: '#08152E',
-        padding: 12,
-    },
-    header: {
-        marginBottom: 10,
-        marginTop: 10
-    },
-    title: {
-        color: 'white',
-        fontSize: 36,
-        fontWeight: '700',
-        fontFamily: font.title,
-    },
-    listContainer: {
-        flex:1,
-        paddingBottom: 8,
-        backgroundColor: '#08152E',
-    },
-    listWrapper: {
-        height: '100%', 
-    },
-    items: {
-        flexDirection: 'row',
-        flexWrap: 'wrap',
-        justifyContent: 'space-between',
-    },
-    itemCard: {
-        width: '48%',
-        backgroundColor: '#102349',
-        borderRadius: 12,
-        padding: 12,
-        marginBottom: 10,
-        borderWidth: 1,
-        borderColor: '#1E3A6D',
-    },
-    selectedCard: {
-        borderColor: '#60A5FA',
-        backgroundColor: '#16305E',
-    },
-    itemIcon: {
-        fontSize: 22,
-        marginBottom: 8,
-    },
-    itemName: {
-        color: '#FFFFFF',
-        fontSize: 13,
-        fontWeight: '600',
-        fontFamily: font.text,
-    },
-    itemType: {
-        color: '#94A3B8',
-        fontSize: 11,
-        marginTop: 4,
-        fontFamily: font.text,
-    },
-    detailsBox: {
-        marginTop: 10,
-        backgroundColor: '#102349',
-        borderRadius: 14,
-        padding: 14,
-        borderWidth: 1,
-        borderColor: '#1E3A6D',
-        height: 200
-    },
-    detailsTop: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        marginBottom: 8,
-    },
-    detailsIcon: {
-        fontSize: 26,
-        marginRight: 10,
-    },
-    detailsTextWrap: {
-        flex: 1,
-    },
-    detailsName: {
-        color: '#FFFFFF',
-        fontSize: 15,
-        fontWeight: '700',
-    },
-    detailsRarity: {
-        color: '#60A5FA',
-        fontSize: 12,
-        marginTop: 2,
-    },
-    detailsDescription: {
-        color: '#CBD5E1',
-        fontSize: 12,
-        lineHeight: 18,
-    },
-    emptyText: {
-        color: '#94A3B8',
-        fontSize: 12,
-    },
-    })
 
     /**
      *         <View style={styles.detailsBox}>

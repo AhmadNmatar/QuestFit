@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, ActivityIndicator, Alert, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
 import { signInWithEmail, signUpWithEmail, logOut } from '../auth/auth';
+import { useTheme } from "../theme/ThemeContext"
+import { getSignInUpStyles } from '../theme/viewStyles';
 
 export function SignInUpView(props) {
   const router = useRouter();
@@ -12,6 +14,9 @@ export function SignInUpView(props) {
   const [errorStatus, setErrorStatus] = useState(false);
   const [error, setError] = useState(null);
   const [passwordError, setPasswordError] = useState('');
+
+  const { colors } = useTheme()           
+  const styles = getSignInUpStyles(colors)
 
   const handlePasswordChange = (text) => {
     setPassword(text);
@@ -106,71 +111,3 @@ const handleAuth = async () => {
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: 20,
-    backgroundColor: '#08152E',
-  },
-  title: {
-    fontSize: 32,
-    fontWeight: 'bold',
-    color: '#ffff',
-    marginBottom: 10,
-    fontFamily: 'WinkyRough-Regular',
-  },
-  subtitle: {
-    fontSize: 20,
-    color: '#ffff',
-    marginBottom: 30,
-  },
-  input: {
-    borderWidth: 1,
-    borderColor: '#cec7a2',
-    padding: 15,
-    borderRadius: 8,
-    fontSize: 16,
-    width: '80%',
-    marginBottom: 15,
-    backgroundColor: 'white',
-  },
-  button: {
-    backgroundColor: '#4285f4',
-    paddingHorizontal: 32,
-    paddingVertical: 16,
-    borderRadius: 8,
-    minWidth: 250,
-    alignItems: 'center',
-    marginBottom: 20,
-  },
-  buttonDisabled: {
-    backgroundColor: '#cccccc',
-    opacity: 0.6,
-  },
-  buttonText: {
-    color: '#fff',
-    fontSize: 18,
-    fontWeight: '600',
-  },
-  toggleText: {
-    color: '#384436',
-    fontSize: 16,
-    textDecorationLine: 'underline',
-  },
-  errorText:{
-    color: 'red',
-    fontSize: 16,
-    textDecorationLine: 'underline',
-  },
-  passwordErrorText: {
-    color: '#ff6b6b',
-    fontSize: 12,
-    marginTop: -10,
-    marginBottom: 10,
-    width: '80%',
-  },
-});
-

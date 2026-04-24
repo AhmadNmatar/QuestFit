@@ -71,6 +71,7 @@ const lightTheme = {
 
   textPrimary: "#111827",
   textSecondary: "#6b7280",
+  textContrast: "#fff",
   textDisabled: "#9ca3af",
 
   success: "#16a34a",
@@ -91,6 +92,7 @@ const questTheme = {
 
   textPrimary: "#d9d9d9",
   textSecondary: "#b5b5b5",
+  textContrast: "#000",
   textDisabled: "#666666",
 
   success: "#7ed957",
@@ -106,3 +108,7 @@ export const colors = questTheme;
 // export const colors = purpleTheme;
 // export const colors = emeraldTheme;
 // export const colors = lightTheme;
+
+export function getColors(theme) {
+  return theme === "light" ? lightTheme : questTheme
+}

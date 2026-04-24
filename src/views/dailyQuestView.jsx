@@ -1,6 +1,8 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, TextInput } from 'react-native';
 import { font } from "src/theme/metrics";
+import { useTheme } from "../theme/ThemeContext"
+import { getDailyQuestStyles } from '../theme/viewStyles';
 
 export default function DailyQuestView({
   quests,
@@ -12,6 +14,9 @@ export default function DailyQuestView({
   onManualDistanceChange,
 }) {
   const hasProviderData = Boolean(activity?.available);
+
+  const { colors } = useTheme()
+  const styles = getDailyQuestStyles(colors)
 
   return (
     <View style={styles.card}>
@@ -70,93 +75,3 @@ export default function DailyQuestView({
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  card: {
-    backgroundColor: '#16213e',
-    borderRadius: 12,
-    padding: 16,
-    marginBottom: 20,
-  },
-  heading: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    fontFamily: font.text,
-    color: '#e0c97f',
-    marginBottom: 12,
-  },
-  activityRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 6,
-  },
-  activityText: {
-    fontFamily: font.text,
-    color: '#d9d9d9',
-    marginBottom: 4,
-  },
-  sourceText: {
-    fontFamily: font.text,
-    color: '#b5b5b5',
-    marginBottom: 10,
-    fontSize: 12,
-  },
-  syncStatusText: {
-    fontFamily: font.text,
-    color: '#e0c97f',
-    fontWeight: 'bold',
-  },
-  manualSection: {
-    marginBottom: 10,
-  },
-  manualTitle: {
-    fontFamily: font.text,
-    color: '#e0c97f',
-    marginBottom: 6,
-  },
-  input: {
-    borderWidth: 1,
-    borderColor: '#e0c97f',
-    borderRadius: 8,
-    fontFamily: font.text,
-    color: '#f0f0f0',
-    paddingHorizontal: 10,
-    paddingVertical: 7,
-    marginBottom: 8,
-  },
-  questRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 12,
-  },
-  checkbox: {
-    width: 22,
-    height: 22,
-    borderWidth: 2,
-    borderColor: '#e0c97f',
-    borderRadius: 4,
-    marginRight: 12,
-  },
-  checked: {
-    backgroundColor: '#e0c97f',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  checkmark: {
-    width: 8,
-    height: 8,
-    borderRadius: 2,
-    backgroundColor: '#16213e',
-  },
-  questText: {
-    fontSize: 16,
-    fontFamily: font.text,
-    color: '#ccc',
-  },
-  doneText: {
-    textDecorationLine: 'line-through',
-    fontFamily: font.text,
-    color: '#666',
-  },
-});

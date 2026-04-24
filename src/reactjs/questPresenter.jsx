@@ -7,6 +7,8 @@ import { SearchResultsView } from "src/views/searchResultsView";
 import { SuspenseView } from "src/views/suspenseView";
 import { colors } from "src/theme/colors"
 import { font, spacing } from "/src/theme/metrics";
+import { useTheme } from "../theme/ThemeContext"
+import { getToastStyles } from '../theme/viewStyles';
 
 export const Quest = observer(
 function (props) {
@@ -37,6 +39,9 @@ function (props) {
     }, [props.model, props.model.completionToast?.id]);
 
     const ps = props.model.searchResultsPromiseState
+
+    const { colors } = useTheme()
+    const styles = getToastStyles(colors)
 
     return (
         <View style={styles.screen}>
@@ -124,49 +129,4 @@ function (props) {
         props.model.searchExercises(props.model.query)
         console.log("search")
     }
-});
-
-const styles = StyleSheet.create({
-  screen: {
-    flex: 1,
-    backgroundColor: colors.background,
-    position: "relative",
-  },
-  page: {
-    padding: spacing.md,
-    gap: spacing.md,
-    backgroundColor: colors.background,
-    minHeight: "100%",
-  },
-  toastCard: {
-    position: "absolute",
-    top: spacing.md,
-    right: spacing.md,
-    width: 320,
-    maxWidth: "82%",
-    backgroundColor: colors.card,
-    borderRadius: 10,
-    borderWidth: 1,
-    borderColor: colors.accent,
-    paddingVertical: 10,
-    paddingHorizontal: 12,
-  },
-  toastTitle: {
-    fontFamily: font.title,
-    color: colors.accent,
-    fontSize: 16,
-    marginBottom: 2,
-  },
-  toastQuest: {
-    fontFamily: font.text,
-    color: colors.textSecondary,
-    fontSize: 14,
-    marginBottom: 4,
-  },
-  toastText: {
-    fontFamily: font.text,
-    color: colors.textPrimary,
-    fontSize: 12,
-    lineHeight: 16,
-  },
 });

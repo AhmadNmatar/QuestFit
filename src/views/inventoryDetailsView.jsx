@@ -7,8 +7,13 @@ import {
 } from 'react-native';
 
 import { font } from "src/theme/metrics"
+import { useTheme } from "../theme/ThemeContext"
+import { getInventoryDetailsStyles } from '../theme/viewStyles';
 
 export function InventroyDetailsView(props){
+
+    const { colors } = useTheme()
+    const styles = getInventoryDetailsStyles(colors)
 
     return (
         <View style={styles.container}>
@@ -30,48 +35,3 @@ export function InventroyDetailsView(props){
 
 
 }
-
-const styles = StyleSheet.create({
-        container: {
-        backgroundColor: '#08152E',
-        padding: 12,
-    },
-    detailsBox: {
-        backgroundColor: '#102349',
-        borderRadius: 14,
-        padding: 14,
-        borderWidth: 1,
-        borderColor: '#1E3A6D',
-        height: 200
-    },
-    detailsTop: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        marginBottom: 8,
-    },
-    detailsIcon: {
-        fontSize: 26,
-        marginRight: 10,
-    },
-    detailsTextWrap: {
-        flex: 1,
-    },
-    detailsName: {
-        color: '#FFFFFF',
-        fontSize: 15,
-        fontWeight: '700',
-        fontFamily: font.text,
-    },
-    detailsRarity: {
-        color: '#60A5FA',
-        fontSize: 12,
-        marginTop: 2,
-        fontFamily: font.text,
-    },
-    detailsDescription: {
-        color: '#CBD5E1',
-        fontSize: 12,
-        lineHeight: 18,
-        fontFamily: font.text,
-    },
-    })

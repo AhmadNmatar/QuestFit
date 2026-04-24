@@ -3,8 +3,14 @@ import { font } from "src/theme/metrics"
 import { colors } from "src/theme/colors"
 import { buttonStyle } from "src/theme/components"
 import { getCardStyle } from "./cardStyle"
+import { useTheme } from "../theme/ThemeContext"
+import { getSearchResultsStyles } from '../theme/viewStyles';
 
 export function SearchResultsView(props) {
+
+    const { colors } = useTheme()           
+    const styles = getSearchResultsStyles(colors)
+
     return (
         <View style={ styles.container }>
             <Text style={ styles.title }>Exercises</Text>
@@ -42,39 +48,3 @@ export function SearchResultsView(props) {
         return item.name;
     }
 }
-
-const styles = StyleSheet.create({
-    container: {
-        ...getCardStyle(),
-        padding: 8,
-        margin: 10,
-        backgroundColor: colors.card,
-    },
-    box: {
-        ...getCardStyle(),
-        flex: 1,
-        flexDirection: "row",
-        justifyContent: "space-between",
-        alignItems: "center",
-        padding: 10,
-        margin: 10,
-        borderColor: colors.accent,
-        backgroundColor: colors.cardInner,
-    },
-    title: {
-        color: colors.textPrimary,
-        fontFamily: font.text,
-        fontSize: 20,
-    },
-    text: {
-        color: colors.textSecondary,
-        fontFamily: font.text,
-    },
-    button: {
-        ...buttonStyle,
-        padding: 10,
-        borderRadius: 8,
-        alignItems: "center",
-        justifyContent: "right",
-    },
-})
