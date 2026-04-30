@@ -27,7 +27,7 @@ export function SignInUpView(props) {
     }
   };
 
-const handleAuth = async () => {
+  const handleAuth = async () => {
     if (!email || !password) {
       Alert.alert('Error', 'Please fill email and password');
       setErrorStatus(true);

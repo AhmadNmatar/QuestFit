@@ -58,14 +58,12 @@ export function connectToPersistence(model, reaction) {
     model.ready = false;
 
     if (!uid) {
-      model.ready = true;
       return;
     }
 
     try {
       const document = doc(db, COLLECTION, uid);
       const snapshot = await getDoc(document);
-
       if (snapshot.exists()) {
         const data = snapshot.data();
 
@@ -79,7 +77,6 @@ export function connectToPersistence(model, reaction) {
     } catch (err) {
       console.error('Error loading data:', err);
     } finally {
-
       model.ready = true;
     }
   }

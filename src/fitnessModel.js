@@ -30,7 +30,7 @@ class QuestFitModel {
   ];
 
   
-  user = {};
+   user = null
   
   // Will in future make first a list called routine that can be called from firebase
   // and then changed into dailyQuest after checking weather and date to keep track of which routine should be shown
@@ -41,7 +41,7 @@ class QuestFitModel {
     { id: "Stretching", task: "10 min stretching", isChecked: false },
   ];
 
-  setCurrnetUser(user){
+  setCurrentUser(user){
     this.user = user;
   }
 

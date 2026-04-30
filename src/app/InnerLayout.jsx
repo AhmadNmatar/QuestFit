@@ -23,10 +23,14 @@ export function InnerLayout() {
   }
   // lock the app if user not inlogged
   if (!reactiveModel.user) {
-    return <SignInUpView setCurrentUser={() => {}} />;
+    return <SignInUpView setCurrentUser={setUserACB} />;
   }
 
   const { colors } = useTheme()
+
+  function setUserACB(user) {
+    reactiveModel.setCurrentUser(user)
+  }
 
   /*
   if(!reactiveModel.ready) {
