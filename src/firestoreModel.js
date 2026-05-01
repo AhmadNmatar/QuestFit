@@ -59,7 +59,6 @@ export function connectToPersistence(model, reaction) {
     model.ready = false;
 
     if (!uid) {
-      model.ready = true;
       return;
     }
 

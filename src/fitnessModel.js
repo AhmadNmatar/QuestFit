@@ -28,7 +28,7 @@ class QuestFitModel {
     "Your progress echoes through the hall of champions.",
   ];
 
-  user = {};
+  user = null;
   ready = false;
   query = "";
 
