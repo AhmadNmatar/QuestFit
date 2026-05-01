@@ -1,7 +1,6 @@
 import { StyleSheet } from "react-native"
 import { spacing, radius, font, fontSize, fontWeight } from "./metrics"
 import { getCardStyleSearch, getInnerCardStyle, getButtonStyle } from "./components"
-import { getCardStyle } from "../views/cardStyle"
 
 export function getToastStyles(colors) {
     return StyleSheet.create({
@@ -471,7 +470,7 @@ export function getProfileStyles(colors) {
 export function getSearchFormStyles(colors) {
     return StyleSheet.create({
         input: {
-            ...getCardStyle(),
+            ...getCardStyleSearch(colors),
             height: 40,
             margin: 12,
             borderWidth: 1,
@@ -486,13 +485,13 @@ export function getSearchFormStyles(colors) {
 export function getSearchResultsStyles(colors) {
     return StyleSheet.create({
         container: {
-            ...getCardStyle(),
+            ...getCardStyleSearch(colors),
             padding: 8,
             margin: 10,
             backgroundColor: colors.card,
         },
         box: {
-            ...getCardStyle(),
+            ...getCardStyleSearch(colors),
             flex: 1,
             flexDirection: "row",
             justifyContent: "space-between",
@@ -509,6 +508,10 @@ export function getSearchResultsStyles(colors) {
         },
         text: {
             color: colors.textSecondary,
+            fontFamily: font.text,
+        },
+        buttonText: {
+            color: colors.textContrast,
             fontFamily: font.text,
         },
         button: {
@@ -548,6 +551,7 @@ export function getSignInUpStyles(colors) {
             padding: 15,
             borderRadius: 8,
             fontSize: 16,
+            color: colors.textPrimary,
             width: '80%',
             marginBottom: 15,
             backgroundColor: colors.cardInner,

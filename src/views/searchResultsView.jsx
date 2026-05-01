@@ -2,7 +2,6 @@ import { View, FlatList, StyleSheet, Text, Pressable } from "react-native"
 import { font } from "src/theme/metrics"
 import { colors } from "src/theme/colors"
 import { buttonStyle } from "src/theme/components"
-import { getCardStyle } from "./cardStyle"
 import { useTheme } from "../theme/ThemeContext"
 import { getSearchResultsStyles } from '../theme/viewStyles';
 
@@ -30,7 +29,7 @@ export function SearchResultsView(props) {
             <View style={ styles.box }>
                 <Text style={ styles.text }>{ exerciseName }</Text>
                 <Pressable role="button" style={ styles.button } onPress={ addExerciseACB } disabled={exerciseInRoutine}>
-                    <Text style={ styles.text }>{exerciseInRoutine? "Added" : "Add"}</Text>
+                    <Text style={ styles.buttonText }>{exerciseInRoutine? "Added" : "Add"}</Text>
                 </Pressable>
             </View>
         );

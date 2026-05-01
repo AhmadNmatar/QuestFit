@@ -1,7 +1,6 @@
 import { View, TextInput, StyleSheet } from "react-native"
 import { font } from "src/theme/metrics"
 import { colors } from "src/theme/colors"
-import { getCardStyle } from "./cardStyle";
 import { useTheme } from "../theme/ThemeContext"
 import { getSearchFormStyles } from '../theme/viewStyles';
 
