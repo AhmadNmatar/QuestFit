@@ -16,7 +16,7 @@ export function connectToPersistence(model, reaction) {
   function trackDataACB() {
     return [
       model.user?.uid,
-      model.dailyQuests,
+      model.dailyQuest,
       model.history,
       model.inventory,
       model.character,
@@ -39,6 +39,7 @@ export function connectToPersistence(model, reaction) {
       await setDoc(
         document,
         {
+          dailyQuest: model.dailyQuest,
           dailyQuests: model.dailyQuests,
           history: model.history,
           inventory: model.inventory,
@@ -58,6 +59,7 @@ export function connectToPersistence(model, reaction) {
     model.ready = false;
 
     if (!uid) {
+      model.ready = true;
       return;
     }
 
@@ -67,18 +69,30 @@ export function connectToPersistence(model, reaction) {
       if (snapshot.exists()) {
         const data = snapshot.data();
 
-        model.dailyQuests = data?.dailyQuests || model.dailyQuests || [];
-        model.history = data?.history || model.history || [];
+        if (data?.dailyQuest) {
+          model.setDailyQuestFromPersistenceCB(data.dailyQuest);
+        } else if (data?.dailyQuests) {
+          model.dailyQuests = data.dailyQuests;
+        }
+
+        model.setHistoryFromPersistenceCB(data?.history || []);
         model.inventory = data?.inventory || model.inventory || [];
         model.character = { ...model.character, ...data?.character };
         model.activityGoal = data?.activityGoal || model.activityGoal || { steps: 5000, distanceKm: 0 };
         model.manualActivity = data?.manualActivity || model.manualActivity || { steps: 0, distanceKm: 0 };
+      } else {
+        model.ensureDailyQuestForTodayCB();
       }
+
+      model.ensureDailyQuestForTodayCB();
+      model.syncHistoryWithCurrentDailyQuestCB();
     } catch (err) {
       console.error('Error loading data:', err);
     } finally {
       model.ready = true;
     }
+
+    await writeACB();
   }
 
   loadUserDataACB();

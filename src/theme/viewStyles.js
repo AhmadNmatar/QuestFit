@@ -64,6 +64,8 @@ export function getCharacterStyles(colors) {
         },
         card: { 
             backgroundColor: colors.card, 
+            borderWidth: 1,
+            borderColor: colors.border,
             borderRadius: 12, 
             padding: 16, 
             marginBottom: 20, 
@@ -107,6 +109,8 @@ export function getDailyQuestStyles(colors) {
         card: {
             backgroundColor: colors.card,
             borderRadius: 12,
+            borderColor: colors.border,
+            borderWidth: 1,
             padding: 16,
             marginBottom: 20,
         },
