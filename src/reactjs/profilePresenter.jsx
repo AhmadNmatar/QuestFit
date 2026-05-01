@@ -3,7 +3,6 @@ import { SignInUpView } from "../views/signInUpView";
 import { ProfileView } from "../views/profileView";
 import { logOut } from "../auth/auth.js";
 import { Alert } from "react-native";
-import { observer } from 'mobx-react-lite';
 
 const ProfilePresenter = observer(
     function(props){

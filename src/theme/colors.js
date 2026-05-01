@@ -62,10 +62,10 @@ const emeraldTheme = {
 
 
 const lightTheme = {
-  background: "#f9fafb",
-  card: "#ffffff",
+  background: "#d8d9db",
+  card: "#e6e6e6",
   cardInner: "#f3f4f6",
-  border: "#e5e7eb",
+  border: "#2563eb",
 
   accent: "#2563eb", // clean blue accent
 
