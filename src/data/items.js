@@ -9,6 +9,7 @@ export const items = [
     type: "Weapon",
     rarity: "Common",
     description: "A basic sword carried by beginner adventurers.",
+    xp: 100,
   },
   {
     id: "2",
@@ -17,6 +18,7 @@ export const items = [
     type: "Weapon",
     rarity: "Rare",
     description: "Sharper and stronger, forged for skilled warriors.",
+    xp: 200,
   },
   {
     id: "3",
@@ -25,6 +27,7 @@ export const items = [
     type: "Weapon",
     rarity: "Uncommon",
     description: "Heavy and powerful, perfect for crushing enemies.",
+    xp: 300
   },
   {
     id: "4",
@@ -33,6 +36,7 @@ export const items = [
     type: "Weapon",
     rarity: "Uncommon",
     description: "A reliable bow for long-range attacks.",
+    xp: 400,
   },
 
   // -------------------------
@@ -45,6 +49,7 @@ export const items = [
     type: "Armor",
     rarity: "Common",
     description: "Provides solid protection during battle.",
+    xp: 500,
   },
   {
     id: "6",
@@ -53,6 +58,7 @@ export const items = [
     type: "Armor",
     rarity: "Rare",
     description: "Forged with precision for elite fighters.",
+    xp: 600,
   },
   {
     id: "7",
@@ -61,6 +67,7 @@ export const items = [
     type: "Armor",
     rarity: "Common",
     description: "Lightweight boots for increased mobility.",
+    xp: 700
   },
 
   // -------------------------
@@ -73,6 +80,7 @@ export const items = [
     type: "Magic",
     rarity: "Common",
     description: "A simple wand used by novice mages.",
+    xp: 800,
   },
   {
     id: "9",
@@ -81,6 +89,7 @@ export const items = [
     type: "Magic",
     rarity: "Rare",
     description: "Amplifies magical power significantly.",
+    xp: 900,
   },
   {
     id: "10",
@@ -89,6 +98,7 @@ export const items = [
     type: "Magic",
     rarity: "Epic",
     description: "A relic infused with ancient magic.",
+    xp: 1000,
   },
 
   // -------------------------
@@ -101,6 +111,7 @@ export const items = [
     type: "Consumable",
     rarity: "Common",
     description: "Restores health after tough quests.",
+    xp: 1100,
   },
   {
     id: "12",
@@ -109,6 +120,7 @@ export const items = [
     type: "Consumable",
     rarity: "Uncommon",
     description: "Boosts endurance for longer workouts.",
+    xp: 1200,
   },
   {
     id: "13",
@@ -117,6 +129,7 @@ export const items = [
     type: "Consumable",
     rarity: "Rare",
     description: "Temporarily increases physical power.",
+    xp: 1300,
   },
 
   // -------------------------
@@ -129,6 +142,7 @@ export const items = [
     type: "Accessory",
     rarity: "Rare",
     description: "Enhances physical abilities.",
+    xp: 1400,
   },
   {
     id: "15",
@@ -137,6 +151,7 @@ export const items = [
     type: "Accessory",
     rarity: "Rare",
     description: "Improves endurance over time.",
+    xp: 1500,
   },
   {
     id: "16",
@@ -145,6 +160,7 @@ export const items = [
     type: "Accessory",
     rarity: "Epic",
     description: "Grants magical resistance.",
+    xp: 1600,
   },
 
   // -------------------------
@@ -157,6 +173,7 @@ export const items = [
     type: "Currency",
     rarity: "Common",
     description: "Standard currency used across the realm.",
+    xp: 1700,
   },
   {
     id: "18",
@@ -165,6 +182,7 @@ export const items = [
     type: "Currency",
     rarity: "Rare",
     description: "Contains valuable loot and rewards.",
+    xp: 1800,
   },
 
   // -------------------------
@@ -177,6 +195,7 @@ export const items = [
     type: "Material",
     rarity: "Common",
     description: "Used to craft stronger equipment.",
+    xp: 1900,
   },
   {
     id: "20",
@@ -185,6 +204,7 @@ export const items = [
     type: "Material",
     rarity: "Rare",
     description: "A magical resource used in enchantments.",
+    xp: 2000,
   },
 
   // -------------------------
@@ -197,6 +217,7 @@ export const items = [
     type: "Achievement",
     rarity: "Rare",
     description: "Awarded for consistent training.",
+    xp: 2100,
   },
   {
     id: "22",
@@ -205,6 +226,7 @@ export const items = [
     type: "Achievement",
     rarity: "Epic",
     description: "Given to those who complete major milestones.",
+    xp: 2200,
   },
   {
     id: "23",
@@ -213,6 +235,7 @@ export const items = [
     type: "Achievement",
     rarity: "Legendary",
     description: "Awarded for completing the hardest quests consistently.",
+    xp: 2300,
   },
 
   // -------------------------
@@ -225,6 +248,7 @@ export const items = [
     type: "Special",
     rarity: "Legendary",
     description: "A mysterious egg with immense power inside.",
+    xp: 2400,
   },
   {
     id: "25",
@@ -233,6 +257,7 @@ export const items = [
     type: "Special",
     rarity: "Epic",
     description: "Contains the essence of fire.",
+    xp: 2500,
   },
   {
     id: "26",
@@ -241,5 +266,6 @@ export const items = [
     type: "Special",
     rarity: "Epic",
     description: "Radiates freezing energy.",
+    xp: 2600,
   },
 ];

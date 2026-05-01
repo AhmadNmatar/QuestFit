@@ -3,12 +3,13 @@ import { SignInUpView } from "../views/signInUpView";
 import { ProfileView } from "../views/profileView";
 import { logOut } from "../auth/auth.js";
 import { Alert } from "react-native";
+import { observer } from 'mobx-react-lite';
 
-export const ProfilePresenter = observer(
-function(props) {
-
-    const handleLogout = async () => {
+const ProfilePresenter = observer(
+    function(props){
+          const handleLogout = async () => {
         try {
+            console.log("logging out")
             await logOut();
             // Listener will clear model.user
         } catch (error) {
@@ -16,17 +17,18 @@ function(props) {
         }
     };
 
-    function setUser(user){
-        console.log(user.uid)
-        props.model.setCurrentUser(user);
-    }
+   // function setUser(user){
+    //    props.model.setCurrentUser(user); setCurrentUser={setUser}
+    //}
 
     if (!props.model.user) {
-        console.log("we are in this")
-        return <SignInUpView setCurrentUser={setUser} />;
+        return <SignInUpView  />;
     }
 
     return (
         <ProfileView user={props.model.user} onLogout={handleLogout} />
     );
-})
+    }
+)
+
+export {ProfilePresenter}

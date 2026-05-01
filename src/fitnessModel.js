@@ -29,8 +29,7 @@ class QuestFitModel {
     "Your progress echoes through the hall of champions.",
   ];
 
-  
-   user = null
+  user = {};
   
   // Will in future make first a list called routine that can be called from firebase
   // and then changed into dailyQuest after checking weather and date to keep track of which routine should be shown
@@ -45,7 +44,7 @@ class QuestFitModel {
     this.user = user;
   }
 
-  searchResultsPromiseState = {}
+  searchResultsPromiseState = {};
 
   history = [
     {
@@ -229,6 +228,15 @@ class QuestFitModel {
       level,
       totalXp,
     };
+
+    // Auto-unlock items from src/data/items.js when totalXp reaches item.xp threshold
+    const unlockableItems = items.filter(item => 
+      this.character.totalXp >= (item.xp || 0) && 
+      !this.inventory.some(inv => inv.id === item.id)
+    );
+    unlockableItems.forEach(item => {
+      this.addInventoryItem(item);
+    });
   }
 
   setCompletionToastCB(taskName) {
@@ -256,7 +264,6 @@ class QuestFitModel {
     resolvePromise(prms, this.searchResultsPromiseState)
   }
 
-  // Need to complete
   addExercises(exercise) {
     let item = {
       id : exercise.name,
@@ -287,6 +294,8 @@ class QuestFitModel {
       return item.id !== itemId;
     });
   }
+
+
 
   getTodayDateCB() {
     return new Date().toISOString().split("T")[0];

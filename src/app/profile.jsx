@@ -7,8 +7,8 @@ export default function Profile(){
 
     const currentUser = auth.currentUser;
 
-    console.log(auth);
-    console.log(currentUser.email);
+   // console.log(auth);
+    console.log(currentUser?.email);
 
     return (
         <ProfilePresenter model={reactiveModel} user={currentUser}/>

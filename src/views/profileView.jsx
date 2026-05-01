@@ -14,7 +14,6 @@ export function ProfileView(props) {
             'Are you sure?',
             [{ text: 'Cancel' }, { text: 'Logout', onPress: props.onLogout() }]
         );
-
         
     };
 

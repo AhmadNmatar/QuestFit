@@ -25,5 +25,4 @@ export const auth =
     : initializeAuth(app, {
         persistence: getReactNativePersistence(AsyncStorage),
       });
-console.log(auth.currentUser)
 export const db = getFirestore(app);
