@@ -47,6 +47,7 @@ const HomePresenter = observer(function HomePresenter(props) {
         <DailyQuestView
           quests={model.dailyQuests}
           onToggle={toggleQuestACB}
+          onRemove={removeExerciseACB}
           activity={model.dailyActivityCB}
           healthData={model.healthData}
           activityGoal={model.activityGoal}
@@ -75,6 +76,11 @@ const HomePresenter = observer(function HomePresenter(props) {
   function toggleQuestACB(questId) {
     model.toggleQuest(questId);
   }
+
+  function removeExerciseACB(questId) {
+    model.removeExercise(questId);
+  }
+
   function setManualStepsACB(stepsText) {
     model.setManualActivityCB({
       steps: stepsText,
