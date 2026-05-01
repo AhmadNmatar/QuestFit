@@ -1,9 +1,8 @@
 import { makeAutoObservable } from "mobx";
 import { items } from "/src/data/items";
 import { getDailyActivityFromHealthProviders } from "./healthSource";
-import { exercisesConst } from "src/exercisesConst"
 import { getExercises } from "./exerciseSource";
-import { resolvePromise } from "./resolvePromise"
+import { resolvePromise } from "./resolvePromise";
 
 class QuestFitModel {
   completionMessages = [
@@ -30,38 +29,16 @@ class QuestFitModel {
   ];
 
   user = {};
-  
-  // Will in future make first a list called routine that can be called from firebase
-  // and then changed into dailyQuest after checking weather and date to keep track of which routine should be shown
-  dailyQuests = [
-    { id: "Walk", task: "Walk 5000 steps", isChecked: false },
-    { id: "Pushups", task: "3 sets of push-ups", isChecked: false },
-    { id: "Squats", task: "3 sets of squats", isChecked: false },
-    { id: "Stretching", task: "10 min stretching", isChecked: false },
-  ];
+  ready = false;
+  query = "";
 
-  setCurrentUser(user){
-    this.user = user;
-  }
+  routineTemplate = this.createDefaultRoutineCB();
+
+  dailyQuest = this.createDailyQuestForDateCB(this.getTodayDateCB());
+
+  history = [];
 
   searchResultsPromiseState = {};
-
-  history = [
-    {
-      id: "1",
-      date: "2026-03-18",
-      title: "Morning Walk",
-      status: "completed",
-      rewardText: "Gained Leather Boots",
-    },
-    {
-      id: "2",
-      date: "2026-03-19",
-      title: "5000 Steps Quest",
-      status: "failed",
-      rewardText: "Lost Bronze Sword",
-    },
-  ];
 
   inventory = [];
 
@@ -101,6 +78,23 @@ class QuestFitModel {
   constructor() {
     makeAutoObservable(this);
     this.searchResultsPromiseState = {};
+    this.syncHistoryWithCurrentDailyQuestCB();
+  }
+
+  get dailyQuests() {
+    return this.dailyQuest?.routine || [];
+  }
+
+  set dailyQuests(routine) {
+    this.dailyQuest = {
+      ...(this.dailyQuest || this.createDailyQuestForDateCB(this.getTodayDateCB())),
+      date: this.dailyQuest?.date || this.getTodayDateCB(),
+      routine: this.cloneRoutineCB(routine),
+      reward: {
+        ...(this.dailyQuest?.reward || {}),
+        status: this.getDailyQuestStatusCB(this.cloneRoutineCB(routine)),
+      },
+    };
   }
 
   get dailyActivityCB() {
@@ -123,6 +117,204 @@ class QuestFitModel {
 
   get todayStepCountCB() {
     return this.dailyActivityCB.steps;
+  }
+
+  setCurrentUser(user) {
+    this.user = user;
+  }
+
+  createDefaultRoutineCB() {
+    return [
+      { id: "Walk", task: "Walk 5000 steps", isChecked: false },
+      { id: "Pushups", task: "3 sets of push-ups", isChecked: false },
+      { id: "Squats", task: "3 sets of squats", isChecked: false },
+      { id: "Stretching", task: "10 min stretching", isChecked: false },
+    ];
+  }
+
+  cloneRoutineCB(routine) {
+    return (routine || []).map(function cloneQuestCB(quest) {
+      return {
+        id: quest.id,
+        task: quest.task,
+        isChecked: Boolean(quest.isChecked),
+      };
+    });
+  }
+
+  createDailyQuestForDateCB(date, routine) {
+    const normalizedRoutine = this.cloneRoutineCB(
+      routine || this.routineTemplate || this.createDefaultRoutineCB()
+    );
+
+    return {
+      id: "daily-" + date,
+      date,
+      routine: normalizedRoutine,
+      reward: {
+        xp: 25,
+        text: "Gained 25 XP",
+        status: this.getDailyQuestStatusCB(normalizedRoutine),
+      },
+    };
+  }
+
+  getDailyQuestStatusCB(routine) {
+    const quests = routine || [];
+
+    if (!quests.length) {
+      return "in-progress";
+    }
+
+    const completedQuestCount = quests.filter(function isCompletedCB(quest) {
+      return quest.isChecked;
+    }).length;
+
+    if (completedQuestCount === quests.length) {
+      return "completed";
+    }
+
+    return "in-progress";
+  }
+
+  buildHistoryEntryFromDailyQuestCB(dailyQuest) {
+    const routine = this.cloneRoutineCB(dailyQuest?.routine || []);
+    const completedQuestCount = routine.filter(function countCompletedCB(quest) {
+      return quest.isChecked;
+    }).length;
+    const totalQuestCount = routine.length;
+    const status = this.getDailyQuestStatusCB(routine);
+
+    return {
+      id: dailyQuest?.id || "daily-" + (dailyQuest?.date || this.getTodayDateCB()),
+      date: dailyQuest?.date || this.getTodayDateCB(),
+      routine,
+      reward: {
+        xp: dailyQuest?.reward?.xp || 25,
+        text: dailyQuest?.reward?.text || "Gained 25 XP",
+        status,
+      },
+      title: "Daily Routine (" + completedQuestCount + "/" + totalQuestCount + ")",
+      status,
+      rewardText:
+        status === "completed"
+          ? dailyQuest?.reward?.text || "Gained 25 XP"
+          : "Reward pending",
+    };
+  }
+
+  upsertHistoryEntryCB(entry) {
+    const existingIndex = this.history.findIndex(function findByDateCB(currentEntry) {
+      return currentEntry.date === entry.date;
+    });
+
+    if (existingIndex < 0) {
+      this.history = [...this.history, entry].sort(function byDateAscendingCB(a, b) {
+        if (a.date < b.date) {
+          return -1;
+        }
+
+        if (a.date > b.date) {
+          return 1;
+        }
+
+        return 0;
+      });
+      return;
+    }
+
+    this.history = this.history.map(function replaceByDateCB(currentEntry, index) {
+      if (index !== existingIndex) {
+        return currentEntry;
+      }
+
+      return {
+        ...currentEntry,
+        ...entry,
+      };
+    });
+  }
+
+  syncHistoryWithCurrentDailyQuestCB() {
+    if (!this.dailyQuest?.date) {
+      return;
+    }
+
+    const entry = this.buildHistoryEntryFromDailyQuestCB(this.dailyQuest);
+    this.upsertHistoryEntryCB(entry);
+  }
+
+  ensureDailyQuestForTodayCB() {
+    const today = this.getTodayDateCB();
+
+    if (!this.dailyQuest?.date) {
+      this.dailyQuest = this.createDailyQuestForDateCB(today);
+      this.syncHistoryWithCurrentDailyQuestCB();
+      return;
+    }
+
+    if (this.dailyQuest.date === today) {
+      this.syncHistoryWithCurrentDailyQuestCB();
+      return;
+    }
+
+    this.syncHistoryWithCurrentDailyQuestCB();
+
+    const nextRoutine = this.dailyQuests.map(function resetCheckedCB(quest) {
+      return {
+        ...quest,
+        isChecked: false,
+      };
+    });
+
+    this.dailyQuest = this.createDailyQuestForDateCB(today, nextRoutine);
+    this.syncHistoryWithCurrentDailyQuestCB();
+  }
+
+  setDailyQuestFromPersistenceCB(persistedDailyQuest) {
+    if (!persistedDailyQuest?.date) {
+      return;
+    }
+
+    this.dailyQuest = this.createDailyQuestForDateCB(
+      persistedDailyQuest.date,
+      persistedDailyQuest.routine
+    );
+  }
+
+  setHistoryFromPersistenceCB(persistedHistory) {
+    const rawHistory = Array.isArray(persistedHistory) ? persistedHistory : [];
+
+    this.history = rawHistory
+      .map((entry) => {
+        if (entry?.routine && entry?.date) {
+          return this.buildHistoryEntryFromDailyQuestCB({
+            id: entry.id,
+            date: entry.date,
+            routine: entry.routine,
+            reward: entry.reward,
+          });
+        }
+
+        if (!entry?.date) {
+          return null;
+        }
+
+        return {
+          id: entry.id || "daily-" + entry.date,
+          date: entry.date,
+          title: entry.title || "Daily Routine",
+          status: entry.status || "in-progress",
+          rewardText: entry.rewardText || "Reward pending",
+          routine: this.cloneRoutineCB(entry.routine || []),
+          reward: {
+            xp: entry.reward?.xp || 25,
+            text: entry.reward?.text || entry.rewardText || "Gained 25 XP",
+            status: entry.status || "in-progress",
+          },
+        };
+      })
+      .filter(Boolean);
   }
 
   toggleQuest(questId) {
@@ -165,7 +357,7 @@ class QuestFitModel {
 
   autoCompleteStepQuestCB() {
     const stepQuest = this.dailyQuests.find(function findStepQuestCB(quest) {
-      return quest.id === 1;
+      return quest.id === "Walk";
     });
 
     if (!stepQuest) {
@@ -176,7 +368,7 @@ class QuestFitModel {
     this.setQuestCheckedCB(stepQuest.id, shouldBeChecked, false);
   }
 
-  setQuestCheckedCB(questId, isChecked, shouldAddHistory = true) {
+  setQuestCheckedCB(questId, isChecked) {
     const quest = this.getQuestByIdCB(questId);
 
     if (!quest || quest.isChecked === isChecked) {
@@ -195,16 +387,7 @@ class QuestFitModel {
     });
 
     this.updateCharacterProgressCB();
-
-    if (shouldAddHistory) {
-      this.addHistoryEntry({
-        id: Date.now().toString(),
-        date: this.getTodayDateCB(),
-        title: quest.task,
-        status: isChecked ? "completed" : "failed",
-        rewardText: isChecked ? "Gained 25 XP" : "Lost progress",
-      });
-    }
+    this.syncHistoryWithCurrentDailyQuestCB();
 
     if (isChecked) {
       this.setCompletionToastCB(quest.task);
@@ -229,12 +412,13 @@ class QuestFitModel {
       totalXp,
     };
 
-    // Auto-unlock items from src/data/items.js when totalXp reaches item.xp threshold
-    const unlockableItems = items.filter(item => 
-      this.character.totalXp >= (item.xp || 0) && 
-      !this.inventory.some(inv => inv.id === item.id)
+    const unlockableItems = items.filter(
+      (item) =>
+        this.character.totalXp >= (item.xp || 0) &&
+        !this.inventory.some((inv) => inv.id === item.id)
     );
-    unlockableItems.forEach(item => {
+
+    unlockableItems.forEach((item) => {
       this.addInventoryItem(item);
     });
   }
@@ -256,24 +440,32 @@ class QuestFitModel {
   }
 
   setSearchQuery(query) {
-    this.query = query
+    this.query = query;
   }
 
   searchExercises(query) {
-    const prms = getExercises(query)
-    resolvePromise(prms, this.searchResultsPromiseState)
+    const prms = getExercises(query);
+    resolvePromise(prms, this.searchResultsPromiseState);
   }
 
   addExercises(exercise) {
-    let item = {
-      id : exercise.name,
-      task : `3 sets of ${exercise.name}`,
-      isChecked : false,
-    }
+    const item = {
+      id: exercise.name,
+      task: "3 sets of " + exercise.name,
+      isChecked: false,
+    };
+
     this.dailyQuests = [...this.dailyQuests, item];
+    this.routineTemplate = this.cloneRoutineCB(this.dailyQuests);
+    this.syncHistoryWithCurrentDailyQuestCB();
   }
 
   addHistoryEntry(entry) {
+    if (entry?.date && entry?.routine) {
+      this.upsertHistoryEntryCB(this.buildHistoryEntryFromDailyQuestCB(entry));
+      return;
+    }
+
     this.history = [...this.history, entry];
   }
 
@@ -290,12 +482,10 @@ class QuestFitModel {
   }
 
   removeInventoryItem(itemId) {
-    this.inventory = this.inventory.filter(function(item) {
+    this.inventory = this.inventory.filter(function removeByIdCB(item) {
       return item.id !== itemId;
     });
   }
-
-
 
   getTodayDateCB() {
     return new Date().toISOString().split("T")[0];
@@ -308,7 +498,7 @@ class QuestFitModel {
   }
 
   getItemByIdCB(itemId) {
-  return items.find(function(item) {
+    return items.find(function findItemByIdCB(item) {
       return item.id === itemId;
     });
   }
