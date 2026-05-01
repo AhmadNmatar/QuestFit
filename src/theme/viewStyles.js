@@ -191,6 +191,11 @@ export function getDailyQuestStyles(colors) {
             fontFamily: font.text,
             color: colors.textDisabled,
         },
+        removeText: {
+            color: colors.danger || "#ff6b6b",
+            fontSize: 14,
+            marginLeft: 12,
+        },
     })
 }
 

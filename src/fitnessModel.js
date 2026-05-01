@@ -144,6 +144,14 @@ class QuestFitModel {
     this.autoCompleteStepQuestCB();
   }
 
+  getRunGoalCB() {
+    const completedRuns = this.history.filter(function countRunsCB(entry) {
+      return entry.type === "run" && entry.status === "completed";
+    }).length;
+
+    return 10 + completedRuns * 5;
+  }
+
   async syncDailyActivityFromDeviceACB() {
     this.healthData.syncing = true;
     this.healthData.error = null;
@@ -165,7 +173,7 @@ class QuestFitModel {
 
   autoCompleteStepQuestCB() {
     const stepQuest = this.dailyQuests.find(function findStepQuestCB(quest) {
-      return quest.id === 1;
+      return quest.id === "Walk";
     });
 
     if (!stepQuest) {
@@ -203,6 +211,7 @@ class QuestFitModel {
         title: quest.task,
         status: isChecked ? "completed" : "failed",
         rewardText: isChecked ? "Gained 25 XP" : "Lost progress",
+        type: quest.type || "exercise",
       });
     }
 
@@ -265,11 +274,17 @@ class QuestFitModel {
   }
 
   addExercises(exercise) {
-    let item = {
-      id : exercise.name,
-      task : `3 sets of ${exercise.name}`,
-      isChecked : false,
-    }
+    const isRun = exercise.name.toLowerCase().includes("run");
+
+    const item = {
+      id: exercise.name,
+      task: isRun
+        ? `Run for ${this.getRunGoalCB()} minutes`
+        : `3 sets of ${exercise.name}`,
+      isChecked: false,
+      type: isRun ? "run" : "exercise",
+    };
+
     this.dailyQuests = [...this.dailyQuests, item];
   }
 
@@ -295,7 +310,13 @@ class QuestFitModel {
     });
   }
 
+  removeExercise(questId) {
+    this.dailyQuests = this.dailyQuests.filter(function removeQuestCB(quest) {
+      return quest.id !== questId;
+    });
 
+    this.updateCharacterProgressCB();
+  }
 
   getTodayDateCB() {
     return new Date().toISOString().split("T")[0];

@@ -7,6 +7,7 @@ import { getDailyQuestStyles } from '../theme/viewStyles';
 export default function DailyQuestView({
   quests,
   onToggle,
+  onRemove,
   activity,
   healthData,
   activityGoal,
@@ -56,20 +57,30 @@ export default function DailyQuestView({
 
       {quests.map(function questMapCB(quest) {
         return (
-          <TouchableOpacity
-            key={quest.id}
-            style={styles.questRow}
-            onPress={function toggleQuestACB() {
-              onToggle(quest.id);
-            }}
-          >
-            <View style={[styles.checkbox, quest.isChecked && styles.checked]}>
-              {quest.isChecked ? <View style={styles.checkmark} /> : null}
-            </View>
-            <Text style={[styles.questText, quest.isChecked && styles.doneText]}>
-              {quest.task}
-            </Text>
-          </TouchableOpacity>
+          <View key={quest.id} style={styles.questRow}>
+            <TouchableOpacity
+              style={{ flexDirection: "row", alignItems: "center", flex: 1 }}
+              onPress={function toggleQuestACB() {
+                onToggle(quest.id);
+              }}
+            >
+              <View style={[styles.checkbox, quest.isChecked && styles.checked]}>
+                {quest.isChecked ? <View style={styles.checkmark} /> : null}
+              </View>
+
+              <Text style={[styles.questText, quest.isChecked && styles.doneText]}>
+                {quest.task}
+              </Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              onPress={function removeQuestACB() {
+                onRemove(quest.id);
+              }}
+            >
+              <Text style={styles.removeText}>Remove</Text>
+            </TouchableOpacity>
+          </View>
         );
       })}
     </View>

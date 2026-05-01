@@ -49,6 +49,7 @@ function (props) {
                 <DailyQuestView 
                     quests={ props.model.dailyQuests }
                     onToggle={ setCheckedACB }
+                    onRemove={ removeExerciseACB }
                     activity={ props.model.dailyActivityCB }
                     healthData={ props.model.healthData }
                     activityGoal={ props.model.activityGoal }
@@ -103,9 +104,14 @@ function (props) {
         props.model.addExercises(element.item);
     }
 
+    function removeExerciseACB(questId) {
+        props.model.removeExercise(questId);
+    }
+
     function setCheckedACB(element) {
         props.model.toggleQuest(element);
     }
+    
     function setManualStepsACB(stepsText) {
         props.model.setManualActivityCB({
             steps: stepsText,
