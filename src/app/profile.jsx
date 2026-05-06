@@ -2,15 +2,10 @@ import { ProfilePresenter } from "../reactjs/profilePresenter";
 import { reactiveModel } from "../mobxReactiveModel";
 import { auth } from "../firebaseConfig";
 
+export default function Profile() {
+  const currentUser = auth.currentUser;
 
-export default function Profile(){
+  console.log(currentUser?.email);
 
-    const currentUser = auth.currentUser;
-
-   // console.log(auth);
-    console.log(currentUser?.email);
-
-    return (
-        <ProfilePresenter model={reactiveModel} user={currentUser}/>
-    )
+  return <ProfilePresenter model={reactiveModel} user={currentUser} />;
 }

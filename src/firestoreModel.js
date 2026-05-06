@@ -1,7 +1,5 @@
-import {db} from "/src/firebaseConfig.js"
-import {doc, setDoc, getDoc} from "firebase/firestore";
-
-
+import { db } from "/src/firebaseConfig.js";
+import { doc, setDoc, getDoc } from "firebase/firestore";
 
 const COLLECTION = "users";
 
@@ -40,7 +38,6 @@ export function connectToPersistence(model, reaction) {
         document,
         {
           dailyQuest: model.dailyQuest,
-          dailyQuests: model.dailyQuests,
           history: model.history,
           inventory: model.inventory,
           character: model.character,
@@ -71,14 +68,16 @@ export function connectToPersistence(model, reaction) {
         if (data?.dailyQuest) {
           model.setDailyQuestFromPersistenceCB(data.dailyQuest);
         } else if (data?.dailyQuests) {
-          model.dailyQuests = data.dailyQuests;
+          model.dailyRoutine = data.dailyQuests;
         }
 
         model.setHistoryFromPersistenceCB(data?.history || []);
         model.inventory = data?.inventory || model.inventory || [];
         model.character = { ...model.character, ...data?.character };
-        model.activityGoal = data?.activityGoal || model.activityGoal || { steps: 5000, distanceKm: 0 };
-        model.manualActivity = data?.manualActivity || model.manualActivity || { steps: 0, distanceKm: 0 };
+        model.activityGoal =
+          data?.activityGoal || model.activityGoal || { steps: 5000, distanceKm: 0 };
+        model.manualActivity =
+          data?.manualActivity || model.manualActivity || { steps: 0, distanceKm: 0 };
       } else {
         model.ensureDailyQuestForTodayCB();
       }
@@ -86,7 +85,7 @@ export function connectToPersistence(model, reaction) {
       model.ensureDailyQuestForTodayCB();
       model.syncHistoryWithCurrentDailyQuestCB();
     } catch (err) {
-      console.error('Error loading data:', err);
+      console.error("Error loading data:", err);
     } finally {
       model.ready = true;
     }
@@ -97,4 +96,3 @@ export function connectToPersistence(model, reaction) {
   loadUserDataACB();
 }
 
- 

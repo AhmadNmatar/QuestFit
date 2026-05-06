@@ -2,10 +2,10 @@ import React from 'react';
 import { useEffect } from 'react';
 import { observer } from 'mobx-react-lite';
 import { Text, StyleSheet, ScrollView, View } from 'react-native';
-import { font } from  "src/theme/metrics"
+import { font } from "src/theme/metrics";
 import DailyQuestView from '../views/dailyQuestView';
 import CharacterView from '../views/characterView';
-import { useTheme } from "../theme/ThemeContext"
+import { useTheme } from "../theme/ThemeContext";
 import { getToastStyles } from '../theme/viewStyles';
 
 const HomePresenter = observer(function HomePresenter(props) {
@@ -37,15 +37,15 @@ const HomePresenter = observer(function HomePresenter(props) {
     };
   }, [model, model.completionToast?.id]);
 
-  const { colors } = useTheme()
-  const styles = getToastStyles(colors)
+  const { colors } = useTheme();
+  const styles = getToastStyles(colors);
 
   return (
     <View style={styles.screen}>
       <ScrollView contentContainerStyle={styles.page}>
         <CharacterView character={model.character} />
         <DailyQuestView
-          quests={model.dailyQuests}
+          quests={model.dailyRoutine}
           onToggle={toggleQuestACB}
           onRemove={removeExerciseACB}
           activity={model.dailyActivityCB}

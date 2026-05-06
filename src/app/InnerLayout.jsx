@@ -1,18 +1,17 @@
-import { Stack, Tabs } from "expo-router"
-import { Text, View } from "react-native"
-import { observer } from "mobx-react-lite"
-import { useFonts } from "expo-font"
-import { font } from "src/theme/metrics"
-import { useTheme } from "src/theme/ThemeContext"
-import { SuspenseView } from "/src/views/suspenseView"
-import { SignInUpView } from "../views/signInUpView.jsx"
-import { reactiveModel } from "../mobxReactiveModel.js"
-import { ThemeToggleButton } from "./themeToggleButton.jsx"
+import { Stack, Tabs } from "expo-router";
+import { Text, View } from "react-native";
+import { observer } from "mobx-react-lite";
+import { useFonts } from "expo-font";
+import { font } from "src/theme/metrics";
+import { useTheme } from "src/theme/ThemeContext";
+import { SuspenseView } from "/src/views/suspenseView";
+import { SignInUpView } from "../views/signInUpView.jsx";
+import { reactiveModel } from "../mobxReactiveModel.js";
+import { ThemeToggleButton } from "./themeToggleButton.jsx";
 
 const dummyPromise = new Promise(() => {});
 
 export function InnerLayout() {
-
   const [fontsLoaded] = useFonts({
     Jacquard: require("src/assets/fonts/Jacquard24-Regular.ttf"),
     WinkyRough: require("src/assets/fonts/WinkyRough-Regular.ttf"),
@@ -26,10 +25,10 @@ export function InnerLayout() {
     return <SignInUpView setCurrentUser={setUserACB} />;
   }
 
-  const { colors } = useTheme()
+  const { colors } = useTheme();
 
   function setUserACB(user) {
-    reactiveModel.setCurrentUser(user)
+    reactiveModel.setCurrentUser(user);
   }
 
   /*
@@ -38,7 +37,7 @@ export function InnerLayout() {
   }
   */
   return (
-    <Tabs 
+    <Tabs
       screenOptions={{
         tabBarStyle: {
           backgroundColor: colors.cardInner,
@@ -48,9 +47,7 @@ export function InnerLayout() {
           fontSize: 16,
           fontWeight: "400",
         },
-        headerRight: () => (
-            <ThemeToggleButton />
-        ),
+        headerRight: () => <ThemeToggleButton />,
         headerStyle: {
           backgroundColor: colors.card,
         },
@@ -68,37 +65,47 @@ export function InnerLayout() {
         name="index"
         options={{
           title: "Home",
-          tabBarIcon: function renderTabBarIconACB(focused) {return <Text style={{ color: focused ? 'white' : '#cec7a2' }}>🏠</Text>},
+          tabBarIcon: function renderTabBarIconACB(focused) {
+            return <Text style={{ color: focused ? "white" : "#cec7a2" }}>🏠</Text>;
+          },
         }}
       />
       <Tabs.Screen
         name="quest"
         options={{
           title: "Quest",
-          tabBarIcon: function renderTabBarIconACB(focused) {return <Text style={{ color: focused ? 'white' : '#cec7a2' }}>⚔️</Text>},
+          tabBarIcon: function renderTabBarIconACB(focused) {
+            return <Text style={{ color: focused ? "white" : "#cec7a2" }}>⚔️</Text>;
+          },
         }}
       />
       <Tabs.Screen
         name="history"
         options={{
           title: "History",
-          tabBarIcon: function renderTabBarIconACB(focused) {return<Text style={{ color: focused ? 'white' : '#cec7a2' }}>📅</Text>},
+          tabBarIcon: function renderTabBarIconACB(focused) {
+            return <Text style={{ color: focused ? "white" : "#cec7a2" }}>📅</Text>;
+          },
         }}
       />
       <Tabs.Screen
         name="inventory"
         options={{
           title: "Inventory",
-          tabBarIcon: function renderTabBarIconACB(focused) {return <Text style={{ color: focused ? 'white' : '#cec7a2' }}>🎒</Text>},
+          tabBarIcon: function renderTabBarIconACB(focused) {
+            return <Text style={{ color: focused ? "white" : "#cec7a2" }}>🎒</Text>;
+          },
         }}
       />
       <Tabs.Screen
         name="profile"
         options={{
           title: "Profile",
-          tabBarIcon: function renderTabBarIconACB(focused) {return <Text style={{ color: focused ? 'white' : '#cec7a2' }}>👤</Text>},
+          tabBarIcon: function renderTabBarIconACB(focused) {
+            return <Text style={{ color: focused ? "white" : "#cec7a2" }}>👤</Text>;
+          },
         }}
       />
     </Tabs>
-  )
+  );
 }

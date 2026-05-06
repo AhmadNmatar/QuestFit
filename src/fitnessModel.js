@@ -81,11 +81,11 @@ class QuestFitModel {
     this.syncHistoryWithCurrentDailyQuestCB();
   }
 
-  get dailyQuests() {
+  get dailyRoutine() {
     return this.dailyQuest?.routine || [];
   }
 
-  set dailyQuests(routine) {
+  set dailyRoutine(routine) {
     this.dailyQuest = {
       ...(this.dailyQuest || this.createDailyQuestForDateCB(this.getTodayDateCB())),
       date: this.dailyQuest?.date || this.getTodayDateCB(),
@@ -260,7 +260,7 @@ class QuestFitModel {
 
     this.syncHistoryWithCurrentDailyQuestCB();
 
-    const nextRoutine = this.dailyQuests.map(function resetCheckedCB(quest) {
+    const nextRoutine = this.dailyRoutine.map(function resetCheckedCB(quest) {
       return {
         ...quest,
         isChecked: false,
@@ -364,7 +364,7 @@ class QuestFitModel {
   }
 
   autoCompleteStepQuestCB() {
-    const stepQuest = this.dailyQuests.find(function findStepQuestCB(quest) {
+    const stepQuest = this.dailyRoutine.find(function findStepQuestCB(quest) {
       return quest.id === "Walk";
     });
 
@@ -383,7 +383,7 @@ class QuestFitModel {
       return;
     }
 
-    this.dailyQuests = this.dailyQuests.map(function updateQuestCB(currentQuest) {
+    this.dailyRoutine = this.dailyRoutine.map(function updateQuestCB(currentQuest) {
       if (currentQuest.id !== questId) {
         return currentQuest;
       }
@@ -403,7 +403,7 @@ class QuestFitModel {
   }
 
   updateCharacterProgressCB() {
-    const completedQuestCount = this.dailyQuests.filter(function countCompletedCB(quest) {
+    const completedQuestCount = this.dailyRoutine.filter(function countCompletedCB(quest) {
       return quest.isChecked;
     }).length;
 
@@ -468,8 +468,8 @@ class QuestFitModel {
       type: isRun ? "run" : "exercise",
     };
 
-    this.dailyQuests = [...this.dailyQuests, item];
-    this.routineTemplate = this.cloneRoutineCB(this.dailyQuests);
+    this.dailyRoutine = [...this.dailyRoutine, item];
+    this.routineTemplate = this.cloneRoutineCB(this.dailyRoutine);
     this.syncHistoryWithCurrentDailyQuestCB();
   }
 
@@ -501,7 +501,7 @@ class QuestFitModel {
   }
 
   removeExercise(questId) {
-    this.dailyQuests = this.dailyQuests.filter(function removeQuestCB(quest) {
+    this.dailyRoutine = this.dailyRoutine.filter(function removeQuestCB(quest) {
       return quest.id !== questId;
     });
 
@@ -513,7 +513,7 @@ class QuestFitModel {
   }
 
   getQuestByIdCB(questId) {
-    return this.dailyQuests.find(function findQuestByIdCB(quest) {
+    return this.dailyRoutine.find(function findQuestByIdCB(quest) {
       return quest.id === questId;
     });
   }

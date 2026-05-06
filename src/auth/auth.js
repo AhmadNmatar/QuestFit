@@ -63,7 +63,6 @@ export async function signUpWithEmail(email, password) {
     document,
     {
       dailyQuest,
-      dailyQuests: dailyQuest.routine,
       history: [historyEntry],
       activityGoal: { steps: 5000, distanceKm: 0 },
       manualActivity: { steps: 0, distanceKm: 0 },
