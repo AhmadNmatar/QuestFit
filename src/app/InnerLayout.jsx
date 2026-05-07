@@ -5,7 +5,7 @@ import { useFonts } from "expo-font"
 import { font } from "src/theme/metrics"
 import { useTheme } from "src/theme/ThemeContext"
 import { SuspenseView } from "/src/views/suspenseView"
-import { ThemeToggleButton } from "./themeToggleButton.jsx"
+import { ThemeToggleButton } from "../theme/themeToggleButton.jsx"
 import { reactiveModel } from "../mobxReactiveModel.js"
 
 const dummyPromise = new Promise(() => {});
@@ -16,14 +16,12 @@ export function InnerLayout() {
     WinkyRough: require("src/assets/fonts/WinkyRough-Regular.ttf"),
   });
 
+  const { colors } = useTheme();
+
   if (!fontsLoaded) {
     return null;
   }
   // lock the app if user not inlogged
-
-  const { colors } = useTheme();
-
-
 
   
   //if(!reactiveModel.ready) {

@@ -59,6 +59,8 @@ export const Quest = observer(function Quest(props) {
           text={props.model.query}
           changeText={changeTextACB}
           search={searchACB}
+          routine={props.model.dailyRoutine}
+          addExercise={addExerciseACB}
         />
         {renderExercises()}
       </ScrollView>

@@ -469,6 +469,9 @@ export function getProfileStyles(colors) {
 
 export function getSearchFormStyles(colors) {
     return StyleSheet.create({
+        container: {
+            flex: 1,
+        },
         input: {
             ...getCardStyleSearch(colors),
             height: 40,
@@ -478,6 +481,71 @@ export function getSearchFormStyles(colors) {
             borderColor: colors.accent,
             color: colors.textSecondary,
             fontFamily: font.text,
+        },
+        modalOverlay: {
+            flex: 1,
+            justifyContent: "center",
+            padding: 20,
+            backgroundColor: "rgba(0, 0, 0, 0.45)",
+        },
+        modalCard: {
+            borderRadius: 16,
+            padding: 20,
+            backgroundColor: colors.card,
+            borderWidth: 1,
+            borderColor: colors.border,
+            maxHeight: "85%",
+        },
+        modalHeader: {
+            flexDirection: "row",
+            justifyContent: "space-between",
+            alignItems: "center",
+            marginBottom: 14,
+        },
+        modalBody: {
+            flexDirection: "row",
+            justifyContent: "space-between",
+            alignItems: "center",
+            marginBottom: 14,
+        },
+        modalTitle: {
+            fontFamily: font.title,
+            fontSize: 30,
+            color: colors.textPrimary,
+        },
+        modalDescription: {
+            fontFamily: font.text,
+            fontSize: 18,
+            color: colors.textSecondary,
+        },
+        closeButton: {
+            width: 36,
+            height: 36,
+            borderRadius: 10,
+            borderWidth: 1,
+            borderColor: colors.border,
+            backgroundColor: colors.background,
+            justifyContent: "center",
+            alignItems: "center",
+        },
+        closeButtonText: {
+            fontFamily: font.text,
+            fontSize: 18,
+            color: colors.textSecondary,
+        },
+        buttonShape: {
+            borderRadius: 10,
+            borderWidth: 1,
+            borderColor: colors.border,
+            backgroundColor: colors.cardInner,
+            paddingVertical: 14,
+            paddingHorizontal: 16,
+            alignItems: "center",
+        },
+        buttonText: {
+            fontFamily: font.text,
+            fontSize: 18,
+            color: colors.textPrimary,
         },
     })
 }
@@ -591,5 +659,20 @@ export function getSignInUpStyles(colors) {
             marginBottom: 10,
             width: '80%',
         },
+    })
+}
+
+export function getSuspenseStyles(colors) {
+    return StyleSheet.create({
+        image: {
+            height: 50,
+            width: 50,
+        },
+        text: {
+            fontFamily: font.text,
+            fontSize: 18,
+            color: colors.textPrimary,
+            margin: 10,
+        }
     })
 }

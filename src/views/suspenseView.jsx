@@ -1,8 +1,13 @@
 import { View, Text, StyleSheet } from "react-native"
 import { Image } from "expo-image"
+import { useTheme } from "../theme/ThemeContext"
+import { getSuspenseStyles } from '../theme/viewStyles';
 
 // Reacts to promise and handles UI till promise closes.
 export function SuspenseView(props) {
+    const { colors } = useTheme()           
+    const styles = getSuspenseStyles(colors)
+    
     if(!props.promise) return <Text style= {styles.text}>no data</Text>
 
     if(props.promise && !props.error) {
@@ -25,13 +30,3 @@ export function SuspenseView(props) {
         </View>
     )
 }
-
-const styles = StyleSheet.create({
-  image: {
-    height: 50,
-    width: 50,
-  },
-  text: {
-    margin: 10,
-  }
-})

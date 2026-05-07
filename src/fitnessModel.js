@@ -496,7 +496,7 @@ class QuestFitModel {
     const isRun = exercise.name.toLowerCase().includes("run");
 
     const item = {
-      id: exercise.name,
+      id: isRun? "run" : exercise.name,
       task: isRun
         ? `Run for ${this.getRunGoalCB()} minutes`
         : `3 sets of ${exercise.name}`,
