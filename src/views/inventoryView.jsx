@@ -58,24 +58,4 @@ export function InventoryView(props) {
     )
 }
 
-    /**
-     *         <View style={styles.detailsBox}>
-                {selectedItem ? (
-                <>
-                    <View style={styles.detailsTop}>
-                    <Text style={styles.detailsIcon}>{selectedItem.icon}</Text>
-                    <View style={styles.detailsTextWrap}>
-                        <Text style={styles.detailsName}>{selectedItem.name}</Text>
-                        <Text style={styles.detailsRarity}>{selectedItem.rarity}</Text>
-                    </View>
-                    </View>
-
-                    <Text style={styles.detailsDescription}>
-                    {selectedItem.description}
-                    </Text>
-                </>
-                ) : (
-                <Text style={styles.emptyText}>Select an item to see its details</Text>
-                )}
-            </View>
-     */
+  

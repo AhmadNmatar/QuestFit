@@ -11,7 +11,6 @@ const InventoryPresenter = observer(
 
         function setCurrentItemACB(item){
             setSelectedItem(item)
-            //props.model.setCurrentItem(item.id)
         }
 
     return(

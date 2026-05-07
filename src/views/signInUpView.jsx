@@ -36,19 +36,15 @@ export function SignInUpView(props) {
     }
 
 
-
     setLoading(true);
 
     try {
-      let result;
-
       if (isSignUp) {
-        result = await signUpWithEmail(email, password);
+         await signUpWithEmail(email, password);
       } else {
-        result = await signInWithEmail(email, password);
+         await signInWithEmail(email, password);
       }
 
-      props.setCurrentUser(result.user);
       
       router.replace('/');
     } catch (error) {
