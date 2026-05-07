@@ -8,21 +8,12 @@ const ProfilePresenter = observer(
     function(props){
           const handleLogout = async () => {
         try {
-            console.log("logging out")
             await logOut();
-            // Listener will clear model.user
         } catch (error) {
             Alert.alert('Logout Error', error.message);
         }
     };
 
-   // function setUser(user){
-    //    props.model.setCurrentUser(user); setCurrentUser={setUser}
-    //}
-
-    if (!props.model.user) {
-        return <SignInUpView  />;
-    }
 
     return (
         <ProfileView user={props.model.user} onLogout={handleLogout} />

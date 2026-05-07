@@ -1,13 +1,12 @@
-import { Stack, Tabs } from "expo-router";
-import { Text, View } from "react-native";
-import { observer } from "mobx-react-lite";
-import { useFonts } from "expo-font";
-import { font } from "src/theme/metrics";
-import { useTheme } from "src/theme/ThemeContext";
-import { SuspenseView } from "/src/views/suspenseView";
-import { SignInUpView } from "../views/signInUpView.jsx";
-import { reactiveModel } from "../mobxReactiveModel.js";
-import { ThemeToggleButton } from "./themeToggleButton.jsx";
+import { Stack, Tabs } from "expo-router"
+import { Text, View } from "react-native"
+import { observer } from "mobx-react-lite"
+import { useFonts } from "expo-font"
+import { font } from "src/theme/metrics"
+import { useTheme } from "src/theme/ThemeContext"
+import { SuspenseView } from "/src/views/suspenseView"
+import { ThemeToggleButton } from "./themeToggleButton.jsx"
+import { reactiveModel } from "../mobxReactiveModel.js"
 
 const dummyPromise = new Promise(() => {});
 
@@ -21,21 +20,16 @@ export function InnerLayout() {
     return null;
   }
   // lock the app if user not inlogged
-  if (!reactiveModel.user) {
-    return <SignInUpView setCurrentUser={setUserACB} />;
-  }
 
   const { colors } = useTheme();
 
-  function setUserACB(user) {
-    reactiveModel.setCurrentUser(user);
-  }
 
-  /*
-  if(!reactiveModel.ready) {
-    return <SuspenseView promise={dummyPromise} />;
-  }
-  */
+
+  
+  //if(!reactiveModel.ready) {
+   // return <SuspenseView promise={dummyPromise} />;
+  //}
+  
   return (
     <Tabs
       screenOptions={{

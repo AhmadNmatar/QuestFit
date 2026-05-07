@@ -120,6 +120,42 @@ class QuestFitModel {
   }
 
   setCurrentUser(user) {
+    if (this.user !== user && user) {
+      // Reset user-specific data when switching to a new user
+      this.query = "";
+      this.searchResultsPromiseState = {};
+      this.inventory = [];
+      this.character = {
+        name: "Warrior",
+        level: 1,
+        xp: 0,
+        xpToNext: 100,
+        weight: 80,
+        height: 180,
+      };
+      this.history = [];
+      this.dailyQuest = this.createDailyQuestForDateCB(this.getTodayDateCB());
+      this.selectedHistoryDate = null;
+      this.completionToast = null;
+      this.healthData = {
+        steps: 0,
+        distanceKm: 0,
+        source: "manual",
+        available: false,
+        syncing: false,
+        lastSynced: null,
+        error: null,
+      };
+      this.manualActivity = {
+        steps: 0,
+        distanceKm: 0,
+      };
+      this.activityGoal = {
+        steps: 5000,
+        distanceKm: 0,
+      };
+      this.routineTemplate = this.createDefaultRoutineCB();
+    }
     this.user = user;
   }
 

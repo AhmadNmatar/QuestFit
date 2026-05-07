@@ -9,7 +9,7 @@ export const reactiveModel = observable(model);
 
 autorun(() => {
   const unsubscribe = auth.onAuthStateChanged((user) => {
-    reactiveModel.user = user;
+    reactiveModel.setCurrentUser(user);
   });
   return unsubscribe;
 });

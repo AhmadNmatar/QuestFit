@@ -5,7 +5,7 @@ import { auth } from "../firebaseConfig";
 export default function Profile() {
   const currentUser = auth.currentUser;
 
-  console.log(currentUser?.email);
-
-  return <ProfilePresenter model={reactiveModel} user={currentUser} />;
+    return (
+        <ProfilePresenter model={reactiveModel}/>
+    )
 }
