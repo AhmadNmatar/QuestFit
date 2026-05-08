@@ -79,6 +79,10 @@ class QuestFitModel {
     makeAutoObservable(this);
     this.searchResultsPromiseState = {};
     this.syncHistoryWithCurrentDailyQuestCB();
+
+    if (typeof globalThis !== "undefined") {
+      globalThis.model = this;
+    }
   }
 
   get dailyRoutine() {
@@ -219,15 +223,17 @@ class QuestFitModel {
       return quest.isChecked;
     }).length;
     const totalQuestCount = routine.length;
-    const status = this.getDailyQuestStatusCB(routine);
+
+    const forcedStatus = dailyQuest?.reward?.status === "failed" ? "failed" : null;
+    const status = forcedStatus || this.getDailyQuestStatusCB(routine);
 
     return {
       id: dailyQuest?.id || "daily-" + (dailyQuest?.date || this.getTodayDateCB()),
       date: dailyQuest?.date || this.getTodayDateCB(),
       routine,
       reward: {
-        xp: dailyQuest?.reward?.xp || 25,
-        text: dailyQuest?.reward?.text || "Gained 25 XP",
+        xp: status === "failed" ? 0 : dailyQuest?.reward?.xp || 25,
+        text: status === "failed" ? "Failed" : dailyQuest?.reward?.text || "Gained 25 XP",
         status,
       },
       title: "Daily Routine (" + completedQuestCount + "/" + totalQuestCount + ")",
@@ -235,7 +241,9 @@ class QuestFitModel {
       rewardText:
         status === "completed"
           ? dailyQuest?.reward?.text || "Gained 25 XP"
-          : "Reward pending",
+          : status === "failed"
+            ? "Failed"
+            : "Reward pending",
     };
   }
 
@@ -280,6 +288,22 @@ class QuestFitModel {
     this.upsertHistoryEntryCB(entry);
   }
 
+  markHistoryDateFailedCB(date) {
+    this.upsertHistoryEntryCB({
+      id: "daily-" + date,
+      date,
+      routine: [],
+      reward: {
+        xp: 0,
+        text: "Failed",
+        status: "failed",
+      },
+      title: "Daily Routine",
+      status: "failed",
+      rewardText: "Failed",
+    });
+  }
+
   ensureDailyQuestForTodayCB() {
     const today = this.getTodayDateCB();
 
@@ -292,6 +316,18 @@ class QuestFitModel {
     if (this.dailyQuest.date === today) {
       this.syncHistoryWithCurrentDailyQuestCB();
       return;
+    }
+
+    if (this.getDailyQuestStatusCB(this.dailyQuest.routine) !== "completed") {
+      this.dailyQuest = {
+        ...this.dailyQuest,
+        reward: {
+          ...this.dailyQuest.reward,
+          xp: 0,
+          text: "Failed",
+          status: "failed",
+        },
+      };
     }
 
     this.syncHistoryWithCurrentDailyQuestCB();
