@@ -1,5 +1,6 @@
 import { db } from "/src/firebaseConfig.js";
 import { doc, setDoc, getDoc } from "firebase/firestore";
+import { runInAction } from "mobx";
 
 const COLLECTION = "users";
 
@@ -53,7 +54,9 @@ export function connectToPersistence(model, reaction) {
 
   async function loadUserDataACB() {
     const uid = getDocumentId();
-    model.ready = false;
+    
+    model.setReady(false);
+    
 
     if (!uid) {
       return;
@@ -62,32 +65,35 @@ export function connectToPersistence(model, reaction) {
     try {
       const document = doc(db, COLLECTION, uid);
       const snapshot = await getDoc(document);
-      if (snapshot.exists()) {
-        const data = snapshot.data();
+      runInAction(() => {
+        if (snapshot.exists()) {
+          
+          const data = snapshot.data();
 
-        if (data?.dailyQuest) {
-          model.setDailyQuestFromPersistenceCB(data.dailyQuest);
-        } else if (data?.dailyQuests) {
-          model.dailyRoutine = data.dailyQuests;
+          if (data?.dailyQuest) {
+            model.setDailyQuestFromPersistenceCB(data.dailyQuest);
+          } else if (data?.dailyQuests) {
+            model.dailyRoutine = data.dailyQuests;
+          }
+
+          model.setHistoryFromPersistenceCB(data?.history || []);
+          model.inventory = data?.inventory || model.inventory || [];
+          model.character = { ...model.character, ...data?.character };
+          model.activityGoal =
+            data?.activityGoal || model.activityGoal || { steps: 5000, distanceKm: 0 };
+          model.manualActivity =
+            data?.manualActivity || model.manualActivity || { steps: 0, distanceKm: 0 };
+        } else {
+          model.ensureDailyQuestForTodayCB();
         }
 
-        model.setHistoryFromPersistenceCB(data?.history || []);
-        model.inventory = data?.inventory || model.inventory || [];
-        model.character = { ...model.character, ...data?.character };
-        model.activityGoal =
-          data?.activityGoal || model.activityGoal || { steps: 5000, distanceKm: 0 };
-        model.manualActivity =
-          data?.manualActivity || model.manualActivity || { steps: 0, distanceKm: 0 };
-      } else {
         model.ensureDailyQuestForTodayCB();
-      }
-
-      model.ensureDailyQuestForTodayCB();
-      model.syncHistoryWithCurrentDailyQuestCB();
+        model.syncHistoryWithCurrentDailyQuestCB();
+      })
     } catch (err) {
       console.error("Error loading data:", err);
     } finally {
-      model.ready = true;
+        model.setReady(true);
     }
 
     await writeACB();

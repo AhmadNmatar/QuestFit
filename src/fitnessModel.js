@@ -1,4 +1,4 @@
-import { makeAutoObservable } from "mobx";
+import { makeAutoObservable, action, runInAction } from "mobx";
 import { items } from "/src/data/items";
 import { getDailyActivityFromHealthProviders } from "./healthSource";
 import { getExercises } from "./exerciseSource";
@@ -76,13 +76,48 @@ class QuestFitModel {
   };
 
   constructor() {
-    makeAutoObservable(this);
-    this.searchResultsPromiseState = {};
+    makeAutoObservable(this, {
+      setReady: action,
+      setHealthData: action,
+      setInventory: action,
+      setCharacter: action,
+      setActivityGoal: action,
+      setManualActivity: action,
+      setSearchResultsPromiseState: action,
+    });
     this.syncHistoryWithCurrentDailyQuestCB();
 
     if (typeof globalThis !== "undefined") {
       globalThis.model = this;
     }
+  }
+
+  setReady(value) {
+    this.ready = value
+  }
+
+  setHealthData(data) {
+    this.healthData = data
+  }
+
+  setInventory(items) {
+    this.inventory = items
+  }
+
+  setCharacter(c) {
+    this.character = c
+  }
+
+  setActivityGoal(goal) {
+    this.activityGoal = goal
+  }
+
+  setManualActivity(a) {
+    this.manualActivity = a
+  }
+
+  setSearchResultsPromiseState(result) {
+    this.searchResultsPromiseState = result
   }
 
   get dailyRoutine() {
@@ -124,42 +159,44 @@ class QuestFitModel {
   }
 
   setCurrentUser(user) {
-    if (this.user !== user && user) {
-      // Reset user-specific data when switching to a new user
-      this.query = "";
-      this.searchResultsPromiseState = {};
-      this.inventory = [];
-      this.character = {
-        name: "Warrior",
-        level: 1,
-        xp: 0,
-        xpToNext: 100,
-        weight: 80,
-        height: 180,
-      };
-      this.history = [];
-      this.dailyQuest = this.createDailyQuestForDateCB(this.getTodayDateCB());
-      this.selectedHistoryDate = null;
-      this.completionToast = null;
-      this.healthData = {
-        steps: 0,
-        distanceKm: 0,
-        source: "manual",
-        available: false,
-        syncing: false,
-        lastSynced: null,
-        error: null,
-      };
-      this.manualActivity = {
-        steps: 0,
-        distanceKm: 0,
-      };
-      this.activityGoal = {
-        steps: 5000,
-        distanceKm: 0,
-      };
-      this.routineTemplate = this.createDefaultRoutineCB();
-    }
+    runInAction(() => {
+      if (this.user !== user && user) {
+        // Reset user-specific data when switching to a new user
+        this.query = "";
+        this.searchResultsPromiseState = {};
+        this.inventory = [];
+        this.character = {
+          name: "Warrior",
+          level: 1,
+          xp: 0,
+          xpToNext: 100,
+          weight: 80,
+          height: 180,
+        };
+        this.history = [];
+        this.dailyQuest = this.createDailyQuestForDateCB(this.getTodayDateCB());
+        this.selectedHistoryDate = null;
+        this.completionToast = null;
+        this.healthData = {
+          steps: 0,
+          distanceKm: 0,
+          source: "manual",
+          available: false,
+          syncing: false,
+          lastSynced: null,
+          error: null,
+        };
+        this.manualActivity = {
+          steps: 0,
+          distanceKm: 0,
+        };
+        this.activityGoal = {
+          steps: 5000,
+          distanceKm: 0,
+        };
+        this.routineTemplate = this.createDefaultRoutineCB();
+      }
+    })
     this.user = user;
   }
 
@@ -417,12 +454,13 @@ class QuestFitModel {
   }
 
   async syncDailyActivityFromDeviceACB() {
-    this.healthData.syncing = true;
-    this.healthData.error = null;
-
+    runInAction(() => {
+      this.healthData.syncing = true;
+      this.healthData.error = null;
+    })
     const result = await getDailyActivityFromHealthProviders();
 
-    this.healthData = {
+    this.setHealthData({
       steps: Math.max(0, Number(result.steps) || 0),
       distanceKm: Math.max(0, Number(result.distanceKm) || 0),
       source: result.source || "manual",
@@ -430,7 +468,7 @@ class QuestFitModel {
       syncing: false,
       lastSynced: result.lastSynced || new Date().toISOString(),
       error: result.error || null,
-    };
+    });
 
     this.autoCompleteStepQuestCB();
   }

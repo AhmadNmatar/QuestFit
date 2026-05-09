@@ -3,7 +3,7 @@ import { model } from "/src/fitnessModel.js";
 import { connectToPersistence } from "./firestoreModel";
 import { auth } from "./firebaseConfig.js";
 
-configure({ enforceActions: "never" });
+configure({ enforceActions: "always" });
 
 export const reactiveModel = observable(model);
 
