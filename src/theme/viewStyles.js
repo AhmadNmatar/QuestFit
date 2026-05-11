@@ -373,6 +373,22 @@ export function getInventoryDetailsStyles(colors) {
             lineHeight: 18,
             fontFamily: font.text,
         },
+        useButton: {
+            backgroundColor: colors.primary,
+            borderRadius: 10,
+            borderWidth: 1,
+            borderColor: colors.border,
+            paddingVertical: 10,
+            paddingHorizontal: 14,
+            alignItems: "center",
+            marginTop: 14,
+        },
+        useButtonText: {
+            color: colors.textOnPrimary || "#ffffff",
+            fontSize: 14,
+            fontWeight: "700",
+            fontFamily: font.text,
+        },
     })
 }
 

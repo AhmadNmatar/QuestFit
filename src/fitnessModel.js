@@ -378,6 +378,11 @@ class QuestFitModel {
 
     this.dailyQuest = this.createDailyQuestForDateCB(today, nextRoutine);
     this.syncHistoryWithCurrentDailyQuestCB();
+
+    this.manualActivity = {
+      steps: 0,
+      distanceKm: 0,
+    };
   }
 
   setDailyQuestFromPersistenceCB(persistedDailyQuest) {
@@ -493,6 +498,10 @@ class QuestFitModel {
       return;
     }
 
+    if(quest.id === "Walk" && isChecked && !this.healthData.available){
+      this.updateManualStepDistance();
+    }
+
     this.dailyRoutine = this.dailyRoutine.map(function updateQuestCB(currentQuest) {
       if (currentQuest.id !== questId) {
         return currentQuest;
@@ -510,6 +519,13 @@ class QuestFitModel {
     if (isChecked) {
       this.setCompletionToastCB(quest.task);
     }
+  }
+
+  updateManualStepDistance(){
+    this.manualActivity = {
+      steps: this.manualActivity.steps + 5000,
+      distanceKm: this.manualActivity.distanceKm + 4,
+    };
   }
 
   updateCharacterProgressCB() {
@@ -608,6 +624,70 @@ class QuestFitModel {
     this.inventory = this.inventory.filter(function removeByIdCB(item) {
       return item.id !== itemId;
     });
+  }
+
+  useItemCB(itemId) {
+    const item = this.inventory.find(function findItemCB(invItem) {
+      return invItem.id === itemId;
+    });
+
+    if (!item) {
+      return;
+    }
+
+    if (item.type === "Rest") {
+      this.dailyRoutine = this.dailyRoutine.map(function markAllDoneCB(quest) {
+        return {
+          ...quest,
+          isChecked: true,
+        };
+      });
+
+      this.updateCharacterProgressCB();
+      this.syncHistoryWithCurrentDailyQuestCB();
+      this.setCompletionToastCB(`Used ${item.name} - Day rested!`);
+    }
+
+    if (item.type === "XPBoost") {
+      this.character = {
+        ...this.character,
+        xp: this.character.xp * 2,
+        totalXp: (this.character.totalXp || 0) * 2,
+      };
+
+      this.updateCharacterProgressCB();
+      this.syncHistoryWithCurrentDailyQuestCB();
+      this.setCompletionToastCB(`Used ${item.name} - XP doubled!`);
+    }
+
+    if (item.type === "StreakProtector") {
+      this.dailyRoutine = this.dailyRoutine.map(function markAllDoneCB(quest) {
+        return {
+          ...quest,
+          isChecked: true,
+        };
+      });
+
+      this.updateCharacterProgressCB();
+      this.syncHistoryWithCurrentDailyQuestCB();
+      this.setCompletionToastCB(`Used ${item.name} - Streak protected!`);
+    }
+
+    if (item.type === "LevelUp") {
+      const xpToNext = this.character.xpToNext || 100;
+      this.character = {
+        ...this.character,
+        xp: this.character.xp,
+        level: this.character.level + 1,
+        totalXp: (this.character.totalXp || 0) + xpToNext,
+      };
+
+      this.updateCharacterProgressCB();
+      this.syncHistoryWithCurrentDailyQuestCB();
+      this.setCompletionToastCB(`Used ${item.name} - Level up! Now level ${this.character.level}!`);
+    }
+
+    this.removeInventoryItem(itemId);
   }
 
   removeExercise(questId) {

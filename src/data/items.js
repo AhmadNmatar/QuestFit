@@ -1,12 +1,10 @@
 export const items = [
-  // -------------------------
-  // 🗡️ Weapons
-  // -------------------------
+
   {
     id: "1",
     name: "Bronze Sword",
     icon: "🗡️",
-    type: "Weapon",
+    type: "Rest",
     rarity: "Common",
     description: "A basic sword carried by beginner adventurers.",
     xp: 100,
@@ -15,7 +13,7 @@ export const items = [
     id: "2",
     name: "Silver Sword",
     icon: "⚔️",
-    type: "Weapon",
+    type: "XPBoost",
     rarity: "Rare",
     description: "Sharper and stronger, forged for skilled warriors.",
     xp: 200,
@@ -24,7 +22,7 @@ export const items = [
     id: "3",
     name: "Battle Axe",
     icon: "🪓",
-    type: "Weapon",
+    type: "LevelUp",
     rarity: "Uncommon",
     description: "Heavy and powerful, perfect for crushing enemies.",
     xp: 300
@@ -33,20 +31,17 @@ export const items = [
     id: "4",
     name: "Hunter's Bow",
     icon: "🏹",
-    type: "Weapon",
+    type: "StreakProtector",
     rarity: "Uncommon",
     description: "A reliable bow for long-range attacks.",
     xp: 400,
   },
 
-  // -------------------------
-  // 🛡️ Armor
-  // -------------------------
   {
     id: "5",
     name: "Iron Chestplate",
     icon: "🛡️",
-    type: "Armor",
+    type: "Rest",
     rarity: "Common",
     description: "Provides solid protection during battle.",
     xp: 500,
@@ -55,7 +50,7 @@ export const items = [
     id: "6",
     name: "Steel Armor",
     icon: "🛡️",
-    type: "Armor",
+    type: "XPBoost",
     rarity: "Rare",
     description: "Forged with precision for elite fighters.",
     xp: 600,
@@ -64,20 +59,16 @@ export const items = [
     id: "7",
     name: "Leather Boots",
     icon: "🥾",
-    type: "Armor",
+    type: "LevelUp",
     rarity: "Common",
     description: "Lightweight boots for increased mobility.",
     xp: 700
   },
-
-  // -------------------------
-  // 🪄 Magic
-  // -------------------------
   {
     id: "8",
     name: "Oak Wand",
     icon: "🪄",
-    type: "Magic",
+    type: "StreakProtector",
     rarity: "Common",
     description: "A simple wand used by novice mages.",
     xp: 800,
@@ -86,7 +77,7 @@ export const items = [
     id: "9",
     name: "Crystal Wand",
     icon: "🪄",
-    type: "Magic",
+    type: "Rest",
     rarity: "Rare",
     description: "Amplifies magical power significantly.",
     xp: 900,
@@ -95,20 +86,18 @@ export const items = [
     id: "10",
     name: "Ancient Staff",
     icon: "🪄",
-    type: "Magic",
+    type: "XPBoost",
     rarity: "Epic",
     description: "A relic infused with ancient magic.",
     xp: 1000,
   },
 
-  // -------------------------
-  // 🧪 Consumables
-  // -------------------------
+
   {
     id: "11",
     name: "Healing Potion",
     icon: "🧪",
-    type: "Consumable",
+    type: "StreakProtector",
     rarity: "Common",
     description: "Restores health after tough quests.",
     xp: 1100,
@@ -117,7 +106,7 @@ export const items = [
     id: "12",
     name: "Stamina Potion",
     icon: "🧪",
-    type: "Consumable",
+    type: "Rest",
     rarity: "Uncommon",
     description: "Boosts endurance for longer workouts.",
     xp: 1200,
@@ -126,20 +115,18 @@ export const items = [
     id: "13",
     name: "Elixir of Strength",
     icon: "🧴",
-    type: "Consumable",
+    type: "LevelUp",
     rarity: "Rare",
     description: "Temporarily increases physical power.",
     xp: 1300,
   },
 
-  // -------------------------
-  // 💍 Accessories
-  // -------------------------
+
   {
     id: "14",
     name: "Ring of Strength",
     icon: "💍",
-    type: "Accessory",
+    type: "XPBoost",
     rarity: "Rare",
     description: "Enhances physical abilities.",
     xp: 1400,
@@ -148,7 +135,7 @@ export const items = [
     id: "15",
     name: "Ring of Stamina",
     icon: "💍",
-    type: "Accessory",
+    type: "Rest",
     rarity: "Rare",
     description: "Improves endurance over time.",
     xp: 1500,
@@ -157,20 +144,18 @@ export const items = [
     id: "16",
     name: "Enchanted Amulet",
     icon: "📿",
-    type: "Accessory",
+    type: "LevelUp",
     rarity: "Epic",
     description: "Grants magical resistance.",
     xp: 1600,
   },
 
-  // -------------------------
-  // 🪙 Currency
-  // -------------------------
+
   {
     id: "17",
     name: "Gold Coins",
     icon: "🪙",
-    type: "Currency",
+    type: "XPBoost",
     rarity: "Common",
     description: "Standard currency used across the realm.",
     xp: 1700,
@@ -179,93 +164,106 @@ export const items = [
     id: "18",
     name: "Treasure Chest",
     icon: "🧰",
-    type: "Currency",
+    type: "LevelUp",
     rarity: "Rare",
     description: "Contains valuable loot and rewards.",
     xp: 1800,
   },
 
+
+
+
+  {
+    id: "27",
+    name: "Rest Potion",
+    icon: "😴",
+    type: "Rest",
+    rarity: "Uncommon",
+    description: "Take a well-deserved rest day - completes all quests.",
+    xp: 1050,
+  },
+  {
+    id: "28",
+    name: "Healing Brew",
+    icon: "🍵",
+    type: "Rest",
+    rarity: "Rare",
+    description: "Rejuvenates the body and spirit - grants a rest day.",
+    xp: 1550,
+  },
+  {
+    id: "29",
+    name: "Elixir of Recovery",
+    icon: "⚗️",
+    type: "Rest",
+    rarity: "Epic",
+    description: "Ancient recipe for complete recovery and rest.",
+    xp: 2050,
+  },
+
   // -------------------------
-  // 🧱 Materials
+  // ⚡ XP Boost
   // -------------------------
   {
-    id: "19",
-    name: "Iron Ore",
-    icon: "⛏️",
-    type: "Material",
+    id: "30",
+    name: "XP Scroll",
+    icon: "📜",
+    type: "XPBoost",
     rarity: "Common",
-    description: "Used to craft stronger equipment.",
-    xp: 1900,
+    description: "Doubles your XP gain temporarily.",
+    xp: 800,
   },
   {
-    id: "20",
-    name: "Crystal",
-    icon: "🔮",
-    type: "Material",
+    id: "31",
+    name: "Golden XP Vial",
+    icon: "🧫",
+    type: "XPBoost",
+    rarity: "Uncommon",
+    description: "A shimmering vial that doubles XP rewards.",
+    xp: 1250,
+  },
+  {
+    id: "32",
+    name: "Essence of Enlightenment",
+    icon: "💫",
+    type: "XPBoost",
     rarity: "Rare",
-    description: "A magical resource used in enchantments.",
-    xp: 2000,
+    description: "Double your experience points instantly.",
+    xp: 1750,
+  },
+  {
+    id: "33",
+    name: "Divine XP Orb",
+    icon: "✨",
+    type: "XPBoost",
+    rarity: "Epic",
+    description: "A celestial artifact that grants double XP.",
+    xp: 2250,
   },
 
   // -------------------------
-  // 🏆 Rewards / Achievements
+  // 🍀 Streak Protector
   // -------------------------
   {
-    id: "21",
-    name: "Warrior Medal",
-    icon: "🥇",
-    type: "Achievement",
+    id: "34",
+    name: "Lucky Charm",
+    icon: "🍀",
+    type: "StreakProtector",
     rarity: "Rare",
-    description: "Awarded for consistent training.",
-    xp: 2100,
-  },
-  {
-    id: "22",
-    name: "Champion Trophy",
-    icon: "🏆",
-    type: "Achievement",
-    rarity: "Epic",
-    description: "Given to those who complete major milestones.",
-    xp: 2200,
-  },
-  {
-    id: "23",
-    name: "Hero's Cup",
-    icon: "🏆",
-    type: "Achievement",
-    rarity: "Legendary",
-    description: "Awarded for completing the hardest quests consistently.",
-    xp: 2300,
+    description: "Protects your streak by completing today's quests.",
+    xp: 1600,
   },
 
   // -------------------------
-  // 🐉 Special
+  // 🚀 Instant Level Up
   // -------------------------
   {
-    id: "24",
-    name: "Dragon Egg",
-    icon: "🥚",
-    type: "Special",
-    rarity: "Legendary",
-    description: "A mysterious egg with immense power inside.",
-    xp: 2400,
-  },
-  {
-    id: "25",
-    name: "Fire Gem",
-    icon: "🔥",
-    type: "Special",
-    rarity: "Epic",
-    description: "Contains the essence of fire.",
-    xp: 2500,
-  },
-  {
-    id: "26",
-    name: "Ice Gem",
-    icon: "❄️",
-    type: "Special",
-    rarity: "Epic",
-    description: "Radiates freezing energy.",
-    xp: 2600,
+    id: "35",
+    name: "Ascension Stone",
+    icon: "🪨",
+    type: "LevelUp",
+    rarity: "Rare",
+    description: "Instantly grants one full level.",
+    xp: 1700,
   },
 ];

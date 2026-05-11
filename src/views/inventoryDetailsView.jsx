@@ -29,6 +29,12 @@ export function InventroyDetailsView(props){
                     <Text style={styles.detailsDescription}>
                     {props.currentItem.description}
                     </Text>
+
+                    {props.OnUse ? (
+                      <Pressable style={styles.useButton} onPress={props.OnUse}>
+                        <Text style={styles.useButtonText}>Use</Text>
+                      </Pressable>
+                    ) : null}
         </View>
         </View>
     )
