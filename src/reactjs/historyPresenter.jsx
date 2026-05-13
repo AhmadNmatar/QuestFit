@@ -1,9 +1,11 @@
 import React, { useMemo } from "react";
 import { observer } from "mobx-react-lite";
 import { HistoryView } from "/src/views/historyView";
-import { colors } from "/src/theme/colors";
+import { useTheme } from "../theme/ThemeContext"
 
 export const HistoryPresenter = observer(function HistoryPresenter(props) {
+  const { colors } = useTheme()
+
   const history = props.model.history;
   const selectedDate = props.model.selectedHistoryDate;
 
@@ -66,7 +68,6 @@ export const HistoryPresenter = observer(function HistoryPresenter(props) {
       marks[selectedDate] = {
         ...(marks[selectedDate] || {}),
         selected: true,
-        selectedColor: colors.selectedDay,
       };
     }
 

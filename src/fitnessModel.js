@@ -3,6 +3,8 @@ import { items } from "/src/data/items";
 import { getDailyActivityFromHealthProviders } from "./healthSource";
 import { getExercises } from "./exerciseSource";
 import { resolvePromise } from "./resolvePromise";
+import { getLocation, getWeather } from "./weatherSource"
+import { Platform } from 'react-native';
 
 class QuestFitModel {
   completionMessages = [
@@ -42,6 +44,11 @@ class QuestFitModel {
 
   inventory = [];
 
+  weather = {
+    weather: [],
+    date: null,
+  };
+
   character = {
     name: "Warrior",
     level: 1,
@@ -78,6 +85,7 @@ class QuestFitModel {
   constructor() {
     makeAutoObservable(this, {
       setReady: action,
+      setWeather: action,
       setHealthData: action,
       setInventory: action,
       setCharacter: action,
@@ -94,6 +102,10 @@ class QuestFitModel {
 
   setReady(value) {
     this.ready = value
+  }
+
+  setWeather(data) {
+    this.weather = data
   }
 
   setHealthData(data) {
@@ -165,6 +177,10 @@ class QuestFitModel {
         this.query = "";
         this.searchResultsPromiseState = {};
         this.inventory = [];
+        this.weather = {
+          weather: [],
+          date: null,
+        },
         this.character = {
           name: "Warrior",
           level: 1,
@@ -696,6 +712,25 @@ class QuestFitModel {
     });
 
     this.updateCharacterProgressCB();
+  }
+
+  async getTodayWeatherCB() {
+    if(Platform.OS === 'web') {
+      this.setWeather({
+        weather: [],
+        date: null,
+      })
+      return
+    }
+      
+    const response = await getLocation().then(getWeather)
+    const weatherArray = response?.current?.weather_descriptions
+    const today = new Date().toISOString().split("T")[0]
+    const weatherData = {
+       weather: weatherArray,
+       date: today,
+    }
+    this.setWeather(weatherData)
   }
 
   getTodayDateCB() {

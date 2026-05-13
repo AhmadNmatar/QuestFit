@@ -15,6 +15,7 @@ export function connectToPersistence(model, reaction) {
   function trackDataACB() {
     return [
       model.user?.uid,
+      model.weather,
       model.dailyQuest,
       model.history,
       model.inventory,
@@ -39,6 +40,7 @@ export function connectToPersistence(model, reaction) {
         document,
         {
           dailyQuest: model.dailyQuest,
+          weather: model.weather,
           history: model.history,
           inventory: model.inventory,
           character: model.character,
@@ -74,6 +76,13 @@ export function connectToPersistence(model, reaction) {
             model.setDailyQuestFromPersistenceCB(data.dailyQuest);
           } else if (data?.dailyQuests) {
             model.dailyRoutine = data.dailyQuests;
+          }
+          
+          const today = new Date().toISOString().split("T")[0]
+          if(data?.weather?.date === today) {
+            model.weather = data.weather || {};
+          } else {
+            model.getTodayWeatherCB();
           }
 
           model.setHistoryFromPersistenceCB(data?.history || []);

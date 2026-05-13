@@ -33,6 +33,7 @@ export function InnerLayout() {
       screenOptions={{
         tabBarStyle: {
           backgroundColor: colors.cardInner,
+          borderTopColor: colors.background,
         },
         tabBarLabelStyle: {
           fontFamily: font.text,
@@ -42,6 +43,7 @@ export function InnerLayout() {
         headerRight: () => <ThemeToggleButton />,
         headerStyle: {
           backgroundColor: colors.card,
+          borderBottomColor: colors.background,
         },
         headerTitleStyle: {
           fontFamily: font.title,

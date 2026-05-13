@@ -61,6 +61,13 @@ export function getCharacterStyles(colors) {
             marginBottom: 20,
             padding: 20, 
         },
+        text: {
+            fontSize: 20, 
+            fontWeight: 'bold', 
+            fontFamily: font.text, 
+            color: colors.textPrimary, 
+            textAlign: 'center',
+        },
         card: { 
             backgroundColor: colors.card, 
             borderWidth: 1,

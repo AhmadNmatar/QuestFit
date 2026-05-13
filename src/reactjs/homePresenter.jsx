@@ -43,7 +43,10 @@ const HomePresenter = observer(function HomePresenter(props) {
   return (
     <View style={styles.screen}>
       <ScrollView contentContainerStyle={styles.page}>
-        <CharacterView character={model.character} />
+        <CharacterView 
+          character={model.character} 
+          weather={model.weather?.weather}
+        />
         <DailyQuestView
           quests={model.dailyRoutine}
           onToggle={toggleQuestACB}
@@ -58,6 +61,10 @@ const HomePresenter = observer(function HomePresenter(props) {
       {renderCompletionToast()}
     </View>
   );
+
+  function getWeatherACB() {
+    model.getTodayWeatherCB()
+  }
 
   function renderCompletionToast() {
     if (!model.completionToast) {
