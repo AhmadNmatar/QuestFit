@@ -46,6 +46,7 @@ const HomePresenter = observer(function HomePresenter(props) {
         <CharacterView 
           character={model.character} 
           weather={model.weather?.weather}
+          streak={model.currentStreakCB}
         />
         <DailyQuestView
           quests={model.dailyRoutine}

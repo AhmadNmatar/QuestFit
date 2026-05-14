@@ -57,9 +57,8 @@ export function getCharacterStyles(colors) {
             fontFamily: font.title, 
             color: colors.accent, 
             textAlign: 'center', 
-            marginTop: 50, 
-            marginBottom: 20,
-            padding: 20, 
+            marginBottom: 12,
+            paddingVertical: 8,
         },
         text: {
             fontSize: 20, 
@@ -106,6 +105,26 @@ export function getCharacterStyles(colors) {
             color: colors.textSecondary, 
             marginTop: 6, 
             fontSize: 13 
+        },
+        streakNumber: {
+            fontFamily: font.title,
+            color: colors.accent,
+            fontSize: 40,
+            fontWeight: 'bold',
+            lineHeight: 46,
+        },
+        streakLabel: {
+            fontFamily: font.text,
+            color: colors.textPrimary,
+            fontSize: 18,
+            fontWeight: 'bold',
+            marginBottom: 6,
+        },
+        streakText: {
+            fontFamily: font.text,
+            color: colors.textSecondary,
+            fontSize: 14,
+            textAlign: 'center',
         },
     })
 }
@@ -318,6 +337,13 @@ export function getHistoryDetailsStyles(colors) {
             flexDirection: "row",
             alignItems: "center",
             marginTop: spacing.sm,
+        },
+        metaLabel: {
+            color: colors.accent,
+            fontSize: fontSize.sm,
+            fontWeight: fontWeight.bold,
+            fontFamily: font.text,
+            minWidth: 48,
         },
     })
 }
@@ -629,7 +655,7 @@ export function getSignInUpStyles(colors) {
             fontWeight: 'bold',
             color: colors.textPrimary,
             marginBottom: 10,
-            fontFamily: 'WinkyRough-Regular',
+            fontFamily: font.text,
         },
         subtitle: {
             fontSize: 20,

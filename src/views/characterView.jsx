@@ -6,6 +6,8 @@ import { getCharacterStyles } from '../theme/viewStyles';
 
 export default function CharacterView(props) {
   const xpPercent = Math.min(100, (props.character.xp / props.character.xpToNext) * 100);
+  const streakDays = Number(props.streak || 0);
+  const streakLabel = streakDays === 1 ? "day" : "days";
 
   const { colors } = useTheme()
   const styles = getCharacterStyles(colors)
@@ -20,6 +22,15 @@ export default function CharacterView(props) {
           <View style={ [styles.xpBarFill, { width: `${xpPercent}%` }] } />
         </View>
         <Text style={ styles.xpText } >{ props.character.xp } / { props.character.xpToNext } XP</Text>
+      </View>
+      <View style={ styles.card } >
+        <Text style={ styles.streakNumber } >{ streakDays }</Text>
+        <Text style={ styles.streakLabel } >day streak</Text>
+        <Text style={ styles.streakText } >
+          { streakDays === 0
+            ? "Complete every task today to start a streak."
+            : `All tasks completed ${streakDays} ${streakLabel} in a row.` }
+        </Text>
       </View>
       <View style={ styles.card } >
         <Text style={ styles.text } >Weather:</Text>

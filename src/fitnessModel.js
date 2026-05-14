@@ -170,6 +170,43 @@ class QuestFitModel {
     return this.dailyActivityCB.steps;
   }
 
+  get currentStreakCB() {
+    const completedByDate = new Map();
+    const statusByDate = new Map();
+
+    this.history.forEach(function mapCompletedHistoryCB(entry) {
+      if (!entry?.date) {
+        return;
+      }
+
+      completedByDate.set(entry.date, isEntryCompletedCB(entry));
+      statusByDate.set(entry.date, entry.status || entry.reward?.status || null);
+    });
+
+    if (this.dailyQuest?.date) {
+      completedByDate.set(this.dailyQuest.date, isEntryCompletedCB(this.dailyQuest));
+      statusByDate.set(this.dailyQuest.date, this.dailyQuest.reward?.status || null);
+    }
+
+    let streak = 0;
+    let currentDate = this.getTodayDateCB();
+
+    if (!completedByDate.get(currentDate)) {
+      if (statusByDate.get(currentDate) === "failed") {
+        return 0;
+      }
+
+      currentDate = getPreviousDateCB(currentDate);
+    }
+
+    while (completedByDate.get(currentDate)) {
+      streak += 1;
+      currentDate = getPreviousDateCB(currentDate);
+    }
+
+    return streak;
+  }
+
   setCurrentUser(user) {
     runInAction(() => {
       if (this.user !== user && user) {
@@ -748,6 +785,24 @@ class QuestFitModel {
       return item.id === itemId;
     });
   }
+}
+
+function isEntryCompletedCB(entry) {
+  if (entry?.status === "completed" || entry?.reward?.status === "completed") {
+    return true;
+  }
+
+  const routine = entry?.routine || [];
+
+  return routine.length > 0 && routine.every(function allTasksCompletedCB(quest) {
+    return Boolean(quest.isChecked);
+  });
+}
+
+function getPreviousDateCB(dateText) {
+  const date = new Date(dateText + "T00:00:00.000Z");
+  date.setUTCDate(date.getUTCDate() - 1);
+  return date.toISOString().split("T")[0];
 }
 
 const model = new QuestFitModel();

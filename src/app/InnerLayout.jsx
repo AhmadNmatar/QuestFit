@@ -17,7 +17,6 @@ export function InnerLayout() {
   });
 
   const { colors } = useTheme();
-
   if (!fontsLoaded) {
     return null;
   }
@@ -34,11 +33,23 @@ export function InnerLayout() {
         tabBarStyle: {
           backgroundColor: colors.cardInner,
           borderTopColor: colors.background,
+          height: 56,
+          paddingTop: 2,
+          paddingBottom: 2,
+        },
+        tabBarItemStyle: {
+          paddingVertical: 0,
         },
         tabBarLabelStyle: {
           fontFamily: font.text,
-          fontSize: 16,
+          fontSize: 14,
           fontWeight: "400",
+          lineHeight: 16,
+          marginTop: 0,
+        },
+        tabBarIconStyle: {
+          height: 18,
+          marginBottom: 0,
         },
         headerRight: () => <ThemeToggleButton />,
         headerStyle: {

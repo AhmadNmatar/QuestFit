@@ -1,6 +1,5 @@
 import React from "react";
 import { View, Text, Pressable, StyleSheet } from "react-native";
-import { MaterialIcons, FontAwesome5 } from "@expo/vector-icons";
 import { colors } from "/src/theme/colors";
 import { spacing, fontSize, fontWeight, font } from "/src/theme/metrics";
 import { useTheme } from "../theme/ThemeContext"
@@ -12,19 +11,18 @@ export function HistoryDetailsView(props) {
 
   function historyEntryMapCB(entry) {
     const statusColor = getStatusColorCB(entry.status);
-    const statusIcon = getStatusIconCB(entry.status);
 
     return (
       <View key={entry.id} style={styles.entryCard}>
         <View style={styles.row}>
-          <FontAwesome5 name="scroll" size={16} color={colors.accent} />
+          <Text style={styles.metaLabel}>Quest</Text>
           <Text style={styles.entryTitle}>{entry.title}</Text>
         </View>
 
         <Text style={styles.dateText}>{entry.date}</Text>
 
         <View style={styles.row}>
-          <MaterialIcons name={statusIcon} size={16} color={statusColor} />
+          <Text style={[styles.metaLabel, { color: statusColor }]}>Status</Text>
           <Text style={[styles.statusText, { color: statusColor }]}>
             {entry.status.toUpperCase()}
           </Text>
@@ -32,7 +30,7 @@ export function HistoryDetailsView(props) {
 
         {entry.rewardText ? (
           <View style={styles.row}>
-            <FontAwesome5 name="coins" size={14} color={colors.accent} />
+            <Text style={styles.metaLabel}>Reward</Text>
             <Text style={styles.rewardText}>{entry.rewardText}</Text>
           </View>
         ) : null}
@@ -44,12 +42,6 @@ export function HistoryDetailsView(props) {
     if (status === "completed") return colors.success;
     if (status === "failed") return colors.error;
     return colors.warning;
-  }
-
-  function getStatusIconCB(status) {
-    if (status === "completed") return "check-circle";
-    if (status === "failed") return "cancel";
-    return "warning";
   }
 
   function hasEntriesCB() {
