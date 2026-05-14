@@ -12,7 +12,7 @@ export function ProfileView(props) {
         Alert.alert(
             'Logout',
             'Are you sure?',
-            [{ text: 'Cancel' }, { text: 'Logout', onPress: props.onLogout() }]
+            [{ text: 'Cancel' }, { text: 'Logout', onPress: props.onLogout }]
         );
         
     };

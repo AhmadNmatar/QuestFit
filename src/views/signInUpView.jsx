@@ -1,12 +1,9 @@
 import React, { useState } from 'react';
-import { View, Text, TextInput, TouchableOpacity, ActivityIndicator, Alert, StyleSheet } from 'react-native';
-import { useRouter } from 'expo-router';
-import { signInWithEmail, signUpWithEmail, logOut } from '../auth/auth';
+import { View, Text, TextInput, TouchableOpacity, ActivityIndicator, Alert } from 'react-native';
 import { useTheme } from "../theme/ThemeContext"
 import { getSignInUpStyles } from '../theme/viewStyles';
 
 export function SignInUpView(props) {
-  const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [isSignUp, setIsSignUp] = useState(false);
@@ -40,13 +37,10 @@ export function SignInUpView(props) {
 
     try {
       if (isSignUp) {
-         await signUpWithEmail(email, password);
+         await props.onSignUp(email, password);
       } else {
-         await signInWithEmail(email, password);
+         await props.onSignIn(email, password);
       }
-
-      
-      router.replace('/');
     } catch (error) {
       Alert.alert('Auth Error', error.message);
       setErrorStatus(true);
