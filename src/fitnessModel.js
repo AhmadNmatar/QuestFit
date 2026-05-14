@@ -568,8 +568,7 @@ class QuestFitModel {
 
   updateManualStepDistance(){
     this.manualActivity = {
-      steps: this.manualActivity.steps + 5000,
-      distanceKm: this.manualActivity.distanceKm + 4,
+      steps: 5000,
     };
   }
 
