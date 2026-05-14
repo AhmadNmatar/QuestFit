@@ -70,7 +70,7 @@ const lightTheme = {
   accent: "#2563eb", // clean blue accent
 
   textPrimary: "#111827",
-  textSecondary: "#6b7280",
+  textSecondary: "#5b616d",
   textContrast: "#fff",
   textDisabled: "#9ca3af",
 

@@ -568,6 +568,7 @@ class QuestFitModel {
 
   updateManualStepDistance(){
     this.manualActivity = {
+      ...this.manualActivity,
       steps: 5000,
     };
   }

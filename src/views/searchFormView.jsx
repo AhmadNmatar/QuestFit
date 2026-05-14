@@ -98,7 +98,7 @@ export function SearchFormView(props) {
             item: {
                 id: "run",
                 name: "Running",
-                task: "Run for 10 minutes",
+                task: "Run for 30 minutes",
                 type: "run",
             },
         })
