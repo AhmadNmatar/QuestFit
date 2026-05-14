@@ -503,14 +503,6 @@ class QuestFitModel {
     this.autoCompleteStepQuestCB();
   }
 
-  getRunGoalCB() {
-    const completedRuns = this.history.filter(function countRunsCB(entry) {
-      return entry.type === "run" && entry.status === "completed";
-    }).length;
-
-    return 10 + completedRuns * 5;
-  }
-
   async syncDailyActivityFromDeviceACB() {
     runInAction(() => {
       this.healthData.syncing = true;
@@ -636,15 +628,11 @@ class QuestFitModel {
   }
 
   addExercises(exercise) {
-    const isRun = exercise.name.toLowerCase().includes("run");
-
     const item = {
-      id: isRun? "run" : exercise.name,
-      task: isRun
-        ? `Run for ${this.getRunGoalCB()} minutes`
-        : `3 sets of ${exercise.name}`,
+      id: exercise.id || exercise.name,
+      task: exercise.task || `3 sets of ${exercise.name}`,
       isChecked: false,
-      type: isRun ? "run" : "exercise",
+      type: exercise.type || "exercise",
     };
 
     this.dailyRoutine = [...this.dailyRoutine, item];

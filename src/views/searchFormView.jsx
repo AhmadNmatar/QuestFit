@@ -80,13 +80,29 @@ export function SearchFormView(props) {
         setShowCreateExerciseMenu(false)
 
         function inRoutineSearchCB(exercise) {
-            const isRun = name.toLowerCase().includes("run");
-            return exercise.id === name || (isRun && exercise.id === "run");
+            return exercise.id === name;
         }
     }
 
     function addRunningACB() {
-        addExerciseACB("run")
+        const runningInRoutine = props.routine.find(function findRunningCB(exercise) {
+            return exercise.id === "run";
+        });
+
+        if(runningInRoutine) {
+            alert("already in routine")
+            return
+        }
+
+        props.addExercise({
+            item: {
+                id: "run",
+                name: "Running",
+                task: "Run for 10 minutes",
+                type: "run",
+            },
+        })
+        setShowCreateExerciseMenu(false)
     }
 
     function changeTextACB(elem) {
