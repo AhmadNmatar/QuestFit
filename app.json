@@ -21,7 +21,6 @@
         "backgroundColor": "#ffffff"
       },
       "permissions": [
-        "android.permission.ACTIVITY_RECOGNITION",
         "android.permission.ACTIVITY_RECOGNITION"
       ],
       "package": "com.anonymous.project"
@@ -33,6 +32,11 @@
     "plugins": [
       "expo-router",
       "expo-font"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "ba0649ea-9ee3-4e70-8cdf-13de4b47b72d"
+      }
+    }
   }
 }

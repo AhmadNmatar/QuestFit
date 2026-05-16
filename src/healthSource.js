@@ -1,9 +1,25 @@
 import { Platform } from "react-native";
 
+const ESTIMATED_KM_PER_STEP = 0.000762;
+
+const androidPedometerState = {
+  started: false,
+  steps: 0,
+  subscription: null,
+  startedAt: null,
+  error: null,
+};
+
 function startOfTodayISO() {
   const now = new Date();
   now.setHours(0, 0, 0, 0);
   return now.toISOString();
+}
+
+function startOfTodayDate() {
+  const now = new Date();
+  now.setHours(0, 0, 0, 0);
+  return now;
 }
 
 function nowISO() {
@@ -15,24 +31,8 @@ function normalizeNumber(value) {
   return Number.isFinite(parsed) ? parsed : 0;
 }
 
-function sumGoogleFitSeries(samples, key) {
-  if (!Array.isArray(samples)) {
-    return 0;
-  }
-
-  return samples.reduce(function providerReducer(total, providerSample) {
-    const series = providerSample?.[key];
-
-    if (!Array.isArray(series)) {
-      return total;
-    }
-
-    const seriesSum = series.reduce(function dayReducer(dayTotal, dayItem) {
-      return dayTotal + normalizeNumber(dayItem?.value);
-    }, 0);
-
-    return total + seriesSum;
-  }, 0);
+function loadExpoPedometer() {
+  return require("expo-sensors").Pedometer;
 }
 
 function buildUnavailableResult(errorMessage) {
@@ -127,51 +127,79 @@ async function getIosActivity() {
   }
 }
 
-async function getAndroidActivity() {
+async function requestPedometerPermission(Pedometer) {
+  if (!Pedometer?.requestPermissionsAsync) {
+    return true;
+  }
+
+  const currentPermission = Pedometer.getPermissionsAsync
+    ? await Pedometer.getPermissionsAsync()
+    : null;
+
+  if (currentPermission?.granted) {
+    return true;
+  }
+
+  const requestedPermission = await Pedometer.requestPermissionsAsync();
+  return Boolean(requestedPermission?.granted);
+}
+
+async function getAndroidPedometerActivity() {
   try {
-    const googleFit = require("react-native-google-fit").default;
+    const Pedometer = loadExpoPedometer();
 
-    if (!googleFit?.Scopes) {
-      return buildUnavailableResult("Google Fit module not available.");
+    if (!Pedometer?.isAvailableAsync) {
+      return buildUnavailableResult("Expo Pedometer module not available.");
     }
 
-    const authorization = await googleFit.authorize({
-      scopes: [
-        googleFit.Scopes.FITNESS_ACTIVITY_READ,
-        googleFit.Scopes.FITNESS_LOCATION_READ,
-      ],
-    });
+    const isAvailable = await Pedometer.isAvailableAsync();
 
-    const authorized = Boolean(authorization?.success);
-
-    if (!authorized) {
-      return buildUnavailableResult("Google Fit authorization denied.");
+    if (!isAvailable) {
+      return buildUnavailableResult("Pedometer is not available on this device.");
     }
 
-    const options = {
-      startDate: startOfTodayISO(),
-      endDate: nowISO(),
-      bucketUnit: "DAY",
-      bucketInterval: 1,
-    };
+    const hasPermission = await requestPedometerPermission(Pedometer);
 
-    const stepSamples = await googleFit.getDailyStepCountSamples(options);
-    const distanceSamples = await googleFit.getDailyDistanceSamples(options);
+    if (!hasPermission) {
+      return buildUnavailableResult("Pedometer permission denied.");
+    }
 
-    const steps = sumGoogleFitSeries(stepSamples, "steps");
-    const distanceMeters = sumGoogleFitSeries(distanceSamples, "distance");
+    let dailySteps = 0;
+
+    if (Pedometer.getStepCountAsync) {
+      try {
+        const dailyStepResult = await Pedometer.getStepCountAsync(startOfTodayDate(), new Date());
+        dailySteps = normalizeNumber(dailyStepResult?.steps);
+      } catch (error) {
+        androidPedometerState.error = error?.message || null;
+      }
+    }
+
+    if (!androidPedometerState.started && Pedometer.watchStepCount) {
+      androidPedometerState.started = true;
+      androidPedometerState.startedAt = nowISO();
+      androidPedometerState.subscription = Pedometer.watchStepCount(function watchStepCountCB(result) {
+        androidPedometerState.steps = Math.max(0, Math.floor(normalizeNumber(result?.steps)));
+      });
+    }
+
+    const steps = Math.max(0, Math.floor(dailySteps || androidPedometerState.steps));
 
     return {
       available: true,
-      source: "google-fit",
-      steps: Math.max(0, Math.floor(steps)),
-      distanceKm: Math.max(0, distanceMeters / 1000),
+      source: dailySteps > 0 ? "expo-pedometer" : "expo-pedometer-live",
+      steps,
+      distanceKm: Math.max(0, steps * ESTIMATED_KM_PER_STEP),
       lastSynced: nowISO(),
-      error: null,
+      error: androidPedometerState.error,
     };
   } catch (error) {
-    return buildUnavailableResult(error?.message || "Unable to read Google Fit data.");
+    return buildUnavailableResult(error?.message || "Unable to read pedometer data.");
   }
+}
+
+async function getAndroidActivity() {
+  return getAndroidPedometerActivity();
 }
 
 export async function getDailyActivityFromHealthProviders() {
