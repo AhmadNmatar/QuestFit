@@ -33,9 +33,9 @@ export function InnerLayout() {
         tabBarStyle: {
           backgroundColor: colors.cardInner,
           borderTopColor: colors.background,
-          height: 56,
+          height: 80,
           paddingTop: 2,
-          paddingBottom: 2,
+          paddingBottom: 20,
         },
         tabBarItemStyle: {
           paddingVertical: 0,

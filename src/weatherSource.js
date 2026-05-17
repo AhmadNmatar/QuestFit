@@ -33,7 +33,7 @@ export function getWeather(searchParams) {
 
     const options = {
         method: "GET",
-        headers: {Aceept: "application/json"}
+        headers: {Accept: "application/json"}
     }
 
     try {

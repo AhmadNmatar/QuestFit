@@ -54,6 +54,7 @@ class QuestFitModel {
     level: 1,
     xp: 0,
     xpToNext: 100,
+    totalXp: 0,
     weight: 80,
     height: 180,
   };
@@ -223,6 +224,7 @@ class QuestFitModel {
           level: 1,
           xp: 0,
           xpToNext: 100,
+          totalXp: 0,
           weight: 80,
           height: 180,
         };
@@ -508,7 +510,15 @@ class QuestFitModel {
       this.healthData.syncing = true;
       this.healthData.error = null;
     })
-    const result = await getDailyActivityFromHealthProviders();
+    const result = {
+      available: false,
+      source: "manual",
+      steps: 0,
+      distanceKm: 0,
+      lastSynced: new Date().toISOString(),
+      error: "google fit and health kit only works in specialized environment we couldn't get to work expo" || null,
+    }
+  //const result = await getDailyActivityFromHealthProviders();
 
     this.setHealthData({
       steps: Math.max(0, Number(result.steps) || 0),
@@ -557,8 +567,8 @@ class QuestFitModel {
         isChecked,
       };
     });
-
-    this.updateCharacterProgressCB();
+    if(isChecked) this.updateCharacterProgressCB("completed");
+    else this.updateCharacterProgressCB("unCompleted");
     this.syncHistoryWithCurrentDailyQuestCB();
 
     if (isChecked) {
@@ -573,33 +583,69 @@ class QuestFitModel {
     };
   }
 
-  updateCharacterProgressCB() {
+  updateCharacterProgressCB(questHandle) {
     const completedQuestCount = this.dailyRoutine.filter(function countCompletedCB(quest) {
       return quest.isChecked;
     }).length;
 
     const xpPerQuest = 25;
     const xpToNext = this.character.xpToNext || 100;
-    const totalXp = completedQuestCount * xpPerQuest;
-    const level = Math.floor(totalXp / xpToNext) + 1;
-    const xpIntoLevel = totalXp % xpToNext;
+    const xpIntoLevel = this.character.totalXp % xpToNext;
 
-    this.character = {
-      ...this.character,
-      xp: xpIntoLevel,
-      level,
-      totalXp,
-    };
+    if(questHandle === "completed") {
+      let level = this.character.level
+      console.log(level)
+      if (xpIntoLevel === 75) {
+        level = level + 1
+      }
+      console.log(level)
+      const totalXp = this.character.totalXp + xpPerQuest
+      this.character = {
+        ...this.character,
+        xp: (xpIntoLevel + xpPerQuest) % xpToNext,
+        level,
+        totalXp,
+      };
+      console.log(this.character.level)
 
-    const unlockableItems = items.filter(
-      (item) =>
-        this.character.totalXp >= (item.xp || 0) &&
-        !this.inventory.some((inv) => inv.id === item.id)
-    );
+      const unlockableItems = items.filter(
+        (item) =>
+          this.character.totalXp >= (item.xp || 0) &&
+          !this.inventory.some((inv) => inv.id === item.id)
+      );
 
-    unlockableItems.forEach((item) => {
-      this.addInventoryItem(item);
-    });
+      unlockableItems.forEach((item) => {
+        this.addInventoryItem(item);
+      });
+    }
+
+    if(questHandle === "unCompleted") {
+      let level = this.character.level
+      if (xpIntoLevel === 0) { 
+        level = level - 1
+      }
+      const totalXp = this.character.totalXp - xpPerQuest
+      this.character = {
+        ...this.character,
+        xp: (xpIntoLevel + 75) % xpToNext,
+        level,
+        totalXp,
+      };
+    }
+
+    if(questHandle === "xpBoost") {
+      let level = this.character.level
+      if (this.character.xp >= 100) { 
+        level++ 
+      }
+      const totalXp = this.character.totalXp + (this.character.xp/2)
+      this.character = {
+        ...this.character,
+        xp: this.character.xp % xpToNext,
+        level,
+        totalXp,
+      };
+    }
   }
 
   setCompletionToastCB(taskName) {
@@ -693,10 +739,9 @@ class QuestFitModel {
       this.character = {
         ...this.character,
         xp: this.character.xp * 2,
-        totalXp: (this.character.totalXp || 0) * 2,
       };
 
-      this.updateCharacterProgressCB();
+      this.updateCharacterProgressCB("xpBoost");
       this.syncHistoryWithCurrentDailyQuestCB();
       this.setCompletionToastCB(`Used ${item.name} - XP doubled!`);
     }
@@ -732,6 +777,9 @@ class QuestFitModel {
   }
 
   removeExercise(questId) {
+    if(questId === "Walk" || questId === "Stretching") {
+      return
+    }
     this.dailyRoutine = this.dailyRoutine.filter(function removeQuestCB(quest) {
       return quest.id !== questId;
     });

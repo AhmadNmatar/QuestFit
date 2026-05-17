@@ -52,8 +52,7 @@ export function getToastStyles(colors) {
 export function getCharacterStyles(colors) {
     return StyleSheet.create({
         title: { 
-            fontSize: 32, 
-            fontWeight: 'bold', 
+            fontSize: 36,  
             fontFamily: font.title, 
             color: colors.accent, 
             textAlign: 'center', 
@@ -61,8 +60,7 @@ export function getCharacterStyles(colors) {
             paddingVertical: 8,
         },
         text: {
-            fontSize: 20, 
-            fontWeight: 'bold', 
+            fontSize: 20,  
             fontFamily: font.text, 
             color: colors.textPrimary, 
             textAlign: 'center',
@@ -78,7 +76,6 @@ export function getCharacterStyles(colors) {
         },
         name: { 
             fontSize: 24, 
-            fontWeight: 'bold', 
             fontFamily: font.text, 
             color: colors.textPrimary 
         },
@@ -110,14 +107,12 @@ export function getCharacterStyles(colors) {
             fontFamily: font.title,
             color: colors.accent,
             fontSize: 40,
-            fontWeight: 'bold',
             lineHeight: 46,
         },
         streakLabel: {
             fontFamily: font.text,
             color: colors.textPrimary,
             fontSize: 18,
-            fontWeight: 'bold',
             marginBottom: 6,
         },
         streakText: {
@@ -141,7 +136,6 @@ export function getDailyQuestStyles(colors) {
         },
         heading: {
             fontSize: 20,
-            fontWeight: 'bold',
             fontFamily: font.text,
             color: colors.textPrimary,
             marginBottom: 12,
@@ -166,7 +160,6 @@ export function getDailyQuestStyles(colors) {
         syncStatusText: {
             fontFamily: font.text,
             color: colors.accent,
-            fontWeight: 'bold',
         },
         manualSection: {
             marginBottom: 10,
@@ -234,7 +227,6 @@ export function getCalendarTheme(colors) {
         backgroundColor: colors.card,
     
         monthTextColor: colors.accent,
-        textMonthFontWeight: fontWeight.bold,
         textMonthFontSize: fontSize.xl,
     
         dayTextColor: colors.textPrimary,
@@ -265,7 +257,6 @@ export function getHistoryCalendarStyles(colors) {
             color: colors.accent,
             fontFamily: font.text,
             fontSize: fontSize.lg,
-            fontWeight: fontWeight.bold,
             marginBottom: spacing.sm,
         },
     })
@@ -279,7 +270,6 @@ export function getHistoryDetailsStyles(colors) {
         },
         heading: {
             fontSize: fontSize.xxl,
-            fontWeight: fontWeight.bold,
             fontFamily: font.text,
             color: colors.accent,
             marginBottom: spacing.lg,
@@ -297,7 +287,6 @@ export function getHistoryDetailsStyles(colors) {
         buttonText: {
             fontFamily: font.text,
             color: colors.accent,             // gold text on dark background
-            fontWeight: "bold",
         },
         emptyText: {
             color: colors.textSecondary,
@@ -311,7 +300,6 @@ export function getHistoryDetailsStyles(colors) {
         entryTitle: {
             color: colors.textPrimary,
             fontSize: fontSize.lg,
-            fontWeight: fontWeight.medium,
             fontFamily: font.text,
             marginLeft: spacing.sm,
         },
@@ -324,7 +312,6 @@ export function getHistoryDetailsStyles(colors) {
         statusText: {
             marginLeft: spacing.sm,
             fontSize: fontSize.sm,
-            fontWeight: fontWeight.medium,
             fontFamily: font.text,
         },
         rewardText: {
@@ -341,7 +328,6 @@ export function getHistoryDetailsStyles(colors) {
         metaLabel: {
             color: colors.accent,
             fontSize: fontSize.sm,
-            fontWeight: fontWeight.bold,
             fontFamily: font.text,
             minWidth: 48,
         },
@@ -391,7 +377,6 @@ export function getInventoryDetailsStyles(colors) {
         detailsName: {
             color: colors.textPrimary,
             fontSize: 15,
-            fontWeight: '700',
             fontFamily: font.text,
         },
         detailsRarity: {
@@ -419,7 +404,6 @@ export function getInventoryDetailsStyles(colors) {
         useButtonText: {
             color: colors.textOnPrimary || "#ffffff",
             fontSize: 14,
-            fontWeight: "700",
             fontFamily: font.text,
         },
     })
@@ -439,7 +423,6 @@ export function getInventoryStyles(colors) {
         title: {
             color: colors.textPrimary,
             fontSize: 36,
-            fontWeight: '700',
             fontFamily: font.title,
         },
         listContainer: {
@@ -475,7 +458,6 @@ export function getInventoryStyles(colors) {
         itemName: {
             color: colors.textPrimary,
             fontSize: 13,
-            fontWeight: '600',
             fontFamily: font.text,
         },
         itemType: {
@@ -497,8 +479,8 @@ export function getProfileStyles(colors) {
             backgroundColor: colors.background,
         },
         welcome: {
+            fontFamily: font.text,
             fontSize: 24,
-            fontWeight: 'bold',
             color: colors.textPrimary,
             marginBottom: 40,
         },
@@ -511,7 +493,7 @@ export function getProfileStyles(colors) {
         logoutText: {
             color: 'white',
             fontSize: 18,
-            fontWeight: '600',
+            fontFamily: font.text,
         },
     })
 }
@@ -651,13 +633,13 @@ export function getSignInUpStyles(colors) {
             backgroundColor: colors.background,
         },
         title: {
-            fontSize: 32,
-            fontWeight: 'bold',
+            fontSize: 36,
             color: colors.textPrimary,
             marginBottom: 10,
-            fontFamily: font.text,
+            fontFamily: font.title,
         },
         subtitle: {
+            fontFamily: font.text,
             fontSize: 20,
             color: colors.textPrimary,
             marginBottom: 30,
@@ -668,6 +650,7 @@ export function getSignInUpStyles(colors) {
             padding: 15,
             borderRadius: 8,
             fontSize: 16,
+            fontFamily: font.text,
             color: colors.textPrimary,
             width: '80%',
             marginBottom: 15,
@@ -688,10 +671,11 @@ export function getSignInUpStyles(colors) {
         },
         buttonText: {
             color: colors.textContrast,
+            fontFamily: font.text,
             fontSize: 18,
-            fontWeight: '600',
         },
         toggleText: {
+            fontFamily: font.text,
             color: colors.textSecondary,
             fontSize: 16,
             textDecorationLine: 'underline',
@@ -699,10 +683,12 @@ export function getSignInUpStyles(colors) {
         errorText:{
             color: 'red',
             fontSize: 16,
+            fontFamily: font.text,
             textDecorationLine: 'underline',
         },
         passwordErrorText: {
             color: '#ff6b6b',
+            fontFamily: font.text,
             fontSize: 12,
             marginTop: -10,
             marginBottom: 10,

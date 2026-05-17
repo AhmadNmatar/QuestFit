@@ -30,11 +30,11 @@ function normalizeNumber(value) {
   const parsed = Number(value);
   return Number.isFinite(parsed) ? parsed : 0;
 }
-
+/*
 function loadExpoPedometer() {
   return require("expo-sensors").Pedometer;
 }
-
+*/
 function buildUnavailableResult(errorMessage) {
   return {
     available: false,

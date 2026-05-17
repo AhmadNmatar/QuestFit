@@ -20,6 +20,11 @@
       "adaptiveIcon": {
         "backgroundColor": "#ffffff"
       },
+      "softwareKeyboardLayoutMode": "pan",
+      "navigationBar": {
+        "visible" : "leanback",
+        "backgroundColor": "#00000000"
+      },
       "permissions": [
         "android.permission.ACTIVITY_RECOGNITION"
       ],
@@ -32,11 +37,6 @@
     "plugins": [
       "expo-router",
       "expo-font"
-    ],
-    "extra": {
-      "eas": {
-        "projectId": "ba0649ea-9ee3-4e70-8cdf-13de4b47b72d"
-      }
-    }
+    ]
   }
 }
